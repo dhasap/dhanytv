@@ -31,6 +31,8 @@ jobs:
           # SyntaxError/NameError mid-pipeline (happened 2026-08-28).
           python3 -m py_compile update-script/*.py
           echo "All update scripts compile OK"
+          echo "=== Unit test pengurutan & generator Televizo ==="
+          python3 -m unittest discover -s update-script/tests -v
 
       - name: Download Latest Source
         env:
@@ -334,6 +336,33 @@ jobs:
           echo "EPG channels: $(grep -c '<channel ' epg.xml)"
           echo "EPG programmes: $(grep -c '<programme ' epg.xml)"
 
+      - name: Urutkan channel per popularitas + bangun varian Televizo
+        run: |
+          echo "=== Urutkan dhanytv.m3u (paling sering ditonton di atas) ==="
+          cp dhanytv.m3u /tmp/pre_sort.m3u
+          python3 update-script/sort_channels.py dhanytv.m3u --apply \
+            --verify-against /tmp/pre_sort.m3u --report /tmp/sort_report.json
+
+          echo "=== Urutkan varian OTT dengan urutan yang sama ==="
+          python3 update-script/sort_channels.py dhanytv-ott.m3u --apply \
+            --report /tmp/sort_report_ott.json
+
+          echo "=== Verifikasi hasil urutan ==="
+          python3 update-script/sort_channels.py dhanytv.m3u --check
+          python3 update-script/sort_channels.py dhanytv-ott.m3u --check
+
+          echo "=== Bangun playlist khusus Televizo (penuh + Indonesia) ==="
+          mkdir -p televizo
+          python3 update-script/make_televizo.py dhanytv.m3u \
+            --out-full televizo/dhanytv-televizo.m3u8 \
+            --out-id televizo/dhanytv-televizo-id.m3u8 \
+            --epg-url "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml" \
+            --report televizo/report.json
+
+          echo "Televizo penuh     : $(grep -c '#EXTINF' televizo/dhanytv-televizo.m3u8 || echo 0)"
+          echo "Televizo Indonesia : $(grep -c '#EXTINF' televizo/dhanytv-televizo-id.m3u8 || echo 0)"
+          echo "Salinan playlist   : $(grep -c '#EXTINF' dhanytv.m3u || echo 0)"
+
       - name: Safety Gate (cegah penghapusan channel/EPG tidak sengaja)
         env:
           ALLOW_BIG_DROP: ${{ inputs.allow_big_drop || 'false' }}
@@ -408,13 +437,13 @@ jobs:
       - name: Check for Changes
         id: check_changes
         run: |
-          CHANGED_FILES=$(git status --porcelain -- dhanytv.m3u dhanytv-ott.m3u epg.xml update-script/)
+          CHANGED_FILES=$(git status --porcelain -- dhanytv.m3u dhanytv-ott.m3u epg.xml update-script/ televizo/)
           if [ -z "$CHANGED_FILES" ]; then
             echo "has_changes=false" >> $GITHUB_OUTPUT
           else
             echo "has_changes=true" >> $GITHUB_OUTPUT
             echo "$CHANGED_FILES"
-            git diff --stat dhanytv.m3u dhanytv-ott.m3u epg.xml update-script/ || true
+            git diff --stat dhanytv.m3u dhanytv-ott.m3u epg.xml update-script/ televizo/ || true
           fi
 
       - name: Commit and Push Changes
@@ -422,7 +451,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add dhanytv.m3u dhanytv-ott.m3u epg.xml update-script/
+          git add dhanytv.m3u dhanytv-ott.m3u epg.xml update-script/ televizo/
           COMMIT_DATE=$(date -u '+%Y-%m-%d %H:%M UTC')
           CHANNEL_COUNT=$(grep -c '#EXTINF' dhanytv.m3u || echo "0")
           OTT_CHANNEL_COUNT=$(grep -c '#EXTINF' dhanytv-ott.m3u 2>/dev/null || echo "0")

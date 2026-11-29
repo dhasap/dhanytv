@@ -189,6 +189,23 @@ python3 update-script/generate_epg.py --m3u "$TARGET_FILE" --output "$EPG_OUTPUT
 rm -f indonesia.xml astro.xml singapore.xml rtmklik.xml unifitv.xml sooka.xml
 rm -f aqfad_epg.xml epgshare01_*.xml open_epg_indonesia.xml
 
+# Step 7b: Urutkan channel per popularitas + varian Televizo
+echo -e "${YELLOW}[7b/8] Mengurutkan channel & membangun varian Televizo...${NC}"
+cp "$TARGET_FILE" /tmp/pre_sort.m3u
+python3 update-script/sort_channels.py "$TARGET_FILE" --apply \
+    --verify-against /tmp/pre_sort.m3u --report /tmp/sort_report.json
+python3 update-script/sort_channels.py dhanytv-ott.m3u --apply --report /tmp/sort_report_ott.json
+python3 update-script/sort_channels.py "$TARGET_FILE" --check
+python3 update-script/sort_channels.py dhanytv-ott.m3u --check
+
+mkdir -p televizo
+python3 update-script/make_televizo.py "$TARGET_FILE" \
+    --out-full televizo/dhanytv-televizo.m3u8 \
+    --out-id televizo/dhanytv-televizo-id.m3u8 \
+    --epg-url "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml" \
+    --report televizo/report.json
+echo -e "  ${GREEN}Televizo: $(grep -c '#EXTINF' televizo/dhanytv-televizo.m3u8 || echo 0) penuh / $(grep -c '#EXTINF' televizo/dhanytv-televizo-id.m3u8 || echo 0) Indonesia${NC}"
+
 # Step 7: Push
 echo -e "${YELLOW}[8/8] Pushing to GitHub...${NC}"
 if [ "$NO_PUSH" = true ]; then
@@ -200,7 +217,7 @@ else
     else
         git config user.name "dhanytv-updater"
         git config user.email "dhanytv-updater@users.noreply.github.com"
-        git add "$TARGET_FILE" "dhanytv-ott.m3u" "$EPG_OUTPUT" "update-script/"
+        git add "$TARGET_FILE" "dhanytv-ott.m3u" "$EPG_OUTPUT" "update-script/" "televizo/"
         CHANNEL_COUNT=$(grep -c '#EXTINF' "$TARGET_FILE" || echo "0")
         OTT_CHANNEL_COUNT=$(grep -c '#EXTINF' dhanytv-ott.m3u 2>/dev/null || echo "0")
         EPG_CHANNELS=$(grep -c '<channel ' "$EPG_OUTPUT" 2>/dev/null || echo "0")

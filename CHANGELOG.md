@@ -13,6 +13,42 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/), dan project in
 memakai penamaan tanggal (rolling release, bukan versi semantik) karena playlist
 diperbarui otomatis.
 
+## [2026-11-29]
+
+### Added
+- **Urutan channel berdasarkan popularitas.** `update-script/popularity.json`
+  menyimpan 12 tier (FTA nasional → pay-TV → lokal daerah → berita/olahraga
+  internasional → regional → benua) berisi 259 kanal. `update-script/sort_channels.py`
+  mengurutkan playlist dengan tabel itu; kanal di luar tabel menyusul per grup
+  lalu alfabetis.
+- **Fallback menumpuk.** Kanal yang punya beberapa sumber diletakkan berurutan:
+  sumber utama memakai nama aslinya, salinan berikutnya diberi akhiran
+  `(2)`, `(3)`, … supaya cadangan langsung terlihat saat sumber pertama mati.
+- **Varian Televizo** di `televizo/`: `dhanytv-televizo.m3u8` (841 kanal) dan
+  `dhanytv-televizo-id.m3u8` (193 kanal Indonesia), dibangun oleh
+  `update-script/make_televizo.py` mengikuti riset format Televizo 1.9.9.44-d
+  (`url-tvg` + `x-tvg-url`, pasangan `http-referrer`/`http-referer`, DASH
+  ber-DRM dibuang).
+- **Unit test** di `update-script/tests/` (7 test): bundel `#KODIPROP` tidak
+  boleh lepas dari `#EXTINF`, penomoran fallback, idempotensi, urutan
+  popularitas, mode `--check`, dan aturan generator Televizo.
+- **QC ketat** `qc.py` (struktural + uji tayang) dipakai untuk memverifikasi
+  hasil sebelum commit.
+
+### Changed
+- `update_playlist.sh` dan `.github/workflows/auto-update.yml` menjalankan
+  pengurutan + pembangunan varian Televizo tepat sebelum safety gate, lalu
+  meng-commit `televizo/`. Unit test ikut dijalankan di langkah syntax-check.
+- README: statistik diperbarui ke angka nyata (859 / 829 / 879 EPG) dan
+  ditambah bagian urutan channel, fallback, serta varian Televizo.
+
+### Fixed
+- Pengurutan tidak pernah memisahkan baris `#EXTVLCOPT`/`#KODIPROP`/`license_key`
+  dari `#EXTINF`-nya — 88 baris properti di playlist berada **sebelum**
+  `#EXTINF`, dan memisahkannya akan mematikan kanal ClearKey.
+- Nama sumber utama tidak diubah, jadi favorit pengguna di player tidak pecah;
+  `tvg-id` dan `group-title` juga tidak disentuh sehingga EPG tetap cocok.
+
 ## [2026-11-27]
 
 ### Fixed
