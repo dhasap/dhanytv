@@ -96,7 +96,9 @@ def struct_check(playlist: Path, epg: Path | None, sort_script: Path | None) -> 
     if "url-tvg=" not in header or "x-tvg-url=" not in header:
         problems.append("header tidak memuat url-tvg + x-tvg-url")
 
-    dup_url = [u for u, n in Counter(e["url"] for e in ents).items() if n > 1]
+    # URL boleh sama kalau nama kanalnya beda (alias: TVRI vs TVRI Nasional HLS
+    # memakai satu stream). Cacat hanya kalau URL dan namanya kembar.
+    dup_url = [u for (u, _n), c in Counter((e["url"], e["name"]) for e in ents).items() if c > 1]
     if dup_url:
         problems.append(f"{len(dup_url)} URL ganda")
     dup_name = [n for n, c in Counter(e["name"] for e in ents).items() if c > 1]
