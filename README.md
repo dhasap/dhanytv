@@ -23,14 +23,13 @@
 
 ## ⚽ Nonton Piala Dunia 2026 GRATIS
 
-Piala Dunia FIFA 2026 (11 Juni – 19 Juli 2026). **TVRI memegang hak siar di Indonesia, tapi TIDAK menyiarkan online** via tvri.go.id — gratis hanya lewat **TV digital terestrial (DVB-T2)**, atau online berbayar via **MAXStream (Telkomsel) / Folaplay**. Channel sepak bola lain tersedia di playlist ini, grup **`WorldCup 2026`** + channel bola di **`Indonesia Channels`**:
+Piala Dunia FIFA 2026 (11 Juni – 19 Juli 2026). **TVRI memegang hak siar di Indonesia, tapi TIDAK menyiarkan online** via tvri.go.id — gratis hanya lewat **TV digital terestrial (DVB-T2)**, atau online berbayar via **MAXStream (Telkomsel) / Folaplay**. Channel sepak bola lain tersedia di playlist ini, grup **`WorldCup 2026`**:
 
 | Channel | Acara | Format |
 |---------|-------|--------|
 | **TVRI Nasional** | Siaran nasional FTA (bukan stream WC online) | HLS — jalan di semua player |
 | **TVP Sport, JOJ Sport, ČT Sport** | Feed olahraga (ada EPG jadwal asli) | DASH/DRM — butuh TiviMate / OTT Navigator / Kodi |
 | **RTB Go Live & Aneka** | Feed Brunei (geo-locked) | HLS — mungkin geo-block dari luar negeri |
-| **TransTV, Trans7, Metro TV** | Bola Indonesia | HLS — jalan di semua player |
 | **beIN Sports, SPOTV, Champions TV** | Liga top Eropa | DASH/DRM — butuh TiviMate / OTT Navigator / Kodi |
 
 > 💡 Kalau muncul **"siaran ini tidak didukung"**, itu channel format **DASH + DRM** — pakai **TiviMate**, **OTT Navigator**, atau **Kodi** (bukan VLC). Atau pilih channel HLS (non-DRM) di grup **Indonesia Channels** yang jalan di player apa pun.
@@ -209,7 +208,7 @@ Source M3U (×2) → merge_source → merge_extra → merge_international → cl
 
 - ✅ Tarik source terbaru + sanitasi link
 - ✅ **URL source disimpan di GitHub Secrets** (`PLAYLIST_SOURCE`, `PLAYLIST_SOURCE_2`) — tidak pernah ditulis di kode
-- ✅ **Channel Piala Dunia 2026 & Bola Indonesia selalu di-inject ulang** (tidak pernah terhapus)
+- ✅ **Channel Piala Dunia 2026 selalu di-inject ulang** (tidak pernah terhapus)
 - ✅ Tambah channel internasional dari [iptv-org](https://github.com/iptv-org/iptv) (27 negara)
 - ✅ Deduplikasi + **buang channel mati otomatis lewat `blocklist.txt`** + fix syntax M3U
 - ✅ Generate playlist OTT-friendly (HLS, non-DRM)
@@ -284,7 +283,7 @@ git clone https://github.com/dhasap/dhanytv.git && cd dhanytv
 # Merge dari source
 python3 update-script/merge_source.py <source.m3u> --target dhanytv.m3u
 
-# Inject channel kurasi (World Cup, Bola Indonesia)
+# Inject channel kurasi (World Cup)
 python3 update-script/merge_extra.py
 
 # Merge channel internasional (iptv-org)
