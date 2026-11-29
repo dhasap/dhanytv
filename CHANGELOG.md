@@ -13,6 +13,16 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/), dan project in
 memakai penamaan tanggal (rolling release, bukan versi semantik) karena playlist
 diperbarui otomatis.
 
+## [2026-11-29] — dokumentasi Televizo
+
+### Changed
+- `televizo/README.md` ditulis ulang: panduan pasang 5 langkah dengan screenshot
+  layar awal ("Buat playlist" / "Pengaturan"), cara isi EPG manual
+  ("New EPG" → "Link to the EPG"), interval update, dan solusi
+  "This playlist already exists".
+- Link Televizo di README utama & dokumen Televizo diganti short link:
+  `bit.ly/dhanytv-televizo` (842 kanal) dan `bit.ly/dhanytv-televizo-id` (193 kanal).
+
 ## [2026-11-29]
 
 ### Added

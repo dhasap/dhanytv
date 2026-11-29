@@ -61,17 +61,17 @@ Salin salah satu link di bawah ke IPTV player kamu:
 |------|------------|
 | `https://raw.githubusercontent.com/dhasap/dhanytv/main/dhanytv.m3u` | ⭐ Playlist utama (lengkap, termasuk DASH/DRM) |
 | `https://raw.githubusercontent.com/dhasap/dhanytv/main/dhanytv-ott.m3u` | 📺 Playlist OTT-friendly / Smart TV (non-DASH/DRM, HLS saja) |
-| `https://raw.githubusercontent.com/dhasap/dhanytv/main/televizo/dhanytv-televizo.m3u8` | 📱 Khusus APK Televizo (penuh, DRM DASH dibuang) |
-| `https://raw.githubusercontent.com/dhasap/dhanytv/main/televizo/dhanytv-televizo-id.m3u8` | 🇮🇩 Khusus APK Televizo — Indonesia saja |
+| **`https://bit.ly/dhanytv-televizo`** | 📱 Khusus APK Televizo (penuh, DRM DASH dibuang) |
+| **`https://bit.ly/dhanytv-televizo-id`** | 🇮🇩 Khusus APK Televizo — Indonesia saja |
 | `https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml` | 🗓️ EPG XMLTV (jadwal acara) |
 
-**Short link:** [`bit.ly/dhanytv`](https://bit.ly/dhanytv) · [`bit.ly/dhanytv-ott`](https://bit.ly/dhanytv-ott) · [`bit.ly/dhanytv-epg`](https://bit.ly/dhanytv-epg)
+**Short link:** [`bit.ly/dhanytv`](https://bit.ly/dhanytv) · [`bit.ly/dhanytv-ott`](https://bit.ly/dhanytv-ott) · [`bit.ly/dhanytv-televizo`](https://bit.ly/dhanytv-televizo) · [`bit.ly/dhanytv-televizo-id`](https://bit.ly/dhanytv-televizo-id) · [`bit.ly/dhanytv-epg`](https://bit.ly/dhanytv-epg)
 
 | Statistik | Jumlah |
 |-----------|--------|
 | Channel playlist utama | **859** |
 | Channel OTT-friendly | **829** |
-| Channel varian Televizo | **841** (penuh) · **193** (Indonesia) |
+| Channel varian Televizo | **842** (penuh) · **193** (Indonesia) |
 | Channel dengan EPG | **879** (semua tvg-id di playlist tercakup) |
 | Programme entries | **23.800+** |
 | Negara | **55 grup/negara** |
@@ -178,10 +178,15 @@ Yang **tidak** diubah saat pengurutan: nama sumber utama (favorit di player tida
 
 Dua file khusus APK **Televizo**, dibuat mengikuti [spesifikasi format Televizo](televizo/README.md):
 
-| File | Isi | Kegunaan |
-|------|-----|----------|
-| `televizo/dhanytv-televizo.m3u8` | **841 channel** — semua grup, kanal DASH ber-DRM dibuang | Pengguna Televizo yang mau daftar penuh |
-| `televizo/dhanytv-televizo-id.m3u8` | **193 channel** — Indonesia saja (grup tidak diubah) | Yang cuma butuh channel lokal |
+| Link pendek | Channel | Isi | Kegunaan |
+|---|---:|---|---|
+| **https://bit.ly/dhanytv-televizo** | **842** | Semua grup, kanal DASH ber-DRM dibuang | Pengguna Televizo yang mau daftar penuh |
+| **https://bit.ly/dhanytv-televizo-id** | **193** | Indonesia saja (grup tidak diubah) | Yang cuma butuh channel lokal |
+
+![Layar awal Televizo — tombol Buat playlist dan Pengaturan](televizo/img/01-layar-awal.jpg)
+
+Panduan pasang lengkap (termasuk EPG manual, interval update, dan solusi
+"playlist already exists") ada di **[`televizo/README.md`](televizo/README.md)**.
 
 Bedanya dengan playlist utama: header `#EXTM3U` selalu memuat `url-tvg` **dan** `x-tvg-url`, setiap entri yang butuh Referer/User-Agent diberi pasangan `#EXTVLCOPT:http-referrer` + `http-referer`, dan kanal DRM (ClearKey/Widevine) tidak dimasukkan karena Televizo tidak bisa memutarnya tanpa lisensi.
 
@@ -237,8 +242,9 @@ Hasil uji terakhir (dari VPS luar Indonesia): **951 channel · 731 `ok` (77%) ·
 ├── dhanytv.m3u                 # Playlist utama (920+ channel)
 ├── dhanytv-ott.m3u             # Playlist OTT-friendly (829 channel, non-DASH/DRM)
 ├── televizo/                   # Varian khusus APK Televizo (penuh + Indonesia)
-│   ├── dhanytv-televizo.m3u8   # 841 channel, DRM DASH dibuang
+│   ├── dhanytv-televizo.m3u8   # 842 channel, DRM DASH dibuang
 │   ├── dhanytv-televizo-id.m3u8# 193 channel Indonesia
+│   └── img/01-layar-awal.jpg   # screenshot panduan
 │   └── README.md               # Aturan format + cara pakai
 ├── update-script/popularity.json  # Tabel peringkat popularitas channel
 ├── update-script/sort_channels.py # Pengurut + penumpuk fallback
