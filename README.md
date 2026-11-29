@@ -59,11 +59,11 @@ Salin salah satu link di bawah ke IPTV player kamu:
 
 | Link | Keterangan |
 |------|------------|
-| `https://raw.githubusercontent.com/dhasap/dhanytv/main/dhanytv.m3u` | ⭐ Playlist utama (lengkap, termasuk DASH/DRM) |
-| `https://raw.githubusercontent.com/dhasap/dhanytv/main/dhanytv-ott.m3u` | 📺 Playlist OTT-friendly / Smart TV (non-DASH/DRM, HLS saja) |
+| **`https://bit.ly/dhanytv`** | ⭐ Playlist utama (lengkap, termasuk DASH/DRM) |
+| **`https://bit.ly/dhanytv-ott`** | 📺 Playlist OTT-friendly / Smart TV (non-DASH/DRM, HLS saja) |
 | **`https://bit.ly/dhanytv-televizo`** | 📱 Khusus APK Televizo (penuh, DRM DASH dibuang) |
 | **`https://bit.ly/dhanytv-televizo-id`** | 🇮🇩 Khusus APK Televizo — Indonesia saja |
-| `https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml` | 🗓️ EPG XMLTV (jadwal acara) |
+| **`https://bit.ly/dhanytv-epg`** | 🗓️ EPG XMLTV (jadwal acara) |
 
 **Short link:** [`bit.ly/dhanytv`](https://bit.ly/dhanytv) · [`bit.ly/dhanytv-ott`](https://bit.ly/dhanytv-ott) · [`bit.ly/dhanytv-televizo`](https://bit.ly/dhanytv-televizo) · [`bit.ly/dhanytv-televizo-id`](https://bit.ly/dhanytv-televizo-id) · [`bit.ly/dhanytv-epg`](https://bit.ly/dhanytv-epg)
 
@@ -96,11 +96,11 @@ Salin salah satu link di bawah ke IPTV player kamu:
 
 1. Buka player → **Add Playlist** / **Tambah Playlist**
 2. Pilih **M3U URL**
-3. Paste: `https://raw.githubusercontent.com/dhasap/dhanytv/main/dhanytv.m3u`
+3. Paste: `https://bit.ly/dhanytv`
 4. Simpan, tunggu loading selesai.
 
 EPG sudah tertanam di header playlist. Kalau jadwal tidak muncul, tambah URL EPG manual:
-`https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml`
+`https://bit.ly/dhanytv-epg`
 
 ### 3. Channel "tidak didukung"?
 
@@ -310,11 +310,28 @@ Channel manual (yang tidak ada di source) ditambahkan di **`update-script/extra_
 
 ### 🌟 Kontributor
 
-Terima kasih untuk yang sudah bantu bikin playlist ini tetap hidup:
-
-- **[Tesjiwa](https://github.com/Tesjiwa)** — menemukan relay ANTV (Vidio 782) yang bisa dipakai publik, plus laporan channel mati yang detail di [#44](https://github.com/dhasap/dhanytv/issues/44). ANTV HD sekarang aktif di playlist berkat ini.
-
-Mau namamu di sini? Kirim PR atau laporan channel mati yang jelas — kontribusi yang kepakai akan dicatat.
+<table>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://github.com/dhasap">
+        <img src="https://github.com/dhasap.png?size=200" width="96" alt="dhasap"><br>
+        <sub><b>dhasap</b></sub>
+      </a>
+    </td>
+    <td align="center" width="140">
+      <a href="https://github.com/Tesjiwa">
+        <img src="https://github.com/Tesjiwa.png?size=200" width="96" alt="Tesjiwa"><br>
+        <sub><b>Tesjiwa</b></sub>
+      </a>
+    </td>
+    <td align="center" width="140">
+      <a href="https://github.com/dhasap/dhanytv/issues">
+        <img src="https://img.shields.io/badge/+-kontributor-2b3137?style=flat-square" alt="jadilah kontributor"><br>
+        <sub><b>kamu?</b></sub>
+      </a>
+    </td>
+  </tr>
+</table>
 
 ---
 
