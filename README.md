@@ -183,10 +183,16 @@ Dua file khusus APK **Televizo**, dibuat mengikuti [spesifikasi format Televizo]
 | **https://bit.ly/dhanytv-televizo** | **842** | Semua grup, kanal DASH ber-DRM dibuang | Pengguna Televizo yang mau daftar penuh |
 | **https://bit.ly/dhanytv-televizo-id** | **193** | Indonesia saja (grup tidak diubah) | Yang cuma butuh channel lokal |
 
-![Layar awal Televizo — tombol Buat playlist dan Pengaturan](televizo/img/01-layar-awal.jpg)
+| 1. Buka Televizo | 2. Pilih M3U baru | 3. Isi nama + tautan |
+|---|---|---|
+| ![Layar awal](televizo/img/01-layar-awal.jpg) | ![Menu playlist](televizo/img/02-menu-playlist.jpg) | ![Form playlist](televizo/img/03-form-playlist.jpg) |
 
-Panduan pasang lengkap (termasuk EPG manual, interval update, dan solusi
-"playlist already exists") ada di **[`televizo/README.md`](televizo/README.md)**.
+| 4. Simpan | 5. Daftar grup | 6. Nonton + EPG |
+|---|---|---|
+| ![Dialog peringatan](televizo/img/04-peringatan-simpan.jpg) | ![Daftar grup](televizo/img/05-daftar-grup.jpg) | ![SCTV + jadwal](televizo/img/06-sctv-jadwal.jpg) |
+
+Tutorial lengkap 6 langkah (EPG manual, interval update, solusi "playlist already
+exists") ada di **[`televizo/README.md`](televizo/README.md)**.
 
 Bedanya dengan playlist utama: header `#EXTM3U` selalu memuat `url-tvg` **dan** `x-tvg-url`, setiap entri yang butuh Referer/User-Agent diberi pasangan `#EXTVLCOPT:http-referrer` + `http-referer`, dan kanal DRM (ClearKey/Widevine) tidak dimasukkan karena Televizo tidak bisa memutarnya tanpa lisensi.
 
@@ -244,7 +250,7 @@ Hasil uji terakhir (dari VPS luar Indonesia): **951 channel · 731 `ok` (77%) ·
 ├── televizo/                   # Varian khusus APK Televizo (penuh + Indonesia)
 │   ├── dhanytv-televizo.m3u8   # 842 channel, DRM DASH dibuang
 │   ├── dhanytv-televizo-id.m3u8# 193 channel Indonesia
-│   └── img/01-layar-awal.jpg   # screenshot panduan
+│   └── img/                    # 6 screenshot tutorial pasang
 │   └── README.md               # Aturan format + cara pakai
 ├── update-script/popularity.json  # Tabel peringkat popularitas channel
 ├── update-script/sort_channels.py # Pengurut + penumpuk fallback

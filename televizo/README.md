@@ -1,9 +1,8 @@
 # 📱 Playlist Televizo — DhanyTV
 
-Dua playlist khusus APK **[Televizo](https://televizo.net/)** (Android TV / HP / tablet).
-Isinya sama dengan playlist utama `dhanytv.m3u`, tapi sudah disesuaikan dengan cara
-Televizo membaca M3U: header EPG di baris pertama, `#EXTVLCOPT` per kanal, dan
-kanal DASH ber-DRM dibuang supaya tidak jadi entri "tidak bisa diputar".
+Tutorial bergambar untuk memasang playlist DhanyTV di APK
+**[Televizo](https://televizo.net/)** (Android TV / HP / tablet): dari layar kosong
+sampai siaran jalan lengkap dengan jadwal acara.
 
 ## 🔗 Link (pendek)
 
@@ -26,50 +25,108 @@ https://raw.githubusercontent.com/dhasap/dhanytv/main/televizo/dhanytv-televizo-
 
 ---
 
-## 🖼️ Layar pertama Televizo
+# 🧭 Tutorial pasang (6 langkah)
 
-![Layar awal Televizo](img/01-layar-awal.jpg)
+## 1. Buka Televizo
 
-Saat aplikasi baru dipasang, Televizo menampilkan layar kosong: _Televizo tidak
-menyediakan konten apa pun, kamu harus menambahkan playlist sendiri._ Di bawah ada
-dua tombol:
+<img src="img/01-layar-awal.jpg" alt="Layar awal Televizo dengan tombol Buat playlist dan Pengaturan" width="300">
 
-- **Buat playlist** — untuk menambah M3U lewat tautan (yang kita pakai).
-- **Pengaturan** — bahasa, tampilan, dan batas EPG aktif.
+Saat pertama dipasang, Televizo cuma menampilkan layar kosong — aplikasi ini
+**tidak menyediakan konten apa pun**, semua playlist ditambahkan sendiri.
+Di bawah ada dua tombol:
 
----
+- **Buat playlist** → menambah M3U lewat tautan (yang kita pakai).
+- **Pengaturan** → bahasa, tampilan, dan batas *Active EPG*.
 
-## ⚙️ Cara pasang (5 langkah)
+## 2. Pilih jenis playlist: M3U
 
-1. Buka Televizo → tekan **Buat playlist**.
-2. Pilih sumber **tautan/URL** (bukan file), lalu tempel salah satu link:
-   - lengkap: `https://bit.ly/dhanytv-televizo`
-   - Indonesia saja: `https://bit.ly/dhanytv-televizo-id`
-3. Beri nama bebas, misal **DhanyTV** atau **DhanyTV ID**.
-4. Pastikan opsi **“Load EPG from playlist (if available)”** aktif — header file
-   sudah memuat `url-tvg` dan `x-tvg-url`, jadi jadwal acara ikut terisi tanpa
-   perlu mengisi link EPG manual.
-5. Simpan, tunggu proses muat selesai (di Android TV ± 30 detik untuk 800+ kanal).
-   Kanal muncul urut dari yang paling sering ditonton.
+<img src="img/02-menu-playlist.jpg" alt="Menu Buat playlist: Playlist M3U baru atau Playlist Xstream Codes baru" width="300">
 
-> Ganti playlist lama? Hapus dulu yang lama. Televizo menolak link yang sama
-> dengan pesan **“This playlist already exists”**.
+Tekan **Buat playlist**, lalu muncul dua pilihan:
+
+| Pilihan | Dipakai? |
+|---|---|
+| **Playlist M3U baru** | ✅ **pilih ini** — file kita berformat M3U/M3U8 |
+| **Playlist Xstream Codes baru** | ❌ tidak — itu untuk server Xtream (host + user + password) |
+
+## 3. Isi nama dan tautan
+
+<img src="img/03-form-playlist.jpg" alt="Form Playlist M3U baru: nama dhanytv dan URL bit.ly" width="300">
+
+Pada form **Playlist M3U baru**:
+
+1. **Nama playlist** — bebas, contoh `dhanytv` (atau `dhanytv-id` untuk varian Indonesia).
+2. **Tautan playlist** — tempel `https://bit.ly/dhanytv-televizo`. Harus berawalan
+   `http://`, `https://`, atau `ftp://`. Tombol *“Atau lampirkan sebuah berkas”*
+   hanya dipakai kalau file sudah diunduh manual.
+3. Biarkan **Nyalakan playlist** menyala.
+4. Nyalakan **Muat EPG dari playlist** — header file sudah memuat `url-tvg` dan
+   `x-tvg-url`, jadi jadwal acara langsung terisi tanpa input EPG manual.
+5. Nyalakan **Gunakan semua EPG**.
+6. **Seberapa sering diperbarui?** → **Setiap hari** (repo diperbarui otomatis
+   07:00 WIB).
+7. **Jenis arsip** dan **Durasi arsip** → biarkan **Auto**.
+
+Kalau ada kolom **User-Agent**, biarkan **Gunakan User-Agent default** tercentang —
+header per kanal sudah membawa UA/Referer sendiri lewat `#EXTVLCOPT`.
+
+## 4. Simpan dan setujui peringatan
+
+<img src="img/04-peringatan-simpan.jpg" alt="Dialog Peringatan Televizo dengan tombol Simpan" width="300">
+
+Tekan ikon **✓** di kanan atas. Televizo menampilkan dialog **Peringatan** bahwa
+aplikasi tidak bertanggung jawab atas isi playlist pihak ketiga. Centang
+**Jangan tampilkan lagi**, lalu tekan **Simpan**.
+
+> Tautan yang sama tidak bisa ditambah dua kali — muncul pesan
+> **“This playlist already exists”**. Hapus dulu playlist lama kalau mau
+> memasang ulang.
+
+## 5. Daftar grup channel muncul
+
+<img src="img/05-daftar-grup.jpg" alt="Daftar grup channel Televizo: Semua saluran 842" width="300">
+
+Setelah dimuat, muncul daftar grup. Isi varian lengkap:
+
+| Grup | Jumlah |
+|---|---:|
+| Semua saluran | 842 |
+| Indonesia Channels | 109 |
+| Sports | 108 |
+| Brazil | 41 |
+| News | 25 |
+| Kids | 21 |
+| Premium Movies | 17 |
+| Japan | 15 |
+| Local Channels | 11 |
+| Indonesian Entertainment & Movies | 9 |
+| HBO Group | 5 |
+
+Di atas daftar ada **Semua saluran**, **Terakhir ditonton**, dan **Favorit** —
+tekan ikon bintang untuk menandai channel favorit.
+
+Urutan channel mengikuti popularitas: FTA nasional paling atas (RCTI, SCTV,
+Indosiar, …), sumber cadangan menempel tepat di bawah kanal induk sebagai
+`(2)`, `(3)` — kalau sumber utama mati, tinggal geser satu baris ke bawah.
+
+## 6. Nonton + cek jadwal (EPG)
+
+<img src="img/06-sctv-jadwal.jpg" alt="SCTV memutar Cinta Seluas Samudra dengan jadwal acara di bawahnya" width="300">
+
+Channel langsung diputar, dan di bawah player tampil **jadwal acara** dari
+`epg.xml` — nama program, jam mulai–selesai, dan durasi (mis. *Arsenal Vs Man City
+– Premier League – Live*, 23:30–01:32, “2 jam 8 menit”). Ini bukti EPG match
+lewat `tvg-id`.
 
 ### Kalau EPG tidak muncul
 
-Buka **Pengaturan → EPG → New EPG**, isi:
+**Pengaturan → EPG → New EPG**:
 
 - **EPG name**: `DhanyTV`
 - **Link to the EPG**: `https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml`
 
-Lalu **Assign program guide** ke playlist DhanyTV. EPG di file ini memuat 864
-kanal dan seluruh `tvg-id` di playlist ada di dalamnya (0 kanal tanpa EPG).
-
-### Interval update
-
-**Pengaturan → How often to update?** — pilih **Everyday** (playlist di repo
-diperbarui otomatis tiap hari 07:00 WIB). Hindari mengaktifkan banyak EPG
-sekaligus di perangkat lemah; Televizo punya batas *Active EPG*.
+Lalu **Assign program guide** ke playlist DhanyTV. `epg.xml` memuat 864 channel
+dan seluruh `tvg-id` di playlist ada di dalamnya (0 kanal tanpa EPG).
 
 ---
 
@@ -83,10 +140,6 @@ sekaligus di perangkat lemah; Televizo punya batas *Active EPG*.
 | DASH ber-DRM (ClearKey/CENC/Widevine) | ❌ dibuang (18 kanal) | ❌ dibuang |
 | Urutan | sama dengan playlist utama | sama, subset Indonesia |
 | Fallback (`(2)`, `(3)`) | menempel di bawah kanal induk | sama |
-
-Urutan mengikuti popularitas: FTA nasional di atas (RCTI, SCTV, Indosiar, …),
-lalu fallback sumber kedua/ketiga tepat di bawahnya — jadi kalau sumber utama
-mati, tinggal geser satu baris ke bawah.
 
 ---
 
@@ -127,8 +180,8 @@ python3 update-script/make_televizo.py dhanytv.m3u \
 ```
 
 Laporan jumlah masuk/keluar, kanal DRM yang dibuang, header yang ditambal, dan
-`tvg-id` tanpa EPG ada di `report.json`. Langkah ini sudah otomatis dijalankan
-setiap auto-update, sebelum Safety Gate.
+`tvg-id` tanpa EPG ada di `report.json`. Langkah ini otomatis dijalankan setiap
+auto-update, sebelum Safety Gate.
 
 ## ✅ QC terakhir
 
