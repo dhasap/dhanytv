@@ -13,6 +13,21 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/), dan project in
 memakai penamaan tanggal (rolling release, bukan versi semantik) karena playlist
 diperbarui otomatis.
 
+## [2026-11-30] — web player
+
+### Fixed
+- **Web**: Beranda kosong ("Tidak ada channel") setelah pindah dari tab Favorit —
+  filter bintang terbawa ke rute `#/`. Sekarang rute beranda mereset filter.
+- **Web**: Stream Proxy menerima URL ngawur ("bukan-url") tanpa peringatan;
+  semua channel berheader jadi gagal. Kini divalidasi (harus domain http/https)
+  dengan pesan error di dialog Pengaturan.
+- **Web**: pesan tab Favorit kosong kini "Belum ada favorit" + petunjuk.
+- **Web**: fade kiri baris channel di layar sempit memotong kartu pertama.
+
+### Added
+- Dokumentasi web player di README utama + `web/README.md` dengan 3 screenshot
+  (beranda, memutar RCTI, halaman Panduan).
+
 ## [2026-11-29] — dokumentasi Televizo
 
 ### Changed

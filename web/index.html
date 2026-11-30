@@ -56,6 +56,7 @@
       <h2 id="modal-title">⚙ Pengaturan</h2>
       <label for="proxy-url">Stream Proxy URL <span style="color:var(--text-muted);font-weight:400">(opsional)</span></label>
       <input id="proxy-url" class="search-input" style="padding-left:14px;margin:6px 0 8px" type="url" placeholder="https://nama-worker.workers.dev" />
+      <p id="proxy-err" class="hint" style="color:#f87171;margin:0 0 8px;display:none"></p>
       <p class="modal-help">Dibutuhkan untuk channel <b>Lengkap/DRM</b> &amp; channel berheader (Referer/User-Agent) atau yang kena CORS. Deploy <code>web/proxy/worker.js</code> ke Cloudflare Workers, lalu tempel URL-nya di sini. Channel HLS biasa tidak butuh ini.</p>
       <div class="modal-actions">
         <button id="proxy-clear" class="fav-btn" style="margin:0">Hapus</button>
@@ -74,6 +75,6 @@
     <p style="margin-top:6px;opacity:.8">1000+ channel live · HLS &amp; DASH/DRM · EPG XMLTV · bisa di-install (PWA).</p>
   </footer>
 
-  <script type="module" src="src/main.js?v=20261125v"></script>
+  <script type="module" src="src/main.js?v=20261130c"></script>
 </body>
 </html>

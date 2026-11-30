@@ -9,9 +9,19 @@ memutar stream **HLS / DASH (DRM)** langsung di browser — tanpa install aplika
 - **DASH (`.mpd`) via Shaka Player** dengan EME.
 - **ClearKey**: parse `license_key` (JSON `{"kid":"key"}` atau `kid:key` hex) → `drm.clearKeys` Shaka.
 - **Widevine**: `license_key` berupa URL → license server EME (`com.widevine.alpha`). *Tidak jalan di iOS/Safari.*
-- Toggle mode **OTT (kompatibel)** ↔ **Lengkap (1042 channel, DRM aktif)**.
+- Toggle mode **OTT (kompatibel)** ↔ **Lengkap (863 channel, DRM aktif)**.
 - **Stream Proxy** (`proxy/worker.js`, Cloudflare Worker): inject header `Referer`/`User-Agent`/`Origin`, tambah CORS, proxy manifest + segmen, **rewrite URL di dalam manifest** (HLS & DASH) agar ikut lewat proxy. Atur URL-nya di **Pengaturan (⚙)**.
 - Channel berheader / DRM otomatis dirutekan lewat proxy (request filter Shaka & manifest rewrite untuk HLS).
+
+## 📸 Tampilan
+
+| Beranda | Memutar channel |
+|---|---|
+| ![Beranda](../docs/img/web-beranda.jpg) | ![Player RCTI](../docs/img/web-player.jpg) |
+
+| Panduan (EPG) |
+|---|
+| ![Panduan](../docs/img/web-panduan.jpg) |
 
 ## ✨ Pengalaman (UI/UX)
 
@@ -94,3 +104,16 @@ global Cloudflare (butuh proxy di VPS Indonesia). Channel HLS biasa diputar lang
 
 Website ini **tidak meng-host konten apa pun** — hanya memutar tautan publik dari
 playlist repo. Lihat [`DISCLAIMER.md`](../DISCLAIMER.md).
+
+## 🐞 Perbaikan terakhir (2026-11-30)
+
+- **Beranda kosong setelah tab Favorit.** Balik dari *Favorit* ke *Beranda* dulu
+  membawa filter bintang, jadi grid tampil "Tidak ada channel" padahal 831 channel
+  ada. Sekarang rute `#/` selalu mereset filter ke *Semua channel*.
+- **Validasi Stream Proxy.** Sebelumnya string ngawur ("bukan-url") ikut tersimpan
+  dan semua channel berheader gagal. Sekarang host wajib berupa domain, skema
+  otomatis `https://`, dan pesan error tampil di dialog Pengaturan.
+- **Pesan favorit kosong** sekarang "Belum ada favorit" + cara menyimpannya,
+  bukan "Tidak ada channel".
+- **Mobile**: fade kiri baris "Lanjut nonton / Sedang tayang" tidak lagi memotong
+  kartu pertama.

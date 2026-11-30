@@ -10,8 +10,28 @@ const LS_KEY = 'dhany_proxy';
 export function getProxyBase() {
   try { return (localStorage.getItem(LS_KEY) || '').trim().replace(/\/+$/, ''); } catch { return ''; }
 }
+/**
+ * Simpan URL proxy. Mengembalikan { ok, value } atau { ok:false, error }.
+ * Tanpa validasi, string ngawur ("bukan-url") ikut tersimpan dan semua channel
+ * berheader jadi gagal karena URL proxy-nya tidak bisa dipanggil.
+ */
 export function setProxyBase(url) {
-  try { localStorage.setItem(LS_KEY, (url || '').trim()); } catch {}
+  const raw = (url || '').trim();
+  if (!raw) {
+    try { localStorage.removeItem(LS_KEY); } catch {}
+    return { ok: true, value: '' };
+  }
+  const withScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : `https://${raw}`;
+  let parsed;
+  try { parsed = new URL(withScheme); } catch { return { ok: false, error: 'URL proxy tidak valid' }; }
+  if (!/^https?:$/.test(parsed.protocol)) return { ok: false, error: 'Proxy harus http:// atau https://' };
+  // "https://bukan-url" lolos new URL() tapi bukan host yang bisa dipanggil.
+  if (!/\./.test(parsed.hostname) && parsed.hostname !== 'localhost') {
+    return { ok: false, error: 'Alamat proxy harus berupa domain, mis. https://nama.workers.dev' };
+  }
+  const clean = withScheme.replace(/\/+$/, '');
+  try { localStorage.setItem(LS_KEY, clean); } catch {}
+  return { ok: true, value: clean };
 }
 export function hasProxy() { return !!getProxyBase(); }
 

@@ -314,3 +314,11 @@ footer.app-footer a { color: var(--accent); }
   font-size: .78rem; padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: background .15s, border-color .15s;
 }
 .ov-btn:hover { background: rgba(255,255,255,.12); border-color: var(--text-muted); }
+
+/* Di layar sempit, fade kiri bikin kartu pertama kelihatan terpotong. */
+@media (max-width: 860px) {
+  .row-scroll {
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
+  }
+}

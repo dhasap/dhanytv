@@ -42,6 +42,7 @@ Piala Dunia FIFA 2026 (11 Juni – 19 Juli 2026). **TVRI memegang hak siar di In
 - [Cara Pakai](#-cara-pakai)
 - [Kategori Channel](#-kategori-channel)
 - [EPG (Electronic Program Guide)](#-epg-electronic-program-guide)
+- [Web Player (nonton di browser)](#-web-player-nonton-di-browser)
 - [Auto-Update Pipeline](#️-auto-update-pipeline)
 - [Struktur Repo](#-struktur-repo)
 - [Development](#️-development)
@@ -194,6 +195,37 @@ Tutorial lengkap 6 langkah (EPG manual, interval update, solusi "playlist alread
 exists") ada di **[`televizo/README.md`](televizo/README.md)**.
 
 Bedanya dengan playlist utama: header `#EXTM3U` selalu memuat `url-tvg` **dan** `x-tvg-url`, setiap entri yang butuh Referer/User-Agent diberi pasangan `#EXTVLCOPT:http-referrer` + `http-referer`, dan kanal DRM (ClearKey/Widevine) tidak dimasukkan karena Televizo tidak bisa memutarnya tanpa lisensi.
+
+---
+
+## 🌐 Web Player (nonton di browser)
+
+Selain playlist, repo ini punya **web player** statis di folder [`web/`](web/) — buka
+`web/index.html` (atau deploy ke Cloudflare Pages / Vercel, lihat
+[`web/DEPLOY.md`](web/DEPLOY.md)). Tidak perlu install aplikasi IPTV.
+
+![Beranda web dhanytv — baris "Sedang tayang sekarang" dan grid channel](docs/img/web-beranda.jpg)
+
+![Web dhanytv sedang memutar RCTI — judul, jadwal sekarang/berikutnya, channel terkait](docs/img/web-player.jpg)
+
+Sedang memutar **RCTI**: player diplay HLS langsung, di bawahnya tampil jadwal
+**Sekarang / Berikutnya** dari `epg.xml`, tombol ☆ Favoritkan, dan daftar
+**Channel terkait** satu grup.
+
+![Halaman Panduan (EPG) web dhanytv — 829 channel dengan jadwal](docs/img/web-panduan.jpg)
+
+| Fitur | Keterangan |
+|---|---|
+| Mode playlist | **OTT (kompatibel)** untuk semua player, **Lengkap** memakai `dhanytv.m3u` (863 channel, DASH/DRM via Shaka) |
+| EPG | Tab **Panduan**: jadwal per channel, progress acara, zona Asia/Jakarta |
+| Pencarian & kategori | Filter langsung dari 831 channel OTT |
+| Favorit | Simpan channel ke `localStorage`, muncul di tab **Favorit** |
+| Lanjut nonton | Riwayat tontonan terakhir di beranda |
+| PWA | Bisa di-install, shell di-cache service worker (stream tidak di-cache) |
+| Proxy | URL Cloudflare Worker opsional untuk channel yang butuh Referer/UA |
+
+> Stream DASH/DRM butuh **Shaka Player** (sudah dimuat dari CDN) dan idealnya lewat
+> stream proxy — atur di **⚙ Pengaturan**.
 
 ---
 

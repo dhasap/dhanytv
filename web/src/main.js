@@ -105,7 +105,12 @@ function route() {
   if (h.startsWith('channel/')) renderPlayer(decodeURIComponent(h.slice(8)));
   else if (h === 'guide') renderGuide();
   else if (h === 'favorit') { state.filterGroup = '__fav'; renderHome(); }
-  else renderHome();
+  else {
+    // Beranda = semua channel. Tanpa ini filter bintang dari tab Favorit
+    // ikut terbawa dan grid tampil kosong ("Tidak ada channel").
+    if (state.filterGroup === '__fav') state.filterGroup = 'all';
+    renderHome();
+  }
   setActiveNav(h);
   window.scrollTo(0, 0);
 }
@@ -227,7 +232,13 @@ function paintGrid() {
   $('#ph-title').textContent = state.query ? `Hasil "${state.query}"` : title;
   $('#ph-sub').textContent = `${list.length} channel · mode ${SOURCES[state.mode].label}`;
   const grid = $('#grid'), slot = $('#empty-slot');
-  if (!list.length) { grid.innerHTML = ''; slot.innerHTML = stateMsg('Tidak ada channel', 'Coba kata kunci atau kategori lain.'); return; }
+  if (!list.length) {
+    grid.innerHTML = '';
+    slot.innerHTML = state.filterGroup === '__fav' && !state.query
+      ? stateMsg('Belum ada favorit', 'Buka channel lalu tekan ☆ Favoritkan untuk menyimpannya di sini.')
+      : stateMsg('Tidak ada channel', 'Coba kata kunci atau kategori lain.');
+    return;
+  }
   slot.innerHTML = ''; grid.innerHTML = '';
   gridState = { list, n: 0 };
   appendChunk();
@@ -542,8 +553,16 @@ function bindSettings() {
   $('#modal-cancel').addEventListener('click', close);
   bd.addEventListener('click', (e) => { if (e.target === bd) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !bd.hidden) close(); });
-  $('#proxy-save').addEventListener('click', () => { setProxyBase($('#proxy-url').value); close(); if (location.hash.startsWith('#/channel/')) route(); });
-  $('#proxy-clear').addEventListener('click', () => { $('#proxy-url').value = ''; setProxyBase(''); });
+  $('#proxy-save').addEventListener('click', () => {
+    const res = setProxyBase($('#proxy-url').value);
+    const err = $('#proxy-err');
+    if (!res.ok) { err.textContent = res.error; err.style.display = 'block'; return; }
+    err.style.display = 'none';
+    $('#proxy-url').value = res.value;
+    close();
+    if (location.hash.startsWith('#/channel/')) route();
+  });
+  $('#proxy-clear').addEventListener('click', () => { $('#proxy-url').value = ''; setProxyBase(''); $('#proxy-err').style.display = 'none'; });
 }
 function initTheme() {
   const saved = localStorage.getItem('dhany_theme');
