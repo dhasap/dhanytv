@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 865,
+  "jumlah_masuk": 895,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 843,
+    "jumlah_keluar": 874,
     "dibuang_drm": 18,
     "dibuang_tanpa_tvg_id": 0,
-    "dibuang_duplikat": 4
+    "dibuang_duplikat": 3
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 194,
+    "jumlah_keluar": 212,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 197
+    "jumlah_kandidat_indonesia": 215
   },
   "drm_dibuang": [
     {
@@ -111,17 +111,17 @@
       "alasan": "penanda DRM pada URL (cenc)"
     },
     {
+      "nama": "EUROSPORT 1",
+      "group": "Sports",
+      "tvg_id": "auto.eurosport.1",
+      "url": "https://dash2.antik.sk/stream/nvidia_eurosport1/playlist_cenc.mpd",
+      "alasan": "penanda DRM pada URL (cenc)"
+    },
+    {
       "nama": "F1 TV",
       "group": "Sports",
       "tvg_id": "plex.tv.F1.Channel.plex",
       "url": "https://a184aivottlinear-a.akamaihd.net/OTTB/iad-nitro/live/clients/dash/enc/5fjow0mrvw/out/v1/f870533ee24b4f3bb98d2afe4b1e1bac/cenc.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
-    },
-    {
-      "nama": "MOTORVISION+ (DensTV)",
-      "group": "Sports",
-      "tvg_id": "Motorvision",
-      "url": "https://dash2.antik.sk/stream/nvidia_eurosport1/playlist_cenc.mpd",
       "alasan": "penanda DRM pada URL (cenc)"
     },
     {
@@ -159,12 +159,6 @@
       "nama": "Moji TV (DensTV)",
       "tvg_id": "auto.moji.tv",
       "url": "https://pull.daaiplus.com/live-DAAIPLUS/live-DAAIPLUS_HD.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "TVRI",
-      "tvg_id": "auto.tvri",
-      "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8",
       "alasan": "URL sudah dipakai entri lain"
     },
     {
@@ -312,7 +306,7 @@
       ]
     },
     {
-      "nama": "MDTV (Vidio)",
+      "nama": "MDTV (Vision+)",
       "tvg_id": "MDTV.id",
       "alasan": [
         "UA diambil dari KODIPROP/EXTHTTP",
@@ -378,7 +372,7 @@
   "jumlah_header_ditambal": 15,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 865,
+    "jumlah_channel_epg": 895,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
@@ -390,6 +384,7 @@
     "Bangladesh",
     "Brazil",
     "Brunei",
+    "Canada",
     "China",
     "Colombia",
     "Documentary",
@@ -400,6 +395,7 @@
     "General",
     "Germany",
     "HBO Group",
+    "Hong Kong",
     "India",
     "Indonesia Channels",
     "Indonesian Entertainment & Movies",
@@ -411,17 +407,18 @@
     "Kenya",
     "Kids",
     "Korea",
-    "Lifestyle",
     "Local Channels",
     "Malaysia",
     "Mexico",
     "Movies",
     "Music",
+    "Netherlands",
     "News",
     "Nigeria",
     "Pakistan",
     "Philippines",
     "Premium Movies",
+    "Qatar",
     "Religious",
     "Russia",
     "Saudi Arabia",
