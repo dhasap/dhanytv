@@ -25,10 +25,12 @@ dari jaringan yang tepat.**
 ## Catatan HTTP 424 / `dash-seg` pada astatv
 
 `/api/s/<id>.mpd` memakai segmen bertoken (`/api/d?...t=…`) yang dibuat saat
-manifest diminta. Saat server astatv sibuk, token itu sempat ditolak (424).
-Diuji ulang manual pada kanal yang sama (`5393`): init + dua segmen berurutan
-membalas `200` (93 KB dan 79 KB), jadi kegagalan tersebut transient di sisi
-server, bukan kesalahan URL playlist.
+manifest diminta. Kalau manifest diambil lama lalu segmen dinomori dari
+`startNumber` yang sudah basi, server membalas `424` (nomor segmen di luar
+jendela hidup). Uji ulang dengan manifest segar pada `477` dan `5393`:
+segmen pada `startNumber` dan beberapa nomor berikutnya membalas `200`
+(300–430 KB), jadi URL playlist benar; `424` adalah artefak uji, bukan cacat
+playlist.
 
 ## Bukti struktur
 
