@@ -26,7 +26,11 @@ import urllib.request
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/122.0 Safari/537.36')
 BASE = 'https://astatv.karaa.web.id'
-DASH_PROP_RE = re.compile(r'^#KODIPROP:.*manifest_type=(?:mpd|dash)\s*$', re.I)
+# Properti yang hanya berlaku untuk MPD/DRM; setelah diubah ke HLS repack
+# (tanpa enkripsi) semuanya harus dibuang agar player tidak mencoba DRM.
+DASH_PROP_RE = re.compile(
+    r'^#KODIPROP:(?:inputstream=|inputstreamaddon=|inputstream\.adaptive\.(?:manifest_type|license_type|license_key)=)',
+    re.I)
 
 
 def fetch(url: str, timeout: int = 60) -> str:
@@ -99,6 +103,43 @@ def block_name(block: list[str]) -> str:
     return extinf_of(block).rsplit(',', 1)[-1].strip()
 
 
+def repack_ok(base: str, cid: str, timeout: int = 25, attempts: int = 3) -> bool:
+    """True bila endpoint repack HLS astatv benar-benar menyajikan segmen.
+
+    ``/api/h`` sempat membalas 504 (job repack kehabisan waktu) atau playlist
+    yang segmennya 404. Menambahkan URL seperti itu ke varian OTT hanya
+    memindahkan kanal mati dari DASH ke HLS, jadi uji sampai segmen pertama.
+    """
+    import time
+    import urllib.parse
+    url = f'{base}/api/h/{cid}.m3u8'
+    body = ''
+    for attempt in range(attempts):
+        try:
+            body = fetch(url, timeout=timeout)
+            if '#EXTM3U' in body:
+                break
+        except Exception:  # noqa: BLE001
+            body = ''
+        time.sleep(2 * (attempt + 1))
+    seg = ''
+    for line in body.splitlines():
+        s = line.strip()
+        if s and not s.startswith('#'):
+            seg = s
+            break
+    if not seg or '#EXTM3U' not in body:
+        return False
+    seg_url = urllib.parse.urljoin(url, seg)
+    try:
+        req = urllib.request.Request(seg_url, headers={'User-Agent': UA})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            size = int(r.headers.get('Content-Length') or 1)
+            return 200 <= r.status < 300 and size > 0
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--main', default='dhanytv.m3u')
@@ -130,7 +171,21 @@ def main() -> int:
     ott_ids = {block_id(b) for b in ott_blocks}
     ott_names = {norm(block_name(b)) for b in ott_blocks}
 
-    added, skipped = [], 0
+    # Uji endpoint repack secara paralel; 504/timeout adalah kasus normal,
+    # jadi jangan sampai satu kanal memblokir build selama 25 detik.
+    candidates = [str(c.get('id')) for c in channels
+                  if str(c.get('id') or '')
+                  and (c.get('type') or '').lower() == 'dash'
+                  and (c.get('drm') or '').lower() == 'clearkey']
+    live_repack: set[str] = set()
+    if candidates:
+        import concurrent.futures as _fut
+        with _fut.ThreadPoolExecutor(max_workers=8) as pool:
+            for cid, ok in zip(candidates, pool.map(lambda i: repack_ok(a.base, i), candidates)):
+                if ok:
+                    live_repack.add(cid)
+
+    added, skipped, dead = [], 0, 0
     for c in channels:
         cid = str(c.get('id') or '')
         if not cid:
@@ -148,6 +203,9 @@ def main() -> int:
             continue
         if cid in ott_ids or norm(block_name(src)) in ott_names:
             skipped += 1
+            continue
+        if cid not in live_repack:
+            dead += 1
             continue
         block = [line for line in src if not DASH_PROP_RE.match(line.strip())]
         replaced = False
@@ -170,11 +228,11 @@ def main() -> int:
         open(a.ott, 'w', encoding='utf-8').write(head + body + '\n')
 
     print(f'astatv OTT: {len(added)} channel DASH/ClearKey ditambahkan sebagai HLS '
-          f'({skipped} dilewati)')
+          f'({skipped} dilewati, {dead} repack mati)')
     for x in added[:10]:
         print(f'    + {x["name"][:32]:34} {x["id"]}')
     if a.report:
-        json.dump({'added': added, 'skipped': skipped}, open(a.report, 'w'),
+        json.dump({'added': added, 'skipped': skipped, 'dead_repack': dead}, open(a.report, 'w'),
                   ensure_ascii=False, indent=1)
     return 0
 

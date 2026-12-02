@@ -8,7 +8,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dhasap/dhanytv?logo=git&logoColor=white)](https://github.com/dhasap/dhanytv/commits/main)
 [![Stars](https://img.shields.io/github/stars/dhasap/dhanytv?style=flat&logo=github)](https://github.com/dhasap/dhanytv/stargazers)
 [![Channels](https://img.shields.io/badge/channels-872-blue)](#-kategori-channel)
-[![OTT](https://img.shields.io/badge/OTT--friendly-837-purple)](#-link-playlist)
+[![OTT](https://img.shields.io/badge/OTT--friendly-796-purple)](#-link-playlist)
 [![EPG](https://img.shields.io/badge/EPG-872-channels-green)](#-epg-electronic-program-guide)
 [![Format](https://img.shields.io/badge/format-M3U%20%7C%20M3U8%20%7C%20XMLTV-orange)](#-link-playlist)
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
@@ -70,9 +70,9 @@ Salin salah satu link di bawah ke IPTV player kamu:
 | Statistik | Jumlah |
 |-----------|--------|
 | Channel playlist utama | **872** |
-| Channel OTT-friendly | **837** |
-| Channel varian Televizo | **854** (penuh) · **217** (Indonesia) |
-| Channel dengan EPG | **879** (semua tvg-id di playlist tercakup) |
+| Channel OTT-friendly | **796** |
+| Channel varian Televizo | **809** (penuh) · **216** (Indonesia) |
+| Channel dengan EPG | **872** (semua tvg-id di playlist tercakup) |
 | Programme entries | **21.600+** |
 | Negara | **60 grup/negara** |
 | Update | **Otomatis tiap hari** |
@@ -83,14 +83,16 @@ Salin salah satu link di bawah ke IPTV player kamu:
 
 ### 1. Install IPTV Player
 
-| App | Platform | Catatan |
-|-----|----------|---------|
-| **TiviMate** | Android TV / Fire TV | ⭐ Paling recommended, support DASH/DRM |
-| **OTT Navigator** | Android / Android TV | Support DASH/DRM + EPG bagus |
-| **Kodi** + PVR IPTV Simple Client | Semua platform | Gratis, butuh add-on InputStream Adaptive untuk DASH/DRM |
-| **VLC** | Semua platform | Universal, **tapi tidak support DRM** |
-| **OttPlayer / SS IPTV** | Samsung / LG TV | Untuk Smart TV |
-| **GSE Smart IPTV** | iOS / Apple TV | Untuk pengguna Apple |
+| App | HLS | DASH (`.mpd`) | ClearKey statis | Header per kanal |
+|-----|:---:|:---:|:---:|:---:|
+| **Kodi** + InputStream Adaptive | ✓ | ✓ | ✓ | ✓ |
+| **OTT Navigator** | ✓ | ✓ | ✓ | ✓ |
+| **TiviMate** | ✓ | ✓ | ✓ | — |
+| **Televizo** | ✓ | ✓ | — | ✓ |
+| **VLC** | ✓ | ✓ | — | ✓ |
+| **IPTV Smarters / OttPlayer / SS IPTV** | ✓ | — | — | — |
+
+`✓` = didukung, `—` = tidak. ClearKey statis artinya kunci (`kid:key`) ditulis di playlist, tanpa server lisensi. TiviMate memakai User-Agent global per playlist, bukan per kanal, jadi kanal yang butuh Referer/UA khusus tetap gagal di sana.
 
 ### 2. Tambah Playlist
 
@@ -104,10 +106,23 @@ EPG sudah tertanam di header playlist. Kalau jadwal tidak muncul, tambah URL EPG
 
 ### 3. Channel "tidak didukung"?
 
-Channel **(V+)** / **(DASH/MPD)** memakai format **DASH + DRM ClearKey**. Hanya jalan di player yang support DRM:
-- ✅ **TiviMate**, **OTT Navigator** — native
-- ✅ **Kodi** — install `InputStream Adaptive`
-- ❌ **VLC / player bawaan Smart TV** — tidak support DRM → pakai playlist **OTT** atau channel HLS di grup **Indonesia Channels**
+Kanal olahraga/premium tertentu memakai **MPEG-DASH**. Di playlist, URL-nya
+berakhiran `.mpd` (bukan `.m3u8`), jadi player memilih parser DASH yang benar.
+Kalau kanal itu ber-DRM **ClearKey**, kuncinya sudah ditulis di baris
+`#KODIPROP:inputstream.adaptive.license_key` — tidak perlu isian lisensi manual.
+
+- ✅ **Kodi**, **OTT Navigator**, **TiviMate** — membaca `license_key` ClearKey
+- ❌ **VLC**, **Televizo**, **IPTV Smarters**, player Smart TV — tidak punya isian DRM → pakai playlist **OTT** atau **Televizo** (keduanya tanpa kanal DRM)
+- 📱 Kanal yang butuh `Referer`/`User-Agent` khusus: hanya jalan di Kodi, OTT Navigator, VLC, Televizo. TiviMate hanya punya User-Agent global per playlist.
+
+## 📦 Empat varian playlist
+
+| Varian | Isi | Untuk |
+|---|---|---|
+| `dhanytv.m3u` | HLS + DASH + ClearKey lengkap | Kodi, OTT Navigator, TiviMate |
+| `dhanytv-ott.m3u` | HLS murni, DASH/DRM dibuang | Smart TV, IPTV Smarters, OttPlayer |
+| `televizo/dhanytv-televizo.m3u8` | HLS + DASH tanpa DRM | APK Televizo |
+| `televizo/dhanytv-televizo-id.m3u8` | Sama, grup Indonesia saja | APK Televizo, pengguna lokal |
 
 ---
 
@@ -180,8 +195,8 @@ Dua file khusus APK **Televizo**, dibuat mengikuti [spesifikasi format Televizo]
 
 | Link pendek | Channel | Isi | Kegunaan |
 |---|---:|---|---|
-| **https://bit.ly/dhanytv-televizo** | **854** | Semua grup, kanal DASH ber-DRM dibuang | Pengguna Televizo yang mau daftar penuh |
-| **https://bit.ly/dhanytv-televizo-id** | **217** | Indonesia saja (grup tidak diubah) | Yang cuma butuh channel lokal |
+| **https://bit.ly/dhanytv-televizo** | **809** | Semua grup, kanal DASH ber-DRM dibuang | Pengguna Televizo yang mau daftar penuh |
+| **https://bit.ly/dhanytv-televizo-id** | **216** | Indonesia saja (grup tidak diubah) | Yang cuma butuh channel lokal |
 
 | 1. Buka Televizo | 2. Pilih M3U baru | 3. Isi nama + tautan |
 |---|---|---|
@@ -277,10 +292,10 @@ Hasil uji terakhir (dari VPS luar Indonesia): **951 channel · 731 `ok` (77%) ·
 
 ```
 ├── dhanytv.m3u                 # Playlist utama (872 channel)
-├── dhanytv-ott.m3u             # Playlist OTT-friendly (837 channel, DASH direpack ke HLS)
+├── dhanytv-ott.m3u             # Playlist OTT-friendly (796 channel, HLS murni, DASH/DRM dibuang)
 ├── televizo/                   # Varian khusus APK Televizo (penuh + Indonesia)
-│   ├── dhanytv-televizo.m3u8   # 854 channel, DRM DASH dibuang
-│   ├── dhanytv-televizo-id.m3u8# 217 channel Indonesia
+│   ├── dhanytv-televizo.m3u8   # 809 channel, DASH non-DRM, DRM dibuang
+│   ├── dhanytv-televizo-id.m3u8# 216 channel Indonesia
 │   └── img/                    # 6 screenshot tutorial pasang
 │   └── README.md               # Aturan format + cara pakai
 ├── update-script/popularity.json  # Tabel peringkat popularitas channel

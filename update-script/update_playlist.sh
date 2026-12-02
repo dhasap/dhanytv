@@ -116,6 +116,11 @@ if [ -f "update-script/cleanup_playlist.py" ]; then
     python3 update-script/cleanup_playlist.py "$TARGET_FILE" --write
 fi
 
+# Ekstensi .mpd + kunci ClearKey untuk entri DASH astatv
+if [ -f "update-script/fix_dash_urls.py" ]; then
+    python3 update-script/fix_dash_urls.py "$TARGET_FILE" --write || true
+fi
+
 # Fix shifted ClearKey keys
 if [ -f "update-script/fix_clearkeys.py" ]; then
     python3 update-script/fix_clearkeys.py "$TARGET_FILE"

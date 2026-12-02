@@ -1819,19 +1819,14 @@ def render(header: str, items: list[str | Entry]) -> str:
 
         if not last_blank:
             out.append("")
-        # DensTV and the SCTV Vidio fallback are sensitive to HTTP headers. Put
-        # their options directly between #EXTINF and the URL so strict players
-        # bind them to the stream instead of treating them as orphan/pending props.
-        if any(is_dens_url(url) or url == SCTV_FALLBACK_URL for url in item.urls):
-            out.append(item.extinf)
-            for prop in item.props:
-                out.append(prop)
-            out.append(item.url)
-        else:
-            for prop in item.props:
-                out.append(prop)
-            out.append(item.extinf)
-            out.append(item.url)
+        # Urutan kanonik M3U: #EXTINF -> opsi (#EXTVLCOPT/#KODIPROP/#EXTHTTP)
+        # -> URL. Opsi yang ditulis di ATAS #EXTINF dibaca sebagian player
+        # (Televizo, IPTV Smarters, OttPlayer) sebagai milik kanal sebelumnya,
+        # sehingga header/DRM nyasar ke kanal yang salah.
+        out.append(item.extinf)
+        for prop in item.props:
+            out.append(prop)
+        out.append(item.url)
         last_blank = False
 
     # Normalize to one trailing newline and avoid more than two consecutive blanks.

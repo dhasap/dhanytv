@@ -187,6 +187,15 @@ jobs:
           echo "=== Fixing ClearKey keys ==="
           python3 update-script/fix_clearkeys.py dhanytv.m3u
 
+      - name: Fix DASH URLs + ClearKey keys (astatv)
+        timeout-minutes: 10
+        run: |
+          # Dijalankan setelah fix_clearkeys: kunci dari /api/ck/<id> harus
+          # menang atas peta CORRECT_CLEARKEYS yang bisa basi.
+          echo "=== Ekstensi .mpd + kunci ClearKey untuk entri DASH astatv ==="
+          python3 update-script/fix_dash_urls.py dhanytv.m3u --write \
+            --report /tmp/dash_urls.json || echo "WARN: fix_dash_urls dilewati"
+
       - name: Apply protected sources (hasil harvest)
         run: |
           echo "=== Apply protected sources ==="
@@ -223,6 +232,7 @@ jobs:
           echo "OTT validation: OK (0 DASH channels)"
 
       - name: Add astatv DASH/ClearKey to OTT as HLS
+        timeout-minutes: 20
         run: |
           # cleanup membuang semua DASH dari varian OTT; astatv menyediakan
           # repack HLS (/api/h) untuk channel ClearKey, jadi tambahkan kembali

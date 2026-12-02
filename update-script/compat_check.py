@@ -70,7 +70,7 @@ def load(path):
         findings.append(("R2", 0, f"bukan UTF-8 valid: {e}"))
         text = raw.decode("utf-8", "replace")
     lines = text.split("\n")
-    if raw[:3] != b"\xef\xbb\xbf" and lines and lines[0].strip() != "#EXTM3U":
+    if raw[:3] != b"\xef\xbb\xbf" and lines and not lines[0].strip().startswith("#EXTM3U"):
         findings.append(("R1", 1, f"baris pertama bukan #EXTM3U: {lines[0][:40]!r}"))
     return text, lines, findings
 
@@ -79,7 +79,7 @@ def stanzas(lines, findings):
     out, buf = [], []
     for i, line in enumerate(lines, 1):
         s = line.strip()
-        if not s or s == "#EXTM3U":
+        if not s or s.startswith("#EXTM3U"):
             continue
         if s.startswith("#"):
             if s.startswith("#EXTINF:"):
@@ -202,6 +202,17 @@ def check(path, epg_ids=None, no_dash=False):
                 if s.attrs.get("tvg-id") and s.attrs["tvg-id"] not in epg_ids]
         for ln, tid, name in miss:
             findings.append(("R11", ln, f"tvg-id '{tid}' tidak ada di epg.xml — {name[:34]}"))
+
+    # R13 ClearKey license on a non-DASH URL: key tidak akan pernah dipakai,
+    # dan player yang membaca properti DRM akan gagal membuka manifest HLS.
+    for s in st:
+        has_clearkey = any(
+            tag == "#KODIPROP" and payload.startswith("inputstream.adaptive.license_type=")
+            and "clearkey" in payload.lower()
+            for _, tag, payload in s.tags)
+        if has_clearkey and not s.ext.endswith(".mpd"):
+            findings.append(("R13", s.url_line,
+                             f"license_type=clearkey tapi URL bukan .mpd: {s.url[:64]}"))
 
     # R12 dead host
     for s in st:

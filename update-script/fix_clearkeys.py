@@ -808,6 +808,18 @@ def fix_keys(playlist_path: Path, dry_run: bool = False) -> int:
         if name not in CORRECT_CLEARKEYS:
             continue
 
+        # Entri astatv dikelola fix_dash_urls.py: kuncinya diambil langsung
+        # dari /api/ck/<id> (KID+KEY aktif), sedangkan CORRECT_CLEARKEYS
+        # adalah peta statis yang bisa basi. Jangan ditimpa.
+        entry_url = ""
+        for k in range(i + 1, min(i + 6, len(lines))):
+            cand = lines[k].strip()
+            if cand and not cand.startswith("#"):
+                entry_url = cand
+                break
+        if "astatv.karaa.web.id/api/s/" in entry_url and entry_url.split("?")[0].endswith(".mpd"):
+            continue
+
         # Search BACKWARDS for the license_key line belonging to this entry
         for j in range(i - 1, max(i - 15, -1), -1):
             prev = lines[j].strip()

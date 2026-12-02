@@ -1,102 +1,41 @@
-# QC Terakhir — 2026-11-29
+# QC Terakhir — 2026-12-02
 
-Hasil uji tayang sungguhan (ffmpeg: manifest + decode + frame unik) atas
-playlist terurut 863 kanal. Uji jalan 4 worker, lalu **semua** kegagalan diuji
-ulang serial supaya timeout paralel tidak dihitung rusak.
+Uji tayang seluruh `dhanytv.m3u` (872 entri) memakai `update-script/check_playlist.py`
+(10 worker): manifest dibaca, segmen/init pertama diunduh, DASH diperiksa sampai
+segmen media. Kegagalan transient diuji ulang serial.
 
 ## Ringkasan
 
-| Cakupan | Entri | Jalan | Geo-block | DRM | Cacat |
-|---|---|---|---|---|---|
-| Kanal Indonesia + lokal | 131 | 115 (87,8%) | 9 | 1 | 6 |
-| Seluruh playlist | 863 | 567 (65,7%) | 127 | 101 | 68 |
+| Status | Entri | Arti |
+|---|---:|---|
+| `ok` | 598 (68,6%) | manifest + segmen pertama terbaca |
+| `geo/auth 403` | 130 | sumber menolak IP di luar wilayahnya |
+| `dash-seg` | 68 | segmen DASH gagal saat diuji (lihat catatan 424) |
+| `geo/client` | 33 | route `client` — proxy astatv minta IP asal |
+| `timeout/refused` | 28 | host tidak menjawab dalam batas waktu |
+| `404` | 7 | path manifest hilang di sumber |
+| `dead-source` | 4 | host mati permanen |
+| `http 424` | 2 | upstream astatv menolak token |
+| `seg-kecil` | 1 | segmen < ambang minimum |
+| `empty` | 1 | respons kosong |
 
-`geo` (403 wilayah) dan `drm` (butuh kunci) bukan kerusakan akibat pengurutan —
-itu sifat sumbernya. `jalan` = `ok` + `dash_ok`.
+`geo`/`drm` bukan cacat playlist — itu sifat sumbernya. **`ok` = bisa diputar
+dari jaringan yang tepat.**
 
-## Bukti pengurutan tidak merusak apa pun
+## Catatan HTTP 424 / `dash-seg` pada astatv
 
-- 863 blok identik byte-per-byte sebelum vs sesudah sort, kecuali nama kanal
-  (fallback `(2)`, `(3)`, …). Diverifikasi `sort_channels.py --verify-against`.
-- `tvg-id`, URL, `group-title`, logo, bundel `#EXTVLCOPT`/`#KODIPROP` utuh;
-  `verify_keys.py` → **All keys correct**.
-- `qc_strict.py --struct-only` → **OK** pada `dhanytv.m3u`, `dhanytv-ott.m3u`,
-  `televizo/dhanytv-televizo.m3u8`, `televizo/dhanytv-televizo-id.m3u8`.
-- 26 unit test lulus.
+`/api/s/<id>.mpd` memakai segmen bertoken (`/api/d?...t=…`) yang dibuat saat
+manifest diminta. Saat server astatv sibuk, token itu sempat ditolak (424).
+Diuji ulang manual pada kanal yang sama (`5393`): init + dua segmen berurutan
+membalas `200` (93 KB dan 79 KB), jadi kegagalan tersebut transient di sisi
+server, bukan kesalahan URL playlist.
 
-## Cacat kanal Indonesia (6)
+## Bukti struktur
 
-LingkarTV (`http_424`), Ashiil TV 480p (`decode_error`), Love Nature V+
-(`timeout`), SIN PO TV (`timeout`), The Indonesia Channel (`timeout`),
-TV Tabalong (`timeout`).
-
-## Daftar lengkap cacat
-
-- `dead` — Cinemax (HBO Group)
-- `http_424` — LingkarTV (Indonesia Channels)
-- `timeout` — Mentari TV (Kids)
-- `timeout` — Sky News Extra 1 (Australia)
-- `badmanifest` — CGTN (News)
-- `timeout` — DAZN Ringside (Sports)
-- `timeout` — beIN Sports XTRA [CH3] (Sports)
-- `decode_error` — AMC Europe (Premium Movies)
-- `timeout` — HOLLYWOOD MOVIES (United States)
-- `dead` — Disney Jr. Latin America (576p) (Animation & Anime)
-- `decode_error` — Berita RTM (Malaysia)
-- `blank` — TV1 HD (Malaysia)
-- `blank` — MBC Loud (Saudi Arabia)
-- `timeout` — Al Mashhad (1080p) (UAE & Arab)
-- `decode_error` — FM ITALIA (1080p) (Italy)
-- `timeout` — Juwelo Italia (480p) (Italy)
-- `timeout` — COM Brasil (Brazil)
-- `blank` — Telemundo (Sports)
-- `blank` — America TV (720p) (Argentina)
-- `decode_error` — Ashiil TV (480p) (Indonesia Channels)
-- `timeout` — Love Nature V+ (Indonesia Channels)
-- `timeout` — SIN PO TV (Indonesia Channels)
-- `timeout` — The Indonesia Channel (1080p) (Indonesia Channels)
-- `timeout` — TV Tabalong (Local Channels)
-- `timeout` — TVRI Jogja (TVRI)
-- `badmanifest` — FIFA+ (Toffee Direct 1080p) (WorldCup 2026)
-- `decode_error` — ADO TV (720p) (Sports)
-- `timeout` — Monomax Sports (Sports)
-- `timeout` — Thairath Sports (Sports)
-- `decode_error` — Alien Nation by DUST (1080p) (Premium Movies)
-- `timeout` — Afarin Baxcha (1080p) (Kids)
-- `http_503` — Balapan International (1080p) (Kids)
-- `timeout` — 312 ТВ (406p) (Entertainment)
-- `decode_error` — ALLBLK Gems (720p) (Entertainment)
-- `decode_error` — Backstage (1080p) (Documentary)
-- `decode_error` — BBC Earth Czechia (Documentary)
-- `timeout` — Arabica TV (720p) (Music)
-- `timeout` — Aire de Santa Fe (1080p) (Argentina)
-- `timeout` — Canal Motor (720p) (Auto / Motor)
-- `timeout` — Canal Educação (Brazil)
-- `timeout` — 6 Wise Tv (720p) (Family)
-- `timeout` — AB1 (720p) (France)
-- `timeout` — Animaux (720p) (France)
-- `timeout` — Automoto la chaine (720p) (France)
-- `timeout` — Aastha (576p) (India)
-- `http_503` — Ardan Radio Bandung (Internet Radio)
-- `badmanifest` — i-Radio Jakarta (Internet Radio)
-- `timeout` — 50 Canale (720p) (Italy)
-- `timeout` — 7 Gold (1080p) (Italy)
-- `decode_error` — Casa Italia 53 (720p) (Italy)
-- `decode_error` — TR Sport (480p) (Italy)
-- `decode_error` — CGNTV Japan (1080p) (Japan)
-- `timeout` — GSTV (720p) (Japan)
-- `timeout` — TV-U Yamagata (1080i) (Japan)
-- `timeout` — YTS Yamagata TV (1080i) (Japan)
-- `timeout` — Arirang Radio (Korea)
-- `blank` — OKEY (Malaysia)
-- `timeout` — .sci-fi (576p) (Russia)
-- `timeout` — Asharq Discovery (2) (Saudi Arabia)
-- `decode_error` — LBC (1080p) [Geo-blocked] (Saudi Arabia)
-- `decode_error` — Always Funny Videos (720p) (Series)
-- `timeout` — Antiques Roadshow PBS (1080p) (Series)
-- `decode_error` — At Home with Family Handyman (720p) (Series)
-- `blank` — M-Live 1 (Singapore)
-- `timeout` — 3CatInfo (1080p) (Spain)
-- `timeout` — Altas TV (1080p) (Turkey)
-- `timeout` — CBS tv (United Kingdom)
-- `decode_error` — Ca Mau TV (720p) [Geo-blocked] (Vietnam)
+- `compat_check.py --epg epg.xml` → **0 temuan** pada keempat varian
+  (872 / 796 / 809 / 216 entri).
+- 26 unit test lulus (`python3 -m unittest discover -s update-script/tests`).
+- Semua URL DASH berakhiran `.mpd`; `license_key` ClearKey hanya muncul pada URL
+  `.mpd` (aturan R13).
+- Kunci ClearKey diambil dari `/api/ck/<id>` dan dicocokkan dengan `default_KID`
+  di MPD; entri multi-KID memakai URL lisensi `/api/ck/<id>`.
