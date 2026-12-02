@@ -13,6 +13,25 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/), dan project in
 memakai penamaan tanggal (rolling release, bukan versi semantik) karena playlist
 diperbarui otomatis.
 
+## [2026-12-02] — blocklist host baru, kanal mati, label kanal
+
+### Fixed
+- **Blocklist**: regex besar di `update-script/blocklist.txt` hanya menunjuk
+  host lama `astatv(-api).pages.dev`, jadi sejak migrasi ke
+  `astatv.karaa.web.id` kanal mati lama tidak pernah terbuang. Ditambahkan pola
+  host baru berisi id yang diuji mati (280/339/427/431), bukan salinan id lama —
+  `i10033` (Magna Channel) justru hidup di host baru.
+- **Protected list**: `AXN` (`/api/s/280`) dihapus dari
+  `update-script/protected_channels.json`; entri itu memulihkan stream mati
+  setelah cleanup sehingga melewati blocklist.
+- **Label**: entri `MAGNA Channel (DensTV)` sebenarnya `Indonesiana.TV`
+  (`/api/s/i10024`) — id, logo, dan nama diperbaiki. Magna Channel tetap ada
+  di id `i10033`.
+
+### Changed
+- Angka README/badge disamakan dengan artefak: 868 kanal utama, 792 OTT,
+  805 Televizo, 215 Indonesia, 868 kanal EPG / 21.661 programme.
+
 ## [2026-12-02] — astatv API v2: DASH/ClearKey, Widevine, bug pipeline
 
 ### Fixed

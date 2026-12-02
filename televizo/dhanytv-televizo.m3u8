@@ -96,6 +96,9 @@ https://nusantaratv.siar.us/nusantaratv/live/playlist.m3u8
 #EXTINF:-1 tvg-id="30" tvg-name="Nusantara TV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=z0mLFCHgNFYS3hhHgLwatc-YlrrAWNMg4pQOuW5Sc8doRy8cR9SdJ3yq768ZLLkWYnSG_pxO-MqD8qbBoV9YMRbhAj48BK8mbhgg3vdtfLZdcXE_PwDu6ZSM-PhNqrsisbWDeEc-EtOo2JOvcFnkG18UV-7uQc6P34F-TqflpntBgGCQUDMsOK8QznSAEgfDJ_KHMayZOU8q8NFBBQF25s8_v6W8gZhvxw" group-title="Indonesia Channels",Nusantara TV (2)
 https://astatv.karaa.web.id/api/s/30.m3u8
 
+#EXTINF:-1 tvg-id="JakTV.id" tvg-logo="https://www.visionplus.id/images/repository/598/598-LOGO-m.png" group-title="Local Channels",JAKTV (Vision +)
+https://astatv.karaa.web.id/api/s/23.m3u8
+
 #EXTINF:-1 tvg-id="28" tvg-name="BTV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=p8k4mf_oHBLMI0BxGwL9bl4jmTv4otDHZlCgJJZAsl5LgnBpq5yGiM6fGBlDhToTutIXk9GDKRlkjhnJpB9loKefJYW65MjxYXc_wYNn3ofId17GuVjVoxBEDWIBo9MYrLaOpU4RnuYqHOimuU-wVhHX6L9Q86W6PvL8Ylc3HusI5ijCF0cJ2IzKjY8INjYP-c2qaVX5PBFFdJxw6_AUMno3QRthIizwsg" group-title="Indonesia Channels",BTV
 https://astatv.karaa.web.id/api/s/28.m3u8
 
@@ -106,15 +109,68 @@ https://dsgtq5sngxkde.cloudfront.net/idx/index.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 https://astatv.karaa.web.id/api/s/590.m3u8
 
+#EXTINF:-1 tvg-id="auto.bein.sports.1.vision" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e5/Logo_bein_sports_1.png" group-title="Sports",beIN Sports 1
+https://dsgtq5sngxkde.cloudfront.net/bein1/index.m3u8
+
+#EXTINF:-1 tvg-id="auto.bein.sports.2.vision" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/c9/Logo_bein_sports_2.png" group-title="Sports",beIN Sports 2
+https://dsgtq5sngxkde.cloudfront.net/bein2/index.m3u8
+
+#EXTINF:-1 tvg-id="auto.bein.sports.3.vision" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/c4/Logo_bein_sports_3.png" group-title="Sports",beIN Sports 3
+https://dsgtq5sngxkde.cloudfront.net/bein3/index.m3u8
+
+#EXTINF:-1 tvg-id="SPOTV" tvg-logo="https://www.visionplus.id/images/repository/957/49957-SNAPSHOT-l.png" group-title="Sports",SpoTV
+https://dsgtq5sngxkde.cloudfront.net/spotv/index.m3u8
+
+#EXTINF:-1 tvg-id="SPOTV2.id" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/image_ch_spotv2.png" group-title="Sports",SPOTV 2
+https://dsgtq5sngxkde.cloudfront.net/spotv2/index.m3u8
+
 #EXTINF:-1 tvg-id="956" tvg-name="HBO" tvg-logo="https://astatv.karaa.web.id/api/lg?t=onxFl0YZ_MFfsV-ZsAVCh9vb77oI7EF1SoN0WTbyYd-BtEdhsEoLI1ufbAdQXHQ_CV2090zolkxKLtjr21ORuMF07KLlDw_hh4rlA_99N4D6ZnYyKwD_exscyQ0SigEWB65J31KSJvfV7iPAgYs3HnQt0qB2q-odaseTYcioeOMS7hnYJiv06MspS0lYuXORmP1qdv4tOy8x3SQ10wrm0pHjKoDLEmQ4hg" group-title="Indonesia Channels",HBO
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://125.227.210.55:1003/VideoInput/play.ts
 
-#EXTINF:-1 tvg-id="280" tvg-name="AXN" tvg-logo="https://astatv.karaa.web.id/api/lg?t=nhI7_AXyk14doi9wL2u-qEp7afGoS5f6OPlQJ5pLjfXEXeyksvTH00MBLgaxPU5m2vEjqOu3521OGhww-9AHdwn29ItBiCplygwczpp4vTC5QDynraZzUPJTEZpkNRqOmC3QdxbISZY6MDvXMkBUJYBXmVOC20ezpGsfGMEVC3_rew7iEZfUYQXzTf0c7BGimg_OUk6WPMeQkQig9cdkJQTWrpe1hvAUUA" group-title="Indonesia Channels",AXN
-https://astatv.karaa.web.id/api/s/280.m3u8
+#EXTINF:-1 tvg-id="HBOFamily.id" tvg-name="HBO Family" tvg-logo="" group-title="HBO Group",HBO Family
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+http://45.171.64.30:6060/play/a00k
+
+#EXTINF:-1 tvg-id="CartoonNetwork.jp@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png" group-title="Japan",Cartoon Network (Japan)
+https://astatv.karaa.web.id/api/s/1092.m3u8
+
+#EXTINF:-1 tvg-id="Animax.id" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/image_ch_animax.png" group-title="Kids",Animax
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+http://125.227.210.55:3056/VideoInput/play.ts
 
 #EXTINF:-1 tvg-id="795" tvg-name="Celestial Movies" tvg-logo="https://astatv.karaa.web.id/api/lg?t=BbGpZkyFPFYRFAs3-idKQU30TRvjzBUp0UNUppMJn5oS5vJwkvJ4NSGsMMCb4AfUCmBAkdg3vj5zlci0mvoYXTgGCQCZxiH4iWE3b2X9mjEBag0YsiU5Ezn51XJRYkE_ULhaFU4YHz6JMpVMB0euaNrPkpIHFnZtIVMgaXG2Ezr8iJL9R3A5Vq4VHErk5dcG1L7poGeTD_AAmd0PkncRlbI4JcfLf_vVGg" group-title="Indonesia Channels",Celestial Movies
 https://astatv.karaa.web.id/api/s/795.m3u8
+
+#EXTINF:-1 tvg-id="CelestialMovies.id" tvg-logo="https://alchetron.com/cdn/celestial-movies-bb30cf54-c796-47e1-aa8f-f2b8bdbbf5a-resize-750.png" group-title="Premium Movies",Celestial Movies (2)
+https://dsgtq5sngxkde.cloudfront.net/celestialmovies/index.m3u8
+
+#EXTINF:-1 tvg-id="HITS.sg@SD" tvg-logo="https://www.hitstv.com/assets/hits.png" group-title="Premium Movies",Hits
+https://dsgtq5sngxkde.cloudfront.net/hits/index.m3u8
+
+#EXTINF:-1 tvg-id="Galaxy.id@SD" tvg-logo="https://static.wikia.nocookie.net/logos/images/1/19/Galaxy_tv_2020.png/revision/latest/scale-to-width-down/1200?cb=20241026110710&path-prefix=id" group-title="Premium Movies",Galaxy
+https://dsgtq5sngxkde.cloudfront.net/galaxy/index.m3u8
+
+#EXTINF:-1 tvg-id="Thrill.hk@SD" tvg-logo="https://www.mncvision.id/userfiles/image/channel/thrill_150x150px.jpg" group-title="Premium Movies",Thriil
+https://dsgtq5sngxkde.cloudfront.net/thrill/index.m3u8
+
+#EXTINF:-1 tvg-id="SoccerChannel.id" tvg-name="Soccer Channel" tvg-logo="https://mimipipi22.github.io/logo/sports/soccer.jpg" group-title="Sports",SOCCER CHANNEL
+https://dsgtq5sngxkde.cloudfront.net/soccer/index.m3u8
+
+#EXTINF:-1 tvg-id="FightSports.id" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/image_ch_fightsport.png" group-title="Sports",Fight Sports
+https://dsgtq5sngxkde.cloudfront.net/fightsports/index.m3u8
+
+#EXTINF:-1 tvg-id="Sportstars.id" tvg-name="Sportstars 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3f/Sportstars.png" group-title="Sports",SPORTSTARS
+https://dsgtq5sngxkde.cloudfront.net/ss1/index.m3u8
+
+#EXTINF:-1 tvg-id="KIX.id" tvg-logo="https://static.wikia.nocookie.net/logos/images/2/21/KIX_HD.png/revision/latest?cb=20220216043203&path-prefix=vi" group-title="Premium Movies",KIX
+https://dsgtq5sngxkde.cloudfront.net/kix/index.m3u8
+
+#EXTINF:-1 tvg-id="26" tvg-logo="https://www.visionplus.id/images/repository/700/700-LOGO-m.png" group-title="Local Channels",Bali TV
+http://103.165.207.108:8000/play/a00d/index.m3u8
+
+#EXTINF:-1 tvg-id="24" tvg-logo="https://www.visionplus.id/images/repository/856/856-LOGO-m.png" group-title="Local Channels",JTV (Vision +)
+http://122.248.43.242:1935/JTVSURABAYA/_definst_/myStream/playlist.m3u8
 
 #EXTINF:-1 tvg-id="JTV.id@Madiun" tvg-logo="https://i.imgur.com/mIDWIQk.png" group-title="Indonesia Channels",JTV Madiun
 http://122.248.43.242:1935/JTVMADIUN/_definst_/myStream/playlist.m3u8
@@ -152,11 +208,20 @@ https://astatv.karaa.web.id/api/s/i10001.m3u8
 #EXTINF:-1 tvg-id="i10029" tvg-name="Kilisuci TV" tvg-logo="https://astatv.karaa.web.id/logo/i10029.png" group-title="Indonesia Channels",Kilisuci TV
 https://astatv.karaa.web.id/api/s/i10029.m3u8
 
+#EXTINF:-1 tvg-id="HanacarakaTV.id" tvg-logo="https://www.mncvision.id/userfiles/image/channel/channel_90.png" group-title="Indonesian Entertainment & Movies",Hanacaraka TV
+https://dsgtq5sngxkde.cloudfront.net/hanacaraka/index.m3u8
+
 #EXTINF:-1 tvg-id="i10022" tvg-name="Ficom Channel" tvg-logo="https://astatv.karaa.web.id/logo/i10022.png" group-title="Indonesia Channels",Ficom Channel
 https://astatv.karaa.web.id/api/s/i10022.m3u8
 
 #EXTINF:-1 tvg-id="i10104" tvg-name="Elshinta TV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=gi9-XUcbipTVOAFIGBPpV5Mga33FVqTJLwjaWNNAs87CBeF9r9DZEcrt3TJWFRcP1IiEqkau37EjMEnxqHGwF5vzujhcrH1v4eATfjCNfK9Eq8GvZwNCCg" group-title="Indonesia Channels",Elshinta TV
 https://astatv.karaa.web.id/api/s/i10104.m3u8
+
+#EXTINF:-1 tvg-id="i10112" tvg-name="Quran TV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=VW-h6RJYIytzmVQJlpaYpsitEoaJgKwNAiHt7CpCZSnP5mvbY6p4ykL57ocotGOML_Ib5xmIq6MdLuwbQXka0i3F6_SE0yfB_LeQoFQv4qSC" group-title="Saudi Arabia",Quran TV
+https://astatv.karaa.web.id/api/s/i10112.m3u8
+
+#EXTINF:-1 tvg-id="Channel Jowo" tvg-logo="https://channeljowo.com/wp-content/uploads/2024/09/cropped-LOGO-CHANNEL-JOWO_04-1536x642.png" group-title="Indonesian Entertainment & Movies",Channel Jowo (DensTV)
+https://astatv.karaa.web.id/api/s/5490.m3u8
 
 #EXTINF:-1 tvg-id="auto.banjar.tv" group-title="Indonesia Channels" tvg-logo="",Banjar TV
 https://astatv.karaa.web.id/api/s/i10007.m3u8
@@ -167,11 +232,17 @@ https://astatv.karaa.web.id/api/s/i10008.m3u8
 #EXTINF:-1 tvg-id="auto.jambi.tv" group-title="Indonesia Channels" tvg-logo="",Jambi TV
 https://astatv.karaa.web.id/api/s/i10025.m3u8
 
+#EXTINF:-1 tvg-id="2648" tvg-name="Dhoho TV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=49UBm6VpcNEAZPMNk4E_So37AkC4gRzojsdUpri-MbF8qznRLkHtfE57PtlETZ6enWr1IL082Aq3KcRBKyAm-RhNXwptALH9b3CBaWqtmYT6r08c1vXtdMSBMY10vlVIa7YAtM87i09fhBZiKITzmLoV1dB-0a3HyhNeywzra3ka-EgaBmUOm490cka7G6Ljy95SxuX1yEbokQaBjJ9e1TKzQD-m7kbajg" group-title="TV Lokal",Dhoho TV
+https://astatv.karaa.web.id/api/s/2648.m3u8
+
 #EXTINF:-1 tvg-id="i10020" tvg-name="Duta TV" tvg-logo="https://astatv.karaa.web.id/logo/i10020.png" group-title="Indonesia Channels",Duta TV
 https://astatv.karaa.web.id/api/s/i10020.m3u8
 
 #EXTINF:-1 tvg-id="i10013" tvg-name="Caruban TV" tvg-logo="https://astatv.karaa.web.id/logo/i10013.png" group-title="Indonesia Channels",Caruban TV
 https://astatv.karaa.web.id/api/s/i10013.m3u8
+
+#EXTINF:-1 tvg-id="317" tvg-name="ISTV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=kJUstY9uK3fLFXVdwWwzKJliADCaLKaB0eKn14fKAx702hXS67yFNMSxETdtNG4iT2nBko3fths2fn3BkiPHHXvlVcnVbACc12b4nUTJw80dnrwU-uuPNECibJ9vYFf1fggvTA4N7Txofl5pWVGXt-65YNau83dmQmj4fXQmIU2C2j84O2rnK_lODB0Kdbeab18nDHSvs2XqGtgHUC8mWlDy7F_dnQRefg" group-title="Brazil",ISTV
+https://astatv.karaa.web.id/api/s/317.m3u8
 
 #EXTINF:-1 tvg-id="garuda.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Indonesia Channels",Garuda TV
 https://astatv.karaa.web.id/api/s/65.m3u8
@@ -188,17 +259,224 @@ https://astatv.karaa.web.id/api/s/i10032.m3u8
 #EXTINF:-1 tvg-id="i10021" tvg-name="Efarina TV" tvg-logo="https://astatv.karaa.web.id/logo/i10021.png" group-title="Indonesia Channels",Efarina TV
 https://astatv.karaa.web.id/api/s/i10021.m3u8
 
+#EXTINF:-1 tvg-id="radar.tasikmalaya.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Local Channels",Radar Tasikmalaya TV
+https://astatv.karaa.web.id/api/s/i10039.m3u8
+
 #EXTINF:-1 tvg-id="StaraTV.id@Jakarta" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/91/Stara_TV_Sumedang_fix.png" group-title="Indonesia Channels",Stara TV Jakarta
 https://jakarta.staratv.id/hls/0/stream.m3u8
+
+#EXTINF:-1 tvg-id="BBCWorldNews.id" tvg-name="BBC World News" tvg-logo="" group-title="News",BBC World News
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8
 
 #EXTINF:-1 tvg-id="auto.cnn" tvg-name="CNN" tvg-logo="https://astatv.karaa.web.id/api/lg?t=wh7gqUkLn9R0tQyEDUrBlZQXBECN0QpzYkIgnKzB7gOHcPZkRMM9boQP8_RWXF_qs0t6S1GBSIjLDYiWSoKP0q6DZsjpzR3iTbLKYT6C5-LSH8f3iJhy3_YTB6y5eP8PuoQZTpjEEHeEgAB5Qqnb8gsYKtVUCNHx7tv6Kj7o9rUN0ogytjrWwBb217gqMZaUy0HKazpBKiCZX1D5_LtrEX2_k7uxIEvOhg" group-title="Indonesia Channels",CNN
 https://astatv.karaa.web.id/api/s/26.m3u8
 
+#EXTINF:-1 tvg-id="AlJazeeraEnglish.id" tvg-logo="https://picture.dens.tv/wp/img/tvchannels_v1/340x160/1755135969_tvchannels_v1.jpg" group-title="News",Al Jazeera English
+https://dsgtq5sngxkde.cloudfront.net/aljazeera/index.m3u8
+
+#EXTINF:-1 tvg-id="i10106" tvg-name="Al Jazeera English" tvg-logo="https://astatv.karaa.web.id/api/lg?t=ZOpUf1WwQLmtvlFL1WJ_5OocK8QjUUOxcCLUV8FohMyMEpfTTZ6kHotZoghk4E1O4JlOYCqjyvkJjP3vV7GnCmpW-TK65APXE-TV6zDP0XK0B0E_3QNSpQ" group-title="Qatar",Al Jazeera English (2)
+https://astatv.karaa.web.id/api/s/i10106.m3u8
+
+#EXTINF:-1 tvg-id="NHKWorldJapan.id" tvg-logo="https://www.mncvision.id/userfiles/image/channel/channel_355.jpeg" group-title="News",NHK World Japan
+https://dsgtq5sngxkde.cloudfront.net/nhkworld/index.m3u8
+
+#EXTINF:-1 tvg-id="2706" tvg-name="NHK World Japan" tvg-logo="https://astatv.karaa.web.id/api/lg?t=3yHYNOTXfWpCDsTiDX9WIMisPWrZfwpnJcZBLY_cklbvviw49XnVHBtPIjlBU_2yXPbxNu2F1VoEoKZv4PdyQkXWhAaWR3yL_CxGf9vE4qZT82Bx_O6qEbeNanj1OADVBEic4mMGeC_6wpp_LxWf5sH-Ofeq_TpYCMFVXTnjrhvveJLZ39fTzDWIt7k_Fdv9FtcOPjcqooxfJP2ezrk6Ru888FCNq2WOow" group-title="Japan",NHK World Japan (2)
+https://astatv.karaa.web.id/api/s/2706.m3u8
+
+#EXTINF:-1 tvg-id="auto.dw.english" group-title="News" tvg-logo="",DW English
+https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8
+
 #EXTINF:-1 tvg-id="5482" tvg-name="France 24" tvg-logo="https://astatv.karaa.web.id/logo/5482.png" group-title="Indonesia Channels",France 24
 https://astatv.karaa.web.id/api/s/5482.m3u8
 
+#EXTINF:-1 tvg-id="France24English.id" tvg-logo="https://static.mncnow.id/images/channel/feee5d98/3c51_r32.jpg" group-title="News",France 24 (2)
+https://dsgtq5sngxkde.cloudfront.net/france24/index.m3u8
+
+#EXTINF:-1 tvg-id="CNA.id" tvg-name="" tvg-logo="https://cms.cignal.tv/Upload/Images/CNA%20LOGO%20-horizontal%20-%20on%20light%20background.png" group-title="News",Channel News Asia
+https://dsgtq5sngxkde.cloudfront.net/cna/index.m3u8
+
+#EXTINF:-1 tvg-id="auto.channel.news.asia" tvg-name="" tvg-logo="https://cms.cignal.tv/Upload/Images/CNA%20LOGO%20-horizontal%20-%20on%20light%20background.png" group-title="Singapore",Channel News Asia (2)
+#KODIPROP:inputstreamaddon=inputstream.adaptive
+https://tglmp03.akamaized.net/out/v1/43856347987b4da3890360b0d18b5dc5/manifest.mpd
+
+#EXTINF:-1 tvg-id="BloombergTV.id" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/image_ch_bloomberg.png" group-title="News",Bloomberg
+https://dsgtq5sngxkde.cloudfront.net/bloomberg/index.m3u8
+
+#EXTINF:-1 tvg-id="3016" tvg-name="Sky News Extra 1" tvg-logo="https://astatv.karaa.web.id/api/lg?t=vRTB3z-AnIY-jhyh5B-beKykan7QdH43kTjpTDrJxJmMLZOnP7f9bMWebKdtLOiufgZIF7YzB3dbuzuLG0UG9KgvvzRN-BcZfkyy7os1cZtbshTbzcqWfE0V3PnauagXvKya_tcVr40HbNFxFwiQl6-pIsrujnRuoiJHPyCf7gHyM4GevceaVCaj0DNOIaRFV-lExwv6MvKxKtbUJ1fM38OqP3RW1cDWMg" group-title="Australia",Sky News Extra 1
+https://astatv.karaa.web.id/api/s/3016.m3u8
+
+#EXTINF:-1 tvg-id="ABCAustralia.au@SD" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/image_ch_abcaustrlia.png" group-title="Entertainment",ABC Australia
+https://dsgtq5sngxkde.cloudfront.net/abcaus/index.m3u8
+
+#EXTINF:-1 tvg-id="Euronews.id" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/EuroNews.svg/2560px-EuroNews.svg.png" group-title="News",Euronews
+#EXTVLCOPT:http-user-agent=VLC/3.0.20
+http://103.165.207.108:8000/play/a01f/index.m3u8
+
+#EXTINF:-1 tvg-id="TRT World" tvg-logo="https://static.mncnow.id/images/channel/ab7f9e6a/4023_r32.jpg" group-title="News",TRT World
+https://astatv.karaa.web.id/api/s/i10105.m3u8
+
+#EXTINF:-1 tvg-id="CNBC Asia" tvg-logo="https://www.mncvision.id/userfiles/image/channel/cnbc.png" group-title="News",CNBC Asia
+https://dsgtq5sngxkde.cloudfront.net/cnbc/index.m3u8
+
+#EXTINF:-1 tvg-id="auto.cgtn" group-title="News" tvg-logo="",CGTN
+https://astatv.karaa.web.id/api/s/5483.m3u8
+
+#EXTINF:-1 tvg-id="Russia Today" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/imageCir_180x180-CL-RT_2025_10_24_15_49_57.jpg" group-title="News",Russia Today
+#EXTVLCOPT:http-user-agent=VLC/3.0.20
+https://astatv.karaa.web.id/api/s/i10125.m3u8
+
+#EXTINF:-1 tvg-id="AlJazeera.qa@Arabic" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/image_ch_aljazeera.png" group-title="News",Al Jazeera Arabic
+https://dsgtq5sngxkde.cloudfront.net/bbcworld/index.m3u8
+
 #EXTINF:-1 tvg-id="auto.cnbc" tvg-name="CNBC" tvg-logo="https://astatv.karaa.web.id/api/lg?t=-qcsPWyOkil_1lqNLGkhJthO04GIVkR4TeIqLiUnvf00YHDxucgiBQDGcUuoBLFxhO-BdEG7Izyr0fEOXs5Y7BFXHc2WQoTQs9ItbQB95SpK7W5wgnKaKtL6bhQD6IWgjfiraW0xCU_yRU5a7BZq7MB8vU7aE6toyS4fe9kYibPltC4l-eyOhapspZ3yPN8AI0zdlLGPpOm40Bh3R1ssofpQRjxVZXcrpQ" group-title="Indonesia Channels",CNBC
 https://astatv.karaa.web.id/api/s/27.m3u8
+
+#EXTINF:-1 tvg-id="abc.news" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="News",ABC News
+https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8
+
+#EXTINF:-1 tvg-id="FOXNews.id" tvg-logo="https://www.visionplus.id/images/repository/721/627721-SQUARE-l.jpg" group-title="News",FOX News
+https://dsgtq5sngxkde.cloudfront.net/foxnews/index.m3u8
+
+#EXTINF:-1 tvg-id="703" tvg-name="FOX News" tvg-logo="https://astatv.karaa.web.id/api/lg?t=EY6MmSPs9gFlxPIpvhenR_9M76np4ShGQV8bzEcqVOc3OFU_s3Sn4HrRFApgzCup3XqIez3DmIJKyabI33F6FkSSonCsxZfWbwLCttmoDrA8R2yxfKXjfYeCmPPGOrOkG7HQgn5UU9F0K68D5SwFcsZH_WivxAza4aJdQjVXSx-D838YfkcuoogdUZo_xN4JqOmVGP-1lDrcUy7v66VsbYDjCY5MMWnImQ" group-title="United Kingdom",FOX News (2)
+https://astatv.karaa.web.id/api/s/703.m3u8
+
+#EXTINF:-1 tvg-id="3017" tvg-name="Sky News Extra 2" tvg-logo="https://astatv.karaa.web.id/api/lg?t=wHiiScsN25GQ2cxTEla31Xyi0S85JKNOnxca7fA-JVppLl7yw4IC-U1jQe6URNAnEpqTtsDf5-_2gC4cEnrm9YhWLhe7142xbID5U5EDuhFIiflXYriBSxEhsELHJMWczQ59yx1QNMeDDNf96kJ-74EAFEiFJ5dci1PL4MTyycadWgVdsazGUIyV06xpqgrLUaFxCtrCUQZGrhKpsAqVfuGHucXCM1vi5w" group-title="Australia",Sky News Extra 2
+https://astatv.karaa.web.id/api/s/3017.m3u8
+
+#EXTINF:-1 tvg-id="bloomberg.originals" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Documentary",Bloomberg Originals
+https://bloomberg.com/media-manifest/streams/qt.m3u8
+
+#EXTINF:-1 tvg-id="185" tvg-name="FOX Sports 1" tvg-logo="https://astatv.karaa.web.id/api/lg?t=a5kEXTDesrDyqiC8paP7j4uQnwGvZeMJ933TcdOAod02zH7gHU_Fwgc8DHdVfJnGfw7SVs5EQldYz_0552l0XY2GnrhhBhEEjs_6Mwg5uT82lg-87JF20CwPL9RIMiP9Gc9tXCU4eEUPhKk3Qm30HRaEQDfge6c4d5a5Sgwlk80PKVL1W_9i2D8pQYOxbO34Y64oe8MirqI6GYSJK4aNULLCbLd2lgkxdQ" group-title="Sports",FOX Sports 1
+https://astatv.karaa.web.id/api/s/185.m3u8
+
+#EXTINF:-1 tvg-id="auto.fox.sports.1.alt" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FOX_Sports_logo.svg/960px-FOX_Sports_logo.svg.png" group-title="WorldCup 2026",FOX Sports 1 (2)
+https://1nyaler.streamhostingcdn.top/stream/23/index.m3u8
+
+#EXTINF:-1 tvg-id="476" tvg-name="FOX Sports 3" tvg-logo="https://astatv.karaa.web.id/api/lg?t=fBlvH6z2yVHilPFVVKgw_c2FTp_oLANfp6lzWATMeeaQ1Jb2X7LGTUUMo66LBvf1BWlir8EJhKHxhkOeBRTHfc1rIaT5Ku8ZdIxGQuvIY0db_SnXsDcJZFnND4KdQRbsUh2utk-aBneG_VV2zNncxdjhVITeZw3yPd3pRc7y9bXniV3hguKpoZQjFwwfTf9UV-05PIRI4K276rivNVejumAj_6nm9ZG_xw" group-title="Sports",FOX Sports 3
+https://astatv.karaa.web.id/api/s/476.m3u8
+
+#EXTINF:-1 tvg-id="5396" tvg-name="DAZN Ringside" tvg-logo="https://astatv.karaa.web.id/api/lg?t=em94Wvj2qm6ULJ_xplYxLncce1IsqWHU3fL2TVpiC-cRhni2foX5VPotvRETWo_ZcUlVBPHyckW4j1OxgLcCfNNn5GVNebwWZXKDRcVPPMZlTh1i2r-_t3gkQ3y6XtjqJi8qL5Yu1L4m73vP-Ja1Yvjho6Pwq0RGKk2GpXu7xaREMRnXFSHQ4hsT5IVakPPt9i8zkH_kNiSMLXvlBuX2K4OmRp3OaRXpAw" group-title="Sports",DAZN Ringside
+https://astatv.karaa.web.id/api/s/5396.m3u8
+
+#EXTINF:-1 tvg-id="92" tvg-name="beIN Sports XTRA [CH1]" tvg-logo="https://astatv.karaa.web.id/api/lg?t=81itfbbZ2PQM43Vn3s-PPVHnmLrOkqn3L4AAqawGhDrDbxCdwRWfxKiszREsURfo6XwzWJvNP4Y5fI_xZfVLKPT3ORoHUZgOpuH0ILiQoVNY-JQjB9w2myKPNQQSRr691TAY2qSONuOKRP2_ou11GyA13W2nRcqRaAut-azLAqvzXDrj9CwS-TM4yibRWe7R3tTRJPX6fp5DrZ2peepVT_u466rRjUoxHg" group-title="Sports",beIN Sports XTRA [CH1]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+https://astatv.karaa.web.id/api/s/92.m3u8
+
+#EXTINF:-1 tvg-id="5399" tvg-name="beIN Sports XTRA [CH2]" tvg-logo="https://astatv.karaa.web.id/api/lg?t=naX0hjHlNhY4eoTHwTGLNbye_YQ65SGlNeSj8_YP0IYRqS6O_cTFvZbEP0EaOxOKYFukEqe58cdD_pqSnpBqcNr4Z68DL3p7wg5VjE3JuF2cB9XJrBPByq0yY0gycA2vqmFsDBjwmeK4NtdqVukXSc7i34xd0j9qGUmq6yWgtlu7q8Sy1XHoJOm67vtJiQK7-I9Xqm0sLERU2Lba34gMfCOzibl1fJqZ3g" group-title="Sports",beIN Sports XTRA [CH2]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+https://astatv.karaa.web.id/api/s/5399.m3u8
+
+#EXTINF:-1 tvg-id="5428" tvg-name="beIN Sports XTRA [CH3]" tvg-logo="https://astatv.karaa.web.id/api/lg?t=1SrNfBtOjQCjqITKVgZ-sfgemo4cAhf8cXZInLyDsxjUrYsk3UENEy9USqWttoKuutLKFjR8-UBmt3JAwENKwjSRCPMCsvqZMz9UsTjmJj9NEJuuXNQEWHpgDnUo5RtYVTAzXP_0H6_tGhpGC4YTF-Tk1NMmwMdoHa4BppfKaxml0EIzGEwp-BLfP-x6iMOFUnpVmGuTTDDqKYosLO9Bp0N-yzLMC42amA" group-title="Sports",beIN Sports XTRA [CH3]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+https://astatv.karaa.web.id/api/s/5428.m3u8
+
+#EXTINF:-1 tvg-id="beINSPORTSXTRA.us@SD" tvg-logo="https://i.ibb.co/HT49GPmB/XTRA-2.png" group-title="WorldCup 2026",beIN SPORTS XTRA
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8
+
+#EXTINF:-1 tvg-id="PremierSports2.ph@SD" tvg-logo="https://i.imgur.com/UQeXWd2.png" group-title="Philippines",Premier Sports 2
+https://amg19223-amg19223c4-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c4-amgplt0351/playlist.m3u8
+
+#EXTINF:-1 tvg-id="auto.golf.channel" group-title="Sports" tvg-logo="",Golf Channel
+https://30a-tv.com/feeds/vidaa/golf.m3u8
+
+#EXTINF:-1 tvg-id="amc.europe" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Premium Movies",AMC Europe
+https://dokagents.site/live/amc/mono.m3u8
+
+#EXTINF:-1 tvg-id="StudioUniversal.id" tvg-logo="https://i.imgur.com/484iq4l.jpeg" group-title="Premium Movies",STUDIO UNIVERSAL
+https://dsgtq5sngxkde.cloudfront.net/universal/index.m3u8
+
+#EXTINF:-1 tvg-id="5431" tvg-name="HOLLYWOOD MOVIES" tvg-logo="https://astatv.karaa.web.id/api/lg?t=n9zrcdnZPvB2xb4CZlidSlZUErbQxlG9tJ1E1NTgimZEvpzZG7ei93vU1RIYa2uAKIO0g9kqvjwXk1iVdt3SehXKAE9_W6t8HuDhc41cEniNcq3InTp9j8cF7pJDFky5ZmIEOcqDEA_39rmnNc3JQtD34KLxIdz8AXeP-0wNkmUMG2RxfX8qo5HmJl6Km2V_w2oL0uS1aw8LPeF2yshl6ix5x_PDhaH-pw" group-title="United States",HOLLYWOOD MOVIES
+https://astatv.karaa.web.id/api/s/5431.m3u8
+
+#EXTINF:-1 tvg-id="MoviesAction.sa@SD" tvg-logo="https://i.imgur.com/NIVhISa.png" group-title="Saudi Arabia",Movies Action
+https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8
+
+#EXTINF:-1 tvg-id="MoviesThriller.sa@SD" tvg-logo="https://i.imgur.com/JWihdcl.png" group-title="Saudi Arabia",Movies Thriller
+https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8
+
+#EXTINF:-1 tvg-id="auto.new.kmovies" tvg-logo="https://cdn88-accio.its-newid.net/channel/newid_009/lg_channels/img/default/channel_logo/channel_logo.png" group-title="Korea",NEW KMOVIES
+https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=7737
+
+#EXTINF:-1 tvg-id="398" tvg-name="TCM 10 HD" tvg-logo="https://astatv.karaa.web.id/api/lg?t=20qhtN1nX0i6-DmF0UNxYjJiIltY1mnNJGLVJJgHh20h9fTBsBgAwx3WNzAcKaj-oyGC39veEX8PtEaSkcgHl80B90IbBRzowHSENI_EucYIJF4d4aVwGP2xZNEFu6TQ579v_Bp-S1MJcwK2Wns8uV7ZmettdWBbN9aPonurPODLlcA-Hd_ZwZcv7EAC6mEL9_PaiYGi-yhOJelcK_4YaNLW7kmRMjjA2Q" group-title="Brazil",TCM 10
+https://astatv.karaa.web.id/api/s/398.m3u8
+
+#EXTINF:-1 tvg-id="AMCSeriesLatinAmerica.us@Panregional" tvg-logo="https://amc-series.s3.amazonaws.com/menu/hbfen1Gom0_k1cyqi7rw4-amc-series-train-w.png" group-title="Argentina",AMC Series Latin America
+http://45.171.64.30:6060/play/a005/index.m3u8
+
+#EXTINF:-1 tvg-id="amc.absolute.reality" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Entertainment",AMC Absolute Reality
+https://amc-absolutereality-1-us.plex.wurl.tv/playlist.m3u8
+
+#EXTINF:-1 tvg-id="ROCKAction.id" tvg-logo="https://i.imgur.com/l6lmlqG.png" group-title="Entertainment",Rock Action
+https://dsgtq5sngxkde.cloudfront.net/rockaction/index.m3u8
+
+#EXTINF:-1 tvg-id="Nickelodeon.id" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Nickelodeon_Junior.png/1200px-Nickelodeon_Junior.png" group-title="Kids",Nickelodeon Junior
+https://dsgtq5sngxkde.cloudfront.net/nickjr/index.m3u8
+
+#EXTINF:-1 tvg-id="MMoonbugKids.uk@SD" tvg-logo="https://www.visionplus.id/images/repository/909/162909-LOGO-m.png" group-title="Kids",Moonbug
+https://dsgtq5sngxkde.cloudfront.net/moonbug/index.m3u8
+
+#EXTINF:-1 tvg-id="NickJr.id" tvg-name="Nick Jr" tvg-logo="" group-title="Kids",Nick Jr
+http://103.165.207.108:8000/play/a00u/index.m3u8
+
+#EXTINF:-1 tvg-id="CBeebies.id" tvg-logo="https://ichef.bbci.co.uk/images/ic/1920xn/p0fpxchz.png" group-title="Kids",Cbeebies
+https://dsgtq5sngxkde.cloudfront.net/cbeebies/index.m3u8
+
+#EXTINF:-1 tvg-id="ZooMoo.id" tvg-logo="https://www.mncvision.id/userfiles/image/channel/channel_39.png" group-title="Kids",ZooMoo
+https://dsgtq5sngxkde.cloudfront.net/zoomoo/index.m3u8
+
+#EXTINF:-1 tvg-id="baby.shark.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Kids",Baby Shark TV
+https://newidco-babysharktv-1-us.roku.wurl.tv/playlist.m3u8
+
+#EXTINF:-1 tvg-id="auto.baby.shark.tv" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSk5u8qnZekBJlt1mpK1p4WqtmDfhTyPfABfWm7cN1BQ&s=10" group-title="Kids",Baby Shark TV (2)
+https://newidco-babysharktv-1-eu.rakuten.wurl.tv/playlist.m3u8
+
+#EXTINF:-1 tvg-id="KidsTV.id" tvg-logo="https://www.visionplus.id/images/repository/623/623-LOGO-m.png" group-title="Kids",Kids TV
+https://dsgtq5sngxkde.cloudfront.net/hapykids/index.m3u8
+
+#EXTINF:-1 tvg-id="5f4fb4cf605ddf000748e16f" tvg-name="Ducktv" tvg-logo="https://github.com/eepunx/canlog/raw/refs/heads/main/Picsart_25-07-31_20-39-34-411.png" group-title="Kids" cuid="163" group-logo="",Duck tv
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=7617
+
+#EXTINF:-1 tvg-id="auto.cinemachi.kids" tvg-name="Cinemachi Kids" tvg-logo="" group-title="Kids",Cinemachi Kids
+#EXTVLCOPT:http-user-agent=VLC/3.0.20
+http://103.165.207.108:8000/play/a00w/index.m3u8
+
+#EXTINF:-1 tvg-id="BeJoykids.it@HD" tvg-logo="https://bejoy.kids/wp-content/uploads/2025/09/Logo_Bejoy.png" group-title="Italy",BeJoy.kids
+https://stream.paroledivita.org/bejoy.m3u8
+
+#EXTINF:-1 tvg-id="disney.jr.latin.america" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Animation & Anime",Disney Jr. Latin America
+http://190.93.224.42/DISNEY-JR/index.m3u8
+
+#EXTINF:-1 tvg-id="bbc.earth" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Documentary",BBC Earth
+https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist.m3u8
+
+#EXTINF:-1 tvg-id="BBCEarth.id" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/5/56/Sony_BBC_Earth.png" group-title="Documentary",BBC Earth (2)
+https://dsgtq5sngxkde.cloudfront.net/bbcearth/index.m3u8
+
+#EXTINF:-1 tvg-id="History.id" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/a/af/HistoryHD_Logo_2015_4C_Black_type.png" group-title="Documentary",History
+https://dsgtq5sngxkde.cloudfront.net/history/index.m3u8
+
+#EXTINF:-1 tvg-id="LoveNature.id" tvg-logo="https://blueantmedia.com/wp-content/uploads/2025/02/LoveNature2024_Logo_Coral-300x119.png" group-title="Documentary",Love Nature
+https://dsgtq5sngxkde.cloudfront.net/lovenature/index.m3u8
+
+#EXTINF:-1 tvg-id="CrimeInvestigation.id" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/71/Crime_and_Investigation_logo.png" group-title="Documentary",Crime Investigation
+https://dsgtq5sngxkde.cloudfront.net/crimeinvest/index.m3u8
+
+#EXTINF:-1 tvg-id="GlobalTrekker.id" tvg-logo="https://images.squarespace-cdn.com/content/v1/616632df4479e534656ecf49/2017e527-15ce-4a89-acb0-6ad018d314fb/Global-Trekker_logo_primary.png" group-title="Documentary",Global Trekker
+https://dsgtq5sngxkde.cloudfront.net/globetrekker/index.m3u8
+
+#EXTINF:-1 tvg-id="OutdoorChannel.id" tvg-logo="https://mir-s3-cdn-cf.behance.net/project_modules/1400/57409e50258033.58cb840c2bbbb.jpg" group-title="Documentary",Outdoor Channel
+https://dsgtq5sngxkde.cloudfront.net/outdoor/index.m3u8
+
+#EXTINF:-1 tvg-id="cgtn.documentary" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Documentary",CGTN Documentary
+https://astatv.karaa.web.id/api/s/5489.m3u8
+
+#EXTINF:-1 tvg-id="CGTNDocumentary.id" tvg-logo="https://i.ibb.co.com/BK5DCBY9/cgtn-documentary.png" group-title="Documentary",CGTN Documentary (2)
+https://dsgtq5sngxkde.cloudfront.net/cgtndoc/index.m3u8
+
+#EXTINF:-1 tvg-id="AstroAwani.my" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/ff/Astro_Awani.png" group-title="Malaysia",Astro Awani
+https://astatv.karaa.web.id/api/s/100.m3u8
 
 #EXTINF:-1 tvg-id="TV9Nusantara.id@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/id/e/ed/TV9_Nusantara.png" group-title="Indonesia Channels",TV9 Nusantara
 https://5bf7b725107e5.streamlock.net/tv9/tv9/playlist.m3u8
@@ -206,11 +484,269 @@ https://5bf7b725107e5.streamlock.net/tv9/tv9/playlist.m3u8
 #EXTINF:-1 tvg-id="155" tvg-name="TV9 Nusantara" tvg-logo="https://astatv.karaa.web.id/api/lg?t=mDrlC51vxLgNDyj0p5PjOSfCIx7G1uftf3Jun_Cj-tbDfhevbSBf6UQJl042Zi15tJQNAZ7r3VTAfRAWoGEQEUZkJRvt7Ru-3mX9lcSNXA7QGOW4K5es4a7onJDvy-FWmBrWdFtyDxrim_a3yKYW0tr6MLiSPZK1jQ9nGGcxzpO4jqLFSJK0SZF_2hm9RziZVShW15V4Tf8IcPUZlfOIMqj6HVYRnpYIpQ" group-title="Indonesia Channels",TV9 Nusantara (2)
 https://astatv.karaa.web.id/api/s/155.m3u8
 
+#EXTINF:-1 tvg-id="Suria" tvg-logo="https://poster.starhubgo.com/Linear_channels2/104_1920x1080_HTV.png" group-title="Singapore" group-logo="",Suria
+#KODIPROP:inputstreamaddon=inputstream.adaptive
+https://tglmp02.akamaized.net/out/v1/0fa7dd7d7b6447478f26db79ea7c5779/manifest.mpd
+
+#EXTINF:-1 tvg-id="Ch 5" tvg-name="Channel 5" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Mediacorp_Channel_5_2023.svg/960px-Mediacorp_Channel_5_2023.svg.png" group-title="Singapore",Channel 5
+https://astatv.karaa.web.id/api/s/374.m3u8
+
+#EXTINF:-1 tvg-id="375" tvg-name="Channel 8" tvg-logo="https://astatv.karaa.web.id/api/lg?t=D-79D7mL6leI79LVkxflgJipNtbNYimzeZoT30_28bw0SjgY--jtHEj6Z6o1zfvfh3hqMdFygFjsjbdMpMgjXq3oz50KdYSRgWTezc3P7tLwAF1JOsvFP4sZpBz3t0O6NGWgjCggIWeWvFMQG9HW8JMKPu_XOcEdEHNrfVvpCgcejfGLjdXvZn95ESk3cMaMFvACgwbxonib5DYpBx9H0QGowipgOPyZow" group-title="Singapore",Channel 8
+https://astatv.karaa.web.id/api/s/375.m3u8
+
+#EXTINF:-1 tvg-id="Ch U" tvg-logo="https://poster.starhubgo.com/Linear_channels2/107_1920x1080_HTV.png" group-title="Singapore" group-logo="",Channel U
+#KODIPROP:inputstreamaddon=inputstream.adaptive
+https://tglmp04.akamaized.net/out/v1/0ba219dbd030477784e4a8104bd9e827/manifest.mpd
+
+#EXTINF:-1 tvg-id="Vasantham" tvg-logo="https://poster.starhubgo.com/Linear_channels2/105_1920x1080_HTV.png" group-title="Singapore" group-logo="",Vasantham
+#KODIPROP:inputstreamaddon=inputstream.adaptive
+https://tglmp01.akamaized.net/out/v1/8605c1013e3148aa809c296dd76c3fa5/manifest.mpd
+
+#EXTINF:-1 tvg-id="auto.phoenix.chinese" tvg-name="Phoenix Chinese" tvg-logo="" group-title="International",Phoenix Chinese
+#EXTVLCOPT:http-user-agent=VLC/3.0.20
+http://103.165.207.108:8000/play/a01j/index.m3u8
+
+#EXTINF:-1 tvg-id="auto.phoenix.info" tvg-name="Phoenix Info" tvg-logo="" group-title="News",Phoenix Info
+#EXTVLCOPT:http-user-agent=VLC/3.0.20
+http://103.165.207.108:8000/play/a01i/index.m3u8
+
 #EXTINF:-1 tvg-id="5475" tvg-name="NHK World Premium" tvg-logo="https://astatv.karaa.web.id/logo/5475.png" group-title="Indonesia Channels",NHK World Premium
 https://astatv.karaa.web.id/api/s/5475.m3u8
 
+#EXTINF:-1 tvg-id="NHKWorldPremium.id" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/logo_nhkworldpremium_small.png" group-title="News",NHK World Premium (2)
+https://dsgtq5sngxkde.cloudfront.net/nhkworldprem/index.m3u8
+
+#EXTINF:-1 tvg-id="Arirang.id" tvg-logo="https://www.mncvision.id/userfiles/image/channel/channel_351.png" group-title="Korea",Arirang
+https://dsgtq5sngxkde.cloudfront.net/arirang/index.m3u8
+
+#EXTINF:-1 tvg-id="113" tvg-name="Arirang" tvg-logo="https://astatv.karaa.web.id/api/lg?t=LQ7DI3QcT1FLzF3ZrvMr48ij9eYDGWeB4-6VCHIHT0ShHDApE4YxtHYgNgzfWAxNA70aijwXs5TH6YM7OaMPwIvZDN0s0FkyaiAi_UqXF-1YLYAP2V_7NsKXzGun0NZODr7RQ40rqlz-tNN2oSY9dOE3oj8v-NVSeG1xvXQwOQ03QL2RrnaCQRrIzG_n87KkwaMKeZhYr-lJNgmXNQNQc9KVV9-sCcbdXA" group-title="Korea",Arirang (2)
+https://astatv.karaa.web.id/api/s/113.m3u8
+
+#EXTINF:-1 tvg-id="KBS.World.id" tvg-name="KBS World (HD)" tvg-logo="https://mimipipi22.github.io/logo/international/kbsworld.jpg" group-title="Korea",KBS WORLD
+https://astatv.karaa.web.id/api/s/170.m3u8
+
+#EXTINF:-1 tvg-id="119" tvg-name="MBC" tvg-logo="https://astatv.karaa.web.id/api/lg?t=AZ7R_MWxyaB0Y1uOTeQGpP3U0yEscZvBXwqQQLSqYUgBi4LEZMti9xCFt5Ba5_-z1Vkvbi-ZVEvqqSSAspPQg3zA6YTHMH3ELsniwJzJWjG2bDonfEgI1wWgQyQGfjzsm8D9X8iOfgtdHatIaNLCz0IArc0C_JmT2cq2y3z-wTLXLfKLGgUvGwNaA3f8Oq0tQBYp1Ae7x12dBZXbyk86PHlZdiofWfM4Pw" group-title="Korea",MBC
+https://astatv.karaa.web.id/api/s/119.m3u8
+
+#EXTINF:-1 tvg-id="tvNAsia.hk@SD" tvg-logo="https://e7.pngegg.com/pngimages/120/627/png-clipart-south-korea-tvn-television-channel-television-show-fight-miscellaneous-television-thumbnail.png" group-title="Korea",TVN
+https://dsgtq5sngxkde.cloudfront.net/tvn/index.m3u8
+
+#EXTINF:-1 tvg-id="NipponTV.jp@JOAXDTV" tvg-logo="https://i.imgur.com/IxD8V5X.png" group-title="Japan",Nippon TV
+#EXTVLCOPT:http-referrer=https://mov3.co/
+#EXTVLCOPT:http-referer=https://mov3.co/
+#EXTHTTP:{"Referer": "https://mov3.co/", "referrer": "https://mov3.co/"}
+https://ntv5.mov3.co/hls/ntv.m3u8
+
+#EXTINF:-1 tvg-id="TVTokyo.jp@JOTXDTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/TV_Tokyo_%28Japanese%29_2023.svg/960px-TV_Tokyo_%28Japanese%29_2023.svg.png" group-title="Japan",TV Tokyo
+#EXTVLCOPT:http-referrer=https://mov3.co/
+#EXTVLCOPT:http-referer=https://mov3.co/
+#EXTHTTP:{"Referer": "https://mov3.co/", "referrer": "https://mov3.co/"}
+https://tvtokyo.mov3.co/hls/tvtokyo.m3u8
+
+#EXTINF:-1 tvg-id="AmarinTV.th@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/f/ff/Amarin_TV_2015.svg/revision/latest/scale-to-width-down/512" group-title="Thailand",Amarin TV
+https://live-us1.thaimomo.com/live-as/chamarin-3/playlist.m3u8
+
+#EXTINF:-1 tvg-id="Channel7.th@SD" tvg-logo="https://i.imgur.com/SBCIwek.png" group-title="Thailand",Channel 7 (Thailand)
+https://lb1-live-mv.v2h-cdn.com/hls/ffac/gohg/gohg.m3u8
+
+#EXTINF:-1 tvg-id="Channel5.th@SD" tvg-logo="https://i.imgur.com/wOIaqg7.png" group-title="Thailand",Channel 5 (Thailand)
+https://639bc5877c5fe.streamlock.net/tv5hdlive/tv5hdlive/playlist.m3u8
+
+#EXTINF:-1 tvg-id="auto.berita.rtm" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3d/Logo_Berita_RTM.png?utm_source=id.wikipedia.org&utm_campaign=index&utm_content=original" group-title="Malaysia",Berita RTM
+https://d25tgymtnqzu8s.cloudfront.net/live/media0/berita/HLS/berita-mp4a_128000_eng=4263252627.m3u8
+
+#EXTINF:-1 tvg-id="auto.tv1" tvg-logo="https://raw.githubusercontent.com/Iqbalbala/CHANNEL/refs/heads/main/tv1my.png" group-title="Malaysia",TV1
+#KODIPROP:inputstreamaddon=inputstream.adaptive
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+https://astatv.karaa.web.id/api/s/104.mpd
+
+#EXTINF:-1 tvg-id="auto.tv2" tvg-logo="https://raw.githubusercontent.com/Iqbalbala/CHANNEL/refs/heads/main/tv2my.png" group-title="Malaysia",TV2
+https://astatv.karaa.web.id/api/s/105.m3u8
+
+#EXTINF:-1 tvg-id="MBC1Egypt.eg@HD" tvg-logo="https://i.imgur.com/CiA3plN.png" group-title="Egypt",MBC 1 Egypt
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-na/eec141533c90dd34722c503a296dd0d8/index.m3u8
+
+#EXTINF:-1 tvg-id="MBCMasr.eg@SD" tvg-logo="https://i.imgur.com/o2elx0u.png" group-title="Egypt",MBC Masr
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8
+
+#EXTINF:-1 tvg-id="MBCMasr2.eg@SD" tvg-logo="https://i.imgur.com/KHo7Gtn.png" group-title="Egypt",MBC Masr 2
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8
+
+#EXTINF:-1 tvg-id="MBCMasrDrama.sa@SD" tvg-logo="https://media0070.elcinema.com/tvguide/1399_1.png" group-title="Egypt",MBC Masr Drama
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8
+
+#EXTINF:-1 tvg-id="mbc.5" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Family",MBC 5
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8
+
+#EXTINF:-1 tvg-id="MBCPersia.ae@SD" tvg-logo="https://i.imgur.com/4FXiyjn.png" group-title="UAE & Arab",MBC Persia
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-persia/818ee8e4b592dc497608f066d825bfb4/index.m3u8
+
+#EXTINF:-1 tvg-id="MBCLoud.sa@SD" tvg-logo="https://i.imgur.com/mptwwLs.png" group-title="Saudi Arabia",MBC Loud
+https://radio-loud-fm.mbc.net/radio-loud-fm_1.m3u8
+
+#EXTINF:-1 tvg-id="MBCMood.sa@HD" tvg-logo="https://shahid.mbc.net/mediaObject/c2b6a882-458b-446e-b0fe-f97f7992149a?height=auto&width=144&croppingPoint=&version=1&type=png" group-title="Saudi Arabia",MBC Mood
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-mood/78367bf48ccdba501d0d014a10c21031/index.m3u8
+
+#EXTINF:-1 tvg-id="2713" tvg-name="Al Saudiya" tvg-logo="https://astatv.karaa.web.id/api/lg?t=d7Xtem-3d61kQlOnSKlao3uhQROrQU_kfJJ5W9hOY-G-4RQ5pgq9lXnHYchBp-W6Wn6vbC249weuhST8tes0E4y-dTE2qbJDr3p73a4Neia6BXqLckpU9dS4cz8QxyZ26cOkVwIOELlGDTb5N9WRV4UdhecDK_50sRdlRzzF-zkSdxnUMuI7iuMXvkLw6Gd2O7SZ9Hy9O-MqQwbWc7IgpVPz6G77FKuruA" group-title="Saudi Arabia",Al Saudiya
+https://astatv.karaa.web.id/api/s/2713.m3u8
+
+#EXTINF:-1 tvg-id="AlEkhbariya.sa@SD" tvg-logo="https://i.imgur.com/WcRlHQm.png" group-title="Saudi Arabia",Al Ekhbariya
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8
+
+#EXTINF:-1 tvg-id="2710" tvg-name="Al Ekhbariya" tvg-logo="https://astatv.karaa.web.id/api/lg?t=FQ9KtqsL2djh2ykRhHfgVbAB11ra1HZe8akgnVroUkr4Va538gFCBzfEgDEY-IrK_osdtD0UIilo5v7cvnnf1Fxyra40riaN1fHCalyRYLEwnak-NPEHjCuYiCL0qhFJXGRzGS-ho6XGOsHO6masaBTIJ2EWwGtEBRUKP5cyZ7vIMkRr7t_NOm6-dM9Q2U7TzPavV5VsPIlV4tOlrHzv2Jl-ZruYQD1SVg" group-title="Saudi Arabia",Al Ekhbariya (2)
+https://astatv.karaa.web.id/api/s/2710.m3u8
+
+#EXTINF:-1 tvg-id="AsharqNews.sa@SD" tvg-logo="https://i.imgur.com/bqRC3sl.png" group-title="Saudi Arabia",Asharq News
+https://live-news.asharq.com/asharq.m3u8
+
+#EXTINF:-1 tvg-id="2717" tvg-name="Asharq News" tvg-logo="https://astatv.karaa.web.id/api/lg?t=kAiw9clVELlpHE6GQzKSope6MUsVIPcOQmkSH4tOI8Y4t-DeXBdiWcLIxPg_QZnfDqkYWHVAT5-4SZQW89qXqnV3HkhvG5NMNme3YPHmVrl_Oh3S38o-d1Il3LscCDjSlFrARRTnw_KCNgxbHKQjzDAA79Ei3tkUax3qrWXi8hz_g0z9PcoI7-nxNqdvHps5jdxzrNWLb_9JmmsAW0kEtFM4zB5JjbP6bA" group-title="Saudi Arabia",Asharq News (2)
+https://astatv.karaa.web.id/api/s/2717.m3u8
+
+#EXTINF:-1 tvg-id="AlArabiyaEnglish.sa@SD" tvg-logo="https://shahid.mbc.net/mediaObject/7cfc0baf-1201-477f-b722-d3099fafe17f?height=230&width=512&croppingPoint=&version=1&type=png" group-title="Saudi Arabia",Al Arabiya English
+https://live.alarabiya.net/alarabiapublish/english/playlist_dvr.m3u8
+
+#EXTINF:-1 tvg-id="620" tvg-name="Sky News Arabia" tvg-logo="https://astatv.karaa.web.id/api/lg?t=BaQd_lLHKQ8xRHdh5Bfrk5WVAMLJOm2XWTpvoZgHLm0t67m12vGEFbuGVBELvV40ErDznPuv1SPIxahPaW1kAkLmizhSNCCV5QfgQlHQGqOd7XCBpNr9W5pdkcBp7nsV8Wj6qGFx0P0fArau7AUF8Yi0j1jL1tJS6ToEZvZLn0mRVt-BMf_qO7DymTD6KR27L6Z7CpAfkiDzAI-Qhp07oDxyQnaTsKDFCw" group-title="United Kingdom",Sky News Arabia
+https://astatv.karaa.web.id/api/s/620.m3u8
+
+#EXTINF:-1 tvg-id="auto.dubai.tv" tvg-name="Dubai TV" tvg-logo="" group-title="International",Dubai TV
+#EXTVLCOPT:http-user-agent=VLC/3.0.20
+http://103.165.207.108:8000/play/a01r/index.m3u8
+
+#EXTINF:-1 tvg-id="AlHadath.sa@SD" tvg-logo="https://i.imgur.com/De4SEWE.png" group-title="Saudi Arabia",Al Hadath
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-hadath/2ff87ec4c2f3ede35295a20637d9f8fd/index.m3u8
+
+#EXTINF:-1 tvg-id="AlGhadTV.eg@SD" tvg-logo="https://i.imgur.com/ga6NXb9.png" group-title="Egypt",Al Ghad TV
+https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8
+
+#EXTINF:-1 tvg-id="AlMashhad.ae@SD" tvg-logo="https://i.imgur.com/6G6fxs5.png" group-title="UAE & Arab",Al Mashhad
+https://amg30483-amg30483c23-amgplt0794.playout.now3.amagi.tv/ts-ap-s1-n1/playlist/amg30483-amg30483c23-amgplt0794/playlist.m3u8?ads.appname=[APP_NAME]&ads.appstoreurl=[APP_STOREURL]&ads.appversion=[APP_VERSION]&ads.bundleid=[APP_BUNDLE]&ads.coppa=0&ads.country=[COUNTRY]&ads.deviceid=[DEVICE_ID]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.devicetype=[DEVICE_TYPE]&ads.donotsell=[DNS]&ads.fck=[FCK]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.givn=[NONCE]&ads.ic=[IC]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.ip=[IP]&ads.lat=[LMT]&ads.network_name=[networkname]&ads.targetad=[TARGETAD_ALLOWED]&ads.ua=[UA]&ads.usprivacy=[US_PRIVACY]&ads.viewsize=[VIEWSIZE]
+
+#EXTINF:-1 tvg-id="2711" tvg-name="Al Khalij" tvg-logo="https://astatv.karaa.web.id/api/lg?t=hOYlpVGBP4BHFzWrrw04Jcj4D-z368Fs9opOyMJBwxOytMHqww6Mt3Bli7pIvSWpqseiTXjZA0tz9YDGe09uvEWCiBL3aSQAZnpAKm8I9QaQd1uZQ127aApDU1eJflWnIQTH1uIMpDaiZz2qeBKGXYfoaOPEitH0d2MW3VE2kbmQwXAH9povBGCBRRYcz9ciM8GjFtVYLrUVZ3vX0mS93AifuiBgu6fdEQ" group-title="Saudi Arabia",Al Khalij
+https://astatv.karaa.web.id/api/s/2711.m3u8
+
+#EXTINF:-1 tvg-id="AlYaumTV.ae@SD" tvg-logo="https://i.imgur.com/rBixF3P.png" group-title="UAE & Arab",Al Yaum TV
+https://hlspackager.akamaized.net/live/DB/ALYAUM_TV/HLS/ALYAUM_TV.m3u8
+
+#EXTINF:-1 tvg-id="AjmanTV.ae@SD" tvg-logo="https://i.imgur.com/hVNIwgE.png" group-title="UAE & Arab",Ajman TV
+https://cdn1.logichost.in/ajmantv/live/playlist.m3u8
+
+#EXTINF:-1 tvg-id="NTVUAEHD.ae@SD" tvg-logo="https://play-lh.googleusercontent.com/YwH6c1AqIM7LFOIBx0taFOmdHeoyIhLChk8PZCEHMtdm06-fK4fmpmsTl9tMjDRHSvOtz6gFKQygccgXQgAVSTE" group-title="UAE & Arab",NTV UAE
+https://stream.logichost.in/NTV/live/chunklist_w833817414.m3u8
+
+#EXTINF:-1 tvg-id="653" tvg-name="Oman Sports" tvg-logo="https://astatv.karaa.web.id/api/lg?t=vco5bjizOINv5mdLwIBGICjpWtK0koIY1QlFY288tSk_fXVDn9HhN-gXSPCxVVIVOyGVl00mjCvZGWMFbcEvtX7Rdpf7mLFkjDW9mJ464cL1ktxbG_D6nI2la36SnIKixwYq00pnNUHIgqiOsdTwDAWCIhgwfO5sw-rL0C7xWzR80qjx8OFPBGjRrSYvMeMo_Mo3Dc47KT6VZzjSyEJT4HcvSt4p2rzhRw" group-title="Sports",Oman Sports
+https://astatv.karaa.web.id/api/s/653.m3u8
+
+#EXTINF:-1 tvg-id="auto.rai.italia" tvg-name="Rai Italia" tvg-logo="" group-title="International",Rai Italia
+#EXTVLCOPT:http-user-agent=VLC/3.0.20
+http://103.165.207.108:8000/play/a01m/index.m3u8
+
+#EXTINF:-1 tvg-id="Canale7.it@SD" tvg-logo="https://canale7.tv/assets/front/img/fb_logo.jpg" group-title="Italy",Canale 7
+http://wms.shared.streamshow.it/canale7/canale7/playlist.m3u8
+
+#EXTINF:-1 tvg-id="Canale8.it@SD" tvg-logo="https://i.imgur.com/xwYmFgj.png" group-title="Italy",Canale 8
+http://wms.shared.streamshow.it/canale8/canale8/playlist.m3u8
+
 #EXTINF:-1 tvg-id="5476" tvg-name="TV5 Monde" tvg-logo="https://astatv.karaa.web.id/logo/5476.png" group-title="Indonesia Channels",TV5 Monde
 https://astatv.karaa.web.id/api/s/5476.m3u8
+
+#EXTINF:-1 tvg-id="TV5MondeAsia.fr@SD" tvg-logo="https://w7.pngwing.com/pngs/573/795/png-transparent-france-tv5monde-television-channel-streaming-media-france-television-blue-text.png" group-title="Entertainment",TV5 Monde (2)
+https://dsgtq5sngxkde.cloudfront.net/tv5/index.m3u8
+
+#EXTINF:-1 tvg-id="arte.de@SD" tvg-logo="https://i.imgur.com/ecXMjNl.png" group-title="Germany",arte (Germany)
+https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/index.m3u8
+
+#EXTINF:-1 tvg-id="arte.de@HD" tvg-logo="https://i.imgur.com/ecXMjNl.png" group-title="Germany",arte (Germany) (2)
+https://dash4.antik.sk/live/test_arte_avc_25p/playlist.m3u8
+
+#EXTINF:-1 tvg-id="3sat.de@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/3sat_2019.svg/960px-3sat_2019.svg.png" group-title="Germany",3sat
+https://dash4.antik.sk/live/test_drei_sat_tizen/playlist.m3u8
+
+#EXTINF:-1 tvg-id="ARDalpha.de@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/ARD_alpha.svg/960px-ARD_alpha.svg.png" group-title="Germany",ARD-alpha
+https://mcdn.br.de/br/fs/ard_alpha/hls/de/master.m3u8
+
+#EXTINF:-1 tvg-id="BBCFourCBeebies.uk@HD" tvg-logo="https://i.imgur.com/aH0PCPy.png" group-title="United Kingdom",BBC Four/CBeebies
+http://193.46.58.239:8080/CbeebiesHD/index.m3u8
+
+#EXTINF:-1 tvg-id="LN24SA.za@SD" tvg-logo="https://i.imgur.com/Hg5YTwu.png" group-title="South Africa",LN24SA
+https://cdnstack.internetmultimediaonline.org/ln24/ln24.stream/playlist.m3u8
+
+#EXTINF:-1 tvg-id="antenne.kaernten" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Music",Antenne Kaernten
+https://60efd7a2b4d02.streamlock.net/a_kaernten/ngrp:livestream_all/playlist.m3u8
+
+#EXTINF:-1 tvg-id="AugsburgTV.de@SD" tvg-logo="https://i.imgur.com/27AKMUL.png" group-title="Germany",Augsburg TV
+https://stream02.welocal.stream/stream/fhd-augsburgtv_104951/ngrp:stream_all/playlist.m3u8
+
+#EXTINF:-1 tvg-id="AlexBerlin.de@SD" tvg-logo="https://i.imgur.com/eTmHk4e.png" group-title="Germany",Alex Berlin
+https://alex-stream.rosebud-media.de/bounce/alexlivetv50.smil/index.m3u8
+
+#EXTINF:-1 tvg-id="AltoAdigeTV.it@SD" tvg-logo="https://i.imgur.com/yt7JJrn.png" group-title="Italy",Alto Adige TV
+https://5f204aff97bee.streamlock.net/AltoAdigeTV/livestream/playlist.m3u8
+
+#EXTINF:-1 tvg-id="BergamoTV.it@SD" tvg-logo="https://i.imgur.com/Np3RaKv.png" group-title="Italy",Bergamo TV
+https://db142859fd5541b09de25d6507f1f2d3.msvdn.net/live/S17501676/oIxAsgEEA46M/playlist_dvr.m3u8
+
+#EXTINF:-1 tvg-id="CalabriaTV.it@SD" tvg-logo="https://i.imgur.com/noTgJJp.png" group-title="Italy",Calabria TV
+https://64b16f23efbee.streamlock.net/calabriatv/calabriatv/playlist.m3u8
+
+#EXTINF:-1 tvg-id="EtnaEspressoChannel.it@SD" tvg-logo="https://i.imgur.com/lSI5QgV.png" group-title="Italy",Etna Espresso Channel
+https://5db313b643fd8.streamlock.net/Etnachannelponte/Etnachannelponte/playlist.m3u8
+
+#EXTINF:-1 tvg-id="KissKissTV.it@SD" tvg-logo="https://i.imgur.com/ja6c2YZ.png" group-title="Italy",Kiss Kiss TV
+https://58f12ffd2447a.streamlock.net/KKMulti/livestream/playlist.m3u8
+
+#EXTINF:-1 tvg-id="DeejayTV.it@SD" tvg-logo="https://i.imgur.com/YV27Chs.png" group-title="Italy",Deejay TV
+https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S85984808/sMO0tz9Sr2Rk/playlist.m3u8
+
+#EXTINF:-1 tvg-id="FMITALIA.it@SD" tvg-logo="https://i.imgur.com/54CO2u9.png" group-title="Italy",FM ITALIA
+https://stream2.xdevel.com/video0s975817-1183/stream/playlist.m3u8
+
+#EXTINF:-1 tvg-id="Juwelo.it@SD" tvg-logo="https://i.imgur.com/T3r1khc.png" group-title="Italy",Juwelo Italia
+https://sdn-global-live-streaming-packager-cache.3qsdn.com/7841/7841_264_live.m3u8
+
+#EXTINF:-1 tvg-id="Band.br@SD" tvg-logo="https://i.imgur.com/1r5T6Pw.png" group-title="Brazil",Band
+http://170.84.165.204/BAND_HD/index.m3u8
+
+#EXTINF:-1 tvg-id="BandSports.br@SD" tvg-logo="https://i.imgur.com/EuPvzJe.png" group-title="Brazil",Band Sports
+https://cdn-5.nxplay.com.br/BAND_SPORTS/index.m3u8
+
+#EXTINF:-1 tvg-id="332" tvg-name="Rede Brasil" tvg-logo="https://astatv.karaa.web.id/api/lg?t=xxtGC9qG3lQk2jK0TDsp1M09w6UWxPV764uG2yxfjzfghf2GvURggZctozVcHGFbUfZtPZ4rbYr7cyErQw0RwjK0AF4-SLCODqD6Se6oYQg-EbI6OMh2C7ylyBtD3lB47zB74wQEgqjV3Nd5cgV7icoW2plggoEuWe1eVwH4TgIFKjQiX3QksNdKP7f15ttfLRUO351XzLaJT_hXH55N7r1XFXW8la89Dw" group-title="Brazil",Rede Brasil
+https://astatv.karaa.web.id/api/s/332.m3u8
+
+#EXTINF:-1 tvg-id="335" tvg-name="Rede NGT" tvg-logo="https://astatv.karaa.web.id/api/lg?t=WLjmoqextatkZWnCXO1yON-34Xge0eQ_f_aGlnSQ8IoA6OP4qoIXUe_HIo6zGNPotH4EM0oM0qppBwyfS6E9dX05y9DVpkPrXhAGcGUuGQSQjvV7zxQEZyQZd-9WEFi3lsFdqRm2kC84S9JoKDg3oIS34w4ktMiQ9Nfp-texqC99S1IcIkWi_odqFwnz_KudA1-U-F0UJzlNFz6nrjboiUMHd--VDF3eeg" group-title="Brazil",Rede NGT
+https://astatv.karaa.web.id/api/s/335.m3u8
+
+#EXTINF:-1 tvg-id="337" tvg-name="Rede SPTV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=HNEIrvDS5KgfRWuwBLkE8iz8L6vuCnUxgGKJzxKDDt5m4qCTpbw00S0vbie7hzavkW6gQmYOByMTR4X1mV9mxMKgKTjmQIQVbuuWW7-w6l-j5kxh7rL9zWJog7SJAAS9H-fxPM7XUQKKro5GbOD7XVXB1HKyIu7UH8zcWMDxzawQejwQuSRAKs0hLA_f5x5QkNqKM8AG0xiPbGQmaU-L6-5T-bk-t60YEg" group-title="Brazil",Rede SPTV
+https://astatv.karaa.web.id/api/s/337.m3u8
+
+#EXTINF:-1 tvg-id="302" tvg-name="COM Brasil" tvg-logo="https://astatv.karaa.web.id/api/lg?t=XKa7penNRJFnycQ2N0V6mT7vu-_5nttS-jmHtII3pcylv_ZxsMvk5o0tnEekNVRy3JCAzBQlgJ2ps_v3Gg0O9SYbbRje0PNJ2YJ1JnzB9eT3eDAP_8zC6FTKOHpOlrteG7by6oU5ioxtqz4tACFFMR3ibOo8RIAO42PpATbblfLyDcRxOSkK0ztmSxaBfasqH01VR-EbnzUUyNDF0R4OWMx5obDlSR0ZeQ" group-title="Brazil",COM Brasil
+https://astatv.karaa.web.id/api/s/302.m3u8
+
+#EXTINF:-1 tvg-id="3288" tvg-name="Telemundo" tvg-logo="https://astatv.karaa.web.id/api/lg?t=3CFWY5_5TvYILb6-gAM05f0H6Gblma7vGxbVOjAulMsaCtZ3Uh-X5WQBJGpBakV4K6WRHIRo608S1D16JhRNQCBE_q7-oya2pGEcnXghNEjzAYjC9VwZIi40QMOR-_W0SMBytjOyx-JPrmnKV2BQufSStGt8bPZSUzN0SVSo_3OI6kHjJRfLNhOWZqRUmu2qJN_UosxvAitGSFgiuIIfkpWv4csgMjCuRA" group-title="Sports",Telemundo
+https://astatv.karaa.web.id/api/s/3288.m3u8
+
+#EXTINF:-1 tvg-id="AztecaUno.mx@SD" tvg-logo="https://i.imgur.com/rRxgBtI.png" group-title="Mexico",Azteca Uno
+http://38.44.109.41:8003/play/a033/index.m3u8
+
+#EXTINF:-1 tvg-id="ADN40.mx@SD" tvg-logo="https://i.imgur.com/Og17U9N.png" group-title="Mexico",ADN 40
+https://mdstrm.com/live-stream-playlist/60b578b060947317de7b57ac.m3u8
+
+#EXTINF:-1 tvg-id="AmericaTV.ar@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Am%C3%A9rica_TV_%28Nuevo_logo_Junio_2020%29.png/500px-Am%C3%A9rica_TV_%28Nuevo_logo_Junio_2020%29.png" group-title="Argentina",America TV
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/112.0.0.0 Mobile Safari/537.36
+#EXTHTTP:{"User-Agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/112.0.0.0 Mobile Safari/537.36"}
+https://prepublish.f.qaotic.net/a07/americahls-100056/playlist_720p.m3u8
+
+#EXTINF:-1 tvg-id="ChannelsTV.ng@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/en/7/76/Channels_TV.jpg" group-title="Nigeria",Channels TV
+https://cs2.push2stream.com/CHANNELSTV-DVR/playlist.m3u8
+
+#EXTINF:-1 tvg-id="CapeTownTV.za@SD" tvg-logo="https://i.imgur.com/Y8FK1Kk.png" group-title="South Africa",Cape Town TV
+https://cdn.freevisiontv.co.za/sttv/smil:ctv.stream.smil/playlist.m3u8
+
+#EXTINF:-1 tvg-id="InooroTV.ke@SD" tvg-logo="https://i.imgur.com/5qFJtmo.png" group-title="Kenya",Inooro TV
+https://live-onesignal.royalmedia.co.ke/live/T-MxRsFebq6zx7k2QFMbLw.m3u8
+
+#EXTINF:-1 tvg-id="1KZNTV.za@SD" tvg-logo="https://admango.cdn.mangomolo.com/analytics/uploads/188/6544bebaae.jpg" group-title="South Africa",1KZN TV
+https://cdn.freevisiontv.co.za/sttv/smil:1kzn.stream.smil/playlist.m3u8
 
 #EXTINF:-1 tvg-id="i10002" tvg-name="AKTV" tvg-logo="https://astatv.karaa.web.id/logo/i10002.png" group-title="Indonesia Channels",AKTV
 https://astatv.karaa.web.id/api/s/i10002.m3u8
@@ -297,6 +833,9 @@ https://61146e7ab7a66.streamlock.net:8089/tes/1/chunklist.m3u8
 #EXTINF:-1 tvg-id="i10023" tvg-name="I Am Channel" tvg-logo="https://astatv.karaa.web.id/logo/i10023.png" group-title="Indonesia Channels",I Am Channel (2)
 https://astatv.karaa.web.id/api/s/i10023.m3u8
 
+#EXTINF:-1 tvg-id="Indonesiana.TV" tvg-logo="https://astatv.karaa.web.id/logo/i10024.png" group-title="Indonesia Channels",Indonesiana TV
+https://astatv.karaa.web.id/api/s/i10024.m3u8
+
 #EXTINF:-1 tvg-id="5491" tvg-name="INSERT" tvg-logo="https://astatv.karaa.web.id/logo/5491.png" group-title="Indonesia Channels",INSERT
 https://astatv.karaa.web.id/api/s/5491.m3u8
 
@@ -311,9 +850,6 @@ https://astatv.karaa.web.id/api/s/1082.m3u8
 
 #EXTINF:-1 tvg-id="i10033" tvg-name="Magna Channel" tvg-logo="https://astatv.karaa.web.id/logo/i10033.png" group-title="Indonesia Channels",Magna Channel
 https://astatv.karaa.web.id/api/s/i10033.m3u8
-
-#EXTINF:-1 tvg-id="MagnaChannel.id" tvg-logo="https://thumbor.prod.vidiocdn.com/43T_Bt_R_JSQugV3MxoAeYze7OQ=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/7230/7d6bf5.jpg" group-title="Indonesia Channels",MAGNA Channel (DensTV)
-https://astatv.karaa.web.id/api/s/i10024.m3u8
 
 #EXTINF:-1 tvg-id="2831" tvg-name="MD.tv" tvg-logo="https://astatv.karaa.web.id/api/lg?t=aV3fpAOnyR7tup9IFDyMuWRi2Ba9DmkdGfGh61A6GKKLAvw23ICdWhaq8oW2V4w1JqkljLvhqjcfb3XWlL1ZAaxqxj9Hpy5r_iar3tScLKZIdA0GjUR73TCP9YlZ-pOG5PE6LoucejwQYOx0DfE0eWhMIqw-VzJvSs3eYdneiSaaeF4mozuKuLOkeLMqtK_ZBYWIl_SxsWS0sOla7XqoEv45drjxBo-sNA" group-title="Indonesia Channels",MD.tv
 https://astatv.karaa.web.id/api/s/2831.m3u8
@@ -452,231 +988,6 @@ https://astatv.karaa.web.id/api/s/5484.m3u8
 #EXTINF:-1 tvg-id="i10059" tvg-name="YOY International" tvg-logo="https://astatv.karaa.web.id/logo/i10059.png" group-title="Indonesia Channels",YOY International
 https://astatv.karaa.web.id/api/s/i10059.m3u8
 
-#EXTINF:-1 tvg-id="auto.bein.sports.1.vision" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e5/Logo_bein_sports_1.png" group-title="Sports",beIN Sports 1
-https://dsgtq5sngxkde.cloudfront.net/bein1/index.m3u8
-
-#EXTINF:-1 tvg-id="auto.bein.sports.2.vision" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/c9/Logo_bein_sports_2.png" group-title="Sports",beIN Sports 2
-https://dsgtq5sngxkde.cloudfront.net/bein2/index.m3u8
-
-#EXTINF:-1 tvg-id="auto.bein.sports.3.vision" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/c4/Logo_bein_sports_3.png" group-title="Sports",beIN Sports 3
-https://dsgtq5sngxkde.cloudfront.net/bein3/index.m3u8
-
-#EXTINF:-1 tvg-id="SPOTV" tvg-logo="https://www.visionplus.id/images/repository/957/49957-SNAPSHOT-l.png" group-title="Sports",SpoTV
-https://dsgtq5sngxkde.cloudfront.net/spotv/index.m3u8
-
-#EXTINF:-1 tvg-id="SPOTV2.id" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/image_ch_spotv2.png" group-title="Sports",SPOTV 2
-https://dsgtq5sngxkde.cloudfront.net/spotv2/index.m3u8
-
-#EXTINF:-1 tvg-id="SoccerChannel.id" tvg-name="Soccer Channel" tvg-logo="https://mimipipi22.github.io/logo/sports/soccer.jpg" group-title="Sports",SOCCER CHANNEL
-https://dsgtq5sngxkde.cloudfront.net/soccer/index.m3u8
-
-#EXTINF:-1 tvg-id="FightSports.id" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/image_ch_fightsport.png" group-title="Sports",Fight Sports
-https://dsgtq5sngxkde.cloudfront.net/fightsports/index.m3u8
-
-#EXTINF:-1 tvg-id="Sportstars.id" tvg-name="Sportstars 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3f/Sportstars.png" group-title="Sports",SPORTSTARS
-https://dsgtq5sngxkde.cloudfront.net/ss1/index.m3u8
-
-#EXTINF:-1 tvg-id="185" tvg-name="FOX Sports 1" tvg-logo="https://astatv.karaa.web.id/api/lg?t=a5kEXTDesrDyqiC8paP7j4uQnwGvZeMJ933TcdOAod02zH7gHU_Fwgc8DHdVfJnGfw7SVs5EQldYz_0552l0XY2GnrhhBhEEjs_6Mwg5uT82lg-87JF20CwPL9RIMiP9Gc9tXCU4eEUPhKk3Qm30HRaEQDfge6c4d5a5Sgwlk80PKVL1W_9i2D8pQYOxbO34Y64oe8MirqI6GYSJK4aNULLCbLd2lgkxdQ" group-title="Sports",FOX Sports 1
-https://astatv.karaa.web.id/api/s/185.m3u8
-
-#EXTINF:-1 tvg-id="476" tvg-name="FOX Sports 3" tvg-logo="https://astatv.karaa.web.id/api/lg?t=fBlvH6z2yVHilPFVVKgw_c2FTp_oLANfp6lzWATMeeaQ1Jb2X7LGTUUMo66LBvf1BWlir8EJhKHxhkOeBRTHfc1rIaT5Ku8ZdIxGQuvIY0db_SnXsDcJZFnND4KdQRbsUh2utk-aBneG_VV2zNncxdjhVITeZw3yPd3pRc7y9bXniV3hguKpoZQjFwwfTf9UV-05PIRI4K276rivNVejumAj_6nm9ZG_xw" group-title="Sports",FOX Sports 3
-https://astatv.karaa.web.id/api/s/476.m3u8
-
-#EXTINF:-1 tvg-id="5396" tvg-name="DAZN Ringside" tvg-logo="https://astatv.karaa.web.id/api/lg?t=em94Wvj2qm6ULJ_xplYxLncce1IsqWHU3fL2TVpiC-cRhni2foX5VPotvRETWo_ZcUlVBPHyckW4j1OxgLcCfNNn5GVNebwWZXKDRcVPPMZlTh1i2r-_t3gkQ3y6XtjqJi8qL5Yu1L4m73vP-Ja1Yvjho6Pwq0RGKk2GpXu7xaREMRnXFSHQ4hsT5IVakPPt9i8zkH_kNiSMLXvlBuX2K4OmRp3OaRXpAw" group-title="Sports",DAZN Ringside
-https://astatv.karaa.web.id/api/s/5396.m3u8
-
-#EXTINF:-1 tvg-id="92" tvg-name="beIN Sports XTRA [CH1]" tvg-logo="https://astatv.karaa.web.id/api/lg?t=81itfbbZ2PQM43Vn3s-PPVHnmLrOkqn3L4AAqawGhDrDbxCdwRWfxKiszREsURfo6XwzWJvNP4Y5fI_xZfVLKPT3ORoHUZgOpuH0ILiQoVNY-JQjB9w2myKPNQQSRr691TAY2qSONuOKRP2_ou11GyA13W2nRcqRaAut-azLAqvzXDrj9CwS-TM4yibRWe7R3tTRJPX6fp5DrZ2peepVT_u466rRjUoxHg" group-title="Sports",beIN Sports XTRA [CH1]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0
-https://astatv.karaa.web.id/api/s/92.m3u8
-
-#EXTINF:-1 tvg-id="5399" tvg-name="beIN Sports XTRA [CH2]" tvg-logo="https://astatv.karaa.web.id/api/lg?t=naX0hjHlNhY4eoTHwTGLNbye_YQ65SGlNeSj8_YP0IYRqS6O_cTFvZbEP0EaOxOKYFukEqe58cdD_pqSnpBqcNr4Z68DL3p7wg5VjE3JuF2cB9XJrBPByq0yY0gycA2vqmFsDBjwmeK4NtdqVukXSc7i34xd0j9qGUmq6yWgtlu7q8Sy1XHoJOm67vtJiQK7-I9Xqm0sLERU2Lba34gMfCOzibl1fJqZ3g" group-title="Sports",beIN Sports XTRA [CH2]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0
-https://astatv.karaa.web.id/api/s/5399.m3u8
-
-#EXTINF:-1 tvg-id="5428" tvg-name="beIN Sports XTRA [CH3]" tvg-logo="https://astatv.karaa.web.id/api/lg?t=1SrNfBtOjQCjqITKVgZ-sfgemo4cAhf8cXZInLyDsxjUrYsk3UENEy9USqWttoKuutLKFjR8-UBmt3JAwENKwjSRCPMCsvqZMz9UsTjmJj9NEJuuXNQEWHpgDnUo5RtYVTAzXP_0H6_tGhpGC4YTF-Tk1NMmwMdoHa4BppfKaxml0EIzGEwp-BLfP-x6iMOFUnpVmGuTTDDqKYosLO9Bp0N-yzLMC42amA" group-title="Sports",beIN Sports XTRA [CH3]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0
-https://astatv.karaa.web.id/api/s/5428.m3u8
-
-#EXTINF:-1 tvg-id="auto.golf.channel" group-title="Sports" tvg-logo="",Golf Channel
-https://30a-tv.com/feeds/vidaa/golf.m3u8
-
-#EXTINF:-1 tvg-id="653" tvg-name="Oman Sports" tvg-logo="https://astatv.karaa.web.id/api/lg?t=vco5bjizOINv5mdLwIBGICjpWtK0koIY1QlFY288tSk_fXVDn9HhN-gXSPCxVVIVOyGVl00mjCvZGWMFbcEvtX7Rdpf7mLFkjDW9mJ464cL1ktxbG_D6nI2la36SnIKixwYq00pnNUHIgqiOsdTwDAWCIhgwfO5sw-rL0C7xWzR80qjx8OFPBGjRrSYvMeMo_Mo3Dc47KT6VZzjSyEJT4HcvSt4p2rzhRw" group-title="Sports",Oman Sports
-https://astatv.karaa.web.id/api/s/653.m3u8
-
-#EXTINF:-1 tvg-id="3288" tvg-name="Telemundo" tvg-logo="https://astatv.karaa.web.id/api/lg?t=3CFWY5_5TvYILb6-gAM05f0H6Gblma7vGxbVOjAulMsaCtZ3Uh-X5WQBJGpBakV4K6WRHIRo608S1D16JhRNQCBE_q7-oya2pGEcnXghNEjzAYjC9VwZIi40QMOR-_W0SMBytjOyx-JPrmnKV2BQufSStGt8bPZSUzN0SVSo_3OI6kHjJRfLNhOWZqRUmu2qJN_UosxvAitGSFgiuIIfkpWv4csgMjCuRA" group-title="Sports",Telemundo
-https://astatv.karaa.web.id/api/s/3288.m3u8
-
-#EXTINF:-1 tvg-id="accdn" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Sports",ACCDN
-https://raycom-accdn-firetv.amagi.tv/playlist.m3u8
-
-#EXTINF:-1 tvg-id="ado.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Sports",ADO TV
-https://strhls.streamakaci.tv/ortb/ortb2-multi/playlist.m3u8
-
-#EXTINF:-1 tvg-id="1129" tvg-name="Bahrain Sports 1" tvg-logo="https://astatv.karaa.web.id/api/lg?t=KckYee7IxwNLVYm66l8FBdJp_rTpxf94Ptgelg6tN92OlDcKlIuH2Rllz4wb0PqSPpDHlevRCUwDNHkYBGFhsBig-GU27glBdCnn0llBhyJRT7Z9CvE4wIGnDoMaIt-Udu_3VlrqKM5yiA-mTDN1e_bytzteKFKNP1KusSoQdvtaTDzMCraA1pR0umWcyGc3dueqoVfT6FNE_4DP61ftJPYJP1LN3w5yVw" group-title="Sports",Bahrain Sports 1
-https://astatv.karaa.web.id/api/s/1129.m3u8
-
-#EXTINF:-1 tvg-id="1130" tvg-name="Bahrain Sports 2" tvg-logo="https://astatv.karaa.web.id/api/lg?t=y16OaICTLv72u9H6edpBlkHB9yNxwzNcJRMy1JO1E24ZjUfqc-XIawD7nWcJHtZ4YSnxJHue1TzjQfHn66uPoZqnHWv0qjR3iK0mybF-59HqJ7YbfHNWgA9svBKx-weY9uSWSUlGC8OwE4UkLbd-Ncl1aQclyXHuPv3aQGnqcs7Yll0pbH3Vc2lsnNPca9tuUBgTpLCnxL7JIfcz0ymF19x1lAxYM4ow4Q" group-title="Sports",Bahrain Sports 2
-https://astatv.karaa.web.id/api/s/1130.m3u8
-
-#EXTINF:-1 tvg-id="5429" tvg-name="Barca TV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=RHqa9ohua3GpieVEK1QJIPfs2FfB-VRs6IMumjstMmmagvSTvXmFgfJneMIc5kJLN746zXXTXHqooCAGEsbFPaSt5Zd1zWCgfpa30QQ_hkdw9kffNcuYVSAwUzlh2uAqsMzOizKQEJ2siTRoXomVkdrg2bJewL1v4h9QKSNjff2XKhEVSA3R7cqcQilWUtXNCOXJ2Zx297l3rnwKHZ4vhQCYrQlOsgowyQ" group-title="Sports",Barca TV
-https://astatv.karaa.web.id/api/s/5429.m3u8
-
-#EXTINF:-1 tvg-id="auto.bein.sports.eng.1.720p" group-title="Sports" tvg-logo="",beIN Sports ENG 1
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://bein-xtra-bein.amagi.tv/playlistR720P.m3u8
-
-#EXTINF:-1 tvg-id="4444" tvg-name="CTV Sport" tvg-logo="https://astatv.karaa.web.id/api/lg?t=4NSBrY6JexVBK4gomICmFcLEJjm1AHXB0g-DMGJZVYK3mR8oYNx5INKiI9CmRqNKVUz1GN1-i2d7NL98WgBjjA8Sg5IP6wGVMxt06FFZvnPNLXugiXAIFULGagKlZ_TrBoqwwQyzWsRyqXKSG_zgiqUD7hcpxPSas3kT5g4Cap9_phXoNaZhRSFCpC-OqVSYMkW6-gjjYvD3hafS2dN3U0-3D8jonyFlTw" group-title="Sports",CTV Sport
-https://astatv.karaa.web.id/api/s/4444.m3u8
-
-#EXTINF:-1 tvg-id="548" tvg-name="FIFA Plus [CH1]" tvg-logo="https://astatv.karaa.web.id/api/lg?t=dUvO6nGjMD60BzEqkKKQebsX1tTicX_jN7cqj5ZigoW_Hv6wsp9xywlnR4pwwWZs20x82RwZUN_QTmcHTLw2pCqH3PPT_4bhupYG3wkxYL8SR2rsRVSVcpNVRVYXwYZZGFLanl_NpMV7BV3xwq_6uJEta5gFtU5P_gI7HiI8twEMGRYZWz8K95zTFHTU8Y6alyc7yxHrFYLjI5If0eTR8K9Y-EGgDSK3cw" group-title="Sports",FIFA Plus [CH1]
-https://astatv.karaa.web.id/api/s/548.m3u8
-
-#EXTINF:-1 tvg-id="5398" tvg-name="FIFA Plus [CH2]" tvg-logo="https://astatv.karaa.web.id/api/lg?t=aeGFnRaiZJG-Icnl1jEyyLYxQx5-N4-KJRYG7ZLaFwhQlV1AWd7QsnkLZIc8C2o-KEU5G9kbcibglgyvLKuVQUsB2igkSfWmgewDzuwsPe0jtDrOp84PEmtvE7baW2brx7FYBjP17sdVLMU0jU1L989Pa5dCqfSuk99KHaAVOI56ufv0BkYI1gN_NWhrrDEIMzLcLm1VFhg9aqlnaUmbik7PJ6oQvPERGA" group-title="Sports",FIFA Plus [CH2]
-https://astatv.karaa.web.id/api/s/5398.m3u8
-
-#EXTINF:-1 tvg-id="5197" tvg-name="Monomax Sports" tvg-logo="https://astatv.karaa.web.id/api/lg?t=rdbEXnlwkjWNhxC2RxeUaqULzlHLQ9rFVdSX8zRm1-GmuESnbMs_b3VnENG9zfIDegvUhh_RLV14DkZ3qRSrcaM1JyTW2toUHtKWn7NYSTjRBcWym2sgDnmulySQmlOEztZeUvhvlSZ9REMWssEmPF__d7TveqnvoLij9UBhvCsLHaCjot076OyNJ8r5bVwlpoRt1fQCC7LZnHuUVFE4F2Xl5mkikk7Q_w" group-title="Sports",Monomax Sports
-#KODIPROP:inputstreamaddon=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-https://astatv.karaa.web.id/api/s/5197.mpd
-
-#EXTINF:-1 tvg-id="250" tvg-name="MUTV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=miGePXeQgYxQr2XN9vOY5NtbETVwitoJJBqfcoHhxDJxr5o9R4LSh5f-MfQtlYn3yiF6EdgMOCxFt-hQXbOW-513WQKOSU8bkzCLQKfeRWhWb1AH9RSe1FUSMwP6xr-rmPwjMCc1a5xC8YxT-IE8xS-16y_vniz9YTCBHGb1R1Enz9u9zqcMYcNBL4Lp9yGvkUUMRBOWheW_IlK7cAzvzIoKJuxGR1ZSzg" group-title="Sports",MUTV
-#KODIPROP:inputstreamaddon=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-https://astatv.karaa.web.id/api/s/250.mpd
-
-#EXTINF:-1 tvg-id="39" tvg-name="RedBull" tvg-logo="https://astatv.karaa.web.id/api/lg?t=Q9nkEpyfOjM8pejtUPlhVWNW_oTnFeWty4lrtnEWz4euZhkTYi3BCvbxkUxeBHi2HK36MCOJLGA2aCAvIfZxR6JguxopXJ3WN7lFuw_csWh5b1yrzMMKFHBHeSQxIa8uk168YBubZNpzm-zuaiHc3vAzXYq0h2AYVOenxuOnxWQWydSu-5hsMqG2hm-gof9bA3fFLPEBcuiuK69x7quyGmH5EWqmksrcQw" group-title="Sports",RedBull
-https://astatv.karaa.web.id/api/s/39.m3u8
-
-#EXTINF:-1 tvg-id="5388" tvg-name="Sportdigital Fussball 2" tvg-logo="https://astatv.karaa.web.id/api/lg?t=MhvSTUWYBX08RO1RgQgV7CoDwS79djYt6jAuVY5vPJgFB1DpgWzyTTzmCbRCNhAYDfLrf1P9JdrI3XRwMnbC9JNEg1Q2bwJHUaFx0lPeyCDQ1d6yMAaAX0Rvz-PQVQjscQnpgyCyJNXKvZ71tKVcDb_uVYYF9PnceQmQKNYmDjgH1sXQaKfD4nIThdju2w4BDbM6YmVsGNSsp02Zkd0QzwsQMSpJrRA-_A" group-title="Sports",Sportdigital Fussball 2
-#KODIPROP:inputstreamaddon=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-https://astatv.karaa.web.id/api/s/5388.mpd
-
-#EXTINF:-1 tvg-id="auto.sportsone" group-title="Sports" tvg-logo="",SportsOne
-https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
-
-#EXTINF:-1 tvg-id="Sportstars2.id" tvg-name="Sportstars 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/d/d7/Sportstars_2.png" group-title="Sports",SPORTSTARS 2
-https://dsgtq5sngxkde.cloudfront.net/ss2/index.m3u8
-
-#EXTINF:-1 tvg-id="652" tvg-name="Thairath Sports" tvg-logo="https://astatv.karaa.web.id/api/lg?t=gQZhiTUXmUIww5RUATEjxwyydh8vsTTfiMJplXXBNN743C86WjIOJhZV4hozQyZk14lEN0_pSgXz5rCMN9HwPh2MrCkJqSdIY7Ghk1p7JZJcYjtqn5i1k-jpy2YAxP8kY5Lz4iJ-tvQZanPHlILiXCGsueHnJpLmSvVRMG_aRZx9JMPmJ7AsayB7jHJIP3fbY4fb5Uq0sVnTKFTvPR0n08tkQj4tGPMTgg" group-title="Sports",Thairath Sports
-#KODIPROP:inputstreamaddon=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-https://astatv.karaa.web.id/api/s/652.mpd
-
-#EXTINF:-1 tvg-id="5400" tvg-name="TV Real Madrid EN" tvg-logo="https://astatv.karaa.web.id/api/lg?t=2Ds0RcGZnogQvcep2omhsq0YIlw4yumUSDrsAhzX8tlj4Omn7cuTQ-7b68ZUuW4r1BV9aybxi7ChCf1XZDOYqDsBnNvtorI3OP5kkMlAYXb-1OGeChlrvwPYJv0BpWfHjmyBDrgzAEO5e-O4sGai1P51ubjZcEX3TbAmGl9pbS_-BTNn2R_Gay0SS57QajHVqfAXZ8qNReo1oE_HDXusiMrOAZ41kg8o5Q" group-title="Sports",TV Real Madrid EN
-https://astatv.karaa.web.id/api/s/5400.m3u8
-
-#EXTINF:-1 tvg-id="59" tvg-name="TV Real Madrid ES" tvg-logo="https://astatv.karaa.web.id/api/lg?t=V6MqW_zmxox1lqVA8U0hANS0rY1jElEHH71HpFBxbHRlcEFcGQ5qfghN6f6jYdAnIUYZ8M5c88NHfhRTd-2-5ySZ2BSsuEmjX6RnYr99PW2rf3s7YooNTdMR0Bqqd8BsENVytmVzsUJ01Kp-EHj7fb6n7lO3xQfLGoyD4XYdXo1aqeTBvAH3GAG_IDrtxmBd0vAeSwELa9_jiBxRHNQp-YNIMaa8ddet_w" group-title="Sports",TV Real Madrid ES
-https://astatv.karaa.web.id/api/s/59.m3u8
-
-#EXTINF:-1 tvg-id="i10123" tvg-name="wedoSports" tvg-logo="https://astatv.karaa.web.id/api/lg?t=BvhDTVCRbbtURl7VT9o42T58Wbybk1RmMA6S21zd9u1JNjRiYaUYrIiZ00slOeY-FOPTjDTNIidstIH9trhe_rnVVHDl-xh7IC-rq1mqxhCBHeN5GiBr4lEi9B7U1NI" group-title="Sports",wedoSports
-https://astatv.karaa.web.id/api/s/i10123.m3u8
-
-#EXTINF:-1 tvg-id="Animax.id" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/image_ch_animax.png" group-title="Kids",Animax
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-http://125.227.210.55:3056/VideoInput/play.ts
-
-#EXTINF:-1 tvg-id="Nickelodeon.id" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Nickelodeon_Junior.png/1200px-Nickelodeon_Junior.png" group-title="Kids",Nickelodeon Junior
-https://dsgtq5sngxkde.cloudfront.net/nickjr/index.m3u8
-
-#EXTINF:-1 tvg-id="MMoonbugKids.uk@SD" tvg-logo="https://www.visionplus.id/images/repository/909/162909-LOGO-m.png" group-title="Kids",Moonbug
-https://dsgtq5sngxkde.cloudfront.net/moonbug/index.m3u8
-
-#EXTINF:-1 tvg-id="NickJr.id" tvg-name="Nick Jr" tvg-logo="" group-title="Kids",Nick Jr
-http://103.165.207.108:8000/play/a00u/index.m3u8
-
-#EXTINF:-1 tvg-id="CBeebies.id" tvg-logo="https://ichef.bbci.co.uk/images/ic/1920xn/p0fpxchz.png" group-title="Kids",Cbeebies
-https://dsgtq5sngxkde.cloudfront.net/cbeebies/index.m3u8
-
-#EXTINF:-1 tvg-id="ZooMoo.id" tvg-logo="https://www.mncvision.id/userfiles/image/channel/channel_39.png" group-title="Kids",ZooMoo
-https://dsgtq5sngxkde.cloudfront.net/zoomoo/index.m3u8
-
-#EXTINF:-1 tvg-id="baby.shark.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Kids",Baby Shark TV
-https://newidco-babysharktv-1-us.roku.wurl.tv/playlist.m3u8
-
-#EXTINF:-1 tvg-id="auto.baby.shark.tv" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSk5u8qnZekBJlt1mpK1p4WqtmDfhTyPfABfWm7cN1BQ&s=10" group-title="Kids",Baby Shark TV (2)
-https://newidco-babysharktv-1-eu.rakuten.wurl.tv/playlist.m3u8
-
-#EXTINF:-1 tvg-id="KidsTV.id" tvg-logo="https://www.visionplus.id/images/repository/623/623-LOGO-m.png" group-title="Kids",Kids TV
-https://dsgtq5sngxkde.cloudfront.net/hapykids/index.m3u8
-
-#EXTINF:-1 tvg-id="5f4fb4cf605ddf000748e16f" tvg-name="Ducktv" tvg-logo="https://github.com/eepunx/canlog/raw/refs/heads/main/Picsart_25-07-31_20-39-34-411.png" group-title="Kids" cuid="163" group-logo="",Duck tv
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=7617
-
-#EXTINF:-1 tvg-id="auto.cinemachi.kids" tvg-name="Cinemachi Kids" tvg-logo="" group-title="Kids",Cinemachi Kids
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a00w/index.m3u8
-
-#EXTINF:-1 tvg-id="amou.yazid.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Kids",Amou Yazid TV
-http://mkstream.servehttp.com:1940/AmouYazid/ay1/playlist.m3u8
-
-#EXTINF:-1 tvg-id="balapan.international" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Kids",Balapan International
-https://live-3.otcnet.ru/Balapan/index.m3u8
-
-#EXTINF:-1 tvg-id="box.kids.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Kids",Box Kids TV
-http://45.190.28.50/BOX_KIDS_HD/index.m3u8
-
-#EXTINF:-1 tvg-id="brat.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Kids",Brat TV
-https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/04072b68-dc6a-4d5e-98af-f356ba8d5063/playlist.m3u8
-
-#EXTINF:-1 tvg-id="BuddyStar.id" tvg-logo="https://www.mncvision.id/userfiles/image/channel/channel_9.png" group-title="Kids",Buddy Star
-https://dsgtq5sngxkde.cloudfront.net/buddystars/index.m3u8
-
-#EXTINF:-1 tvg-id="DreamWorks.id" tvg-logo="https://e7.pngegg.com/pngimages/393/234/png-clipart-dreamworks-animation-animated-film-logo-dreamworks-poppy-text-film.png" group-title="Kids",Dreamworks
-https://dsgtq5sngxkde.cloudfront.net/dreamworks/index.m3u8
-
-#EXTINF:-1 tvg-id="auto.vtv" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7b/VTV_Indonesia_red.png" group-title="Kids",VTV
-https://flv.intechmedia.net/live/ch107.m3u8
-
-#EXTINF:-1 tvg-id="auto.fox.sports.1.alt" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FOX_Sports_logo.svg/960px-FOX_Sports_logo.svg.png" group-title="WorldCup 2026",FOX Sports 1 (2)
-https://1nyaler.streamhostingcdn.top/stream/23/index.m3u8
-
-#EXTINF:-1 tvg-id="beINSPORTSXTRA.us@SD" tvg-logo="https://i.ibb.co/HT49GPmB/XTRA-2.png" group-title="WorldCup 2026",beIN SPORTS XTRA
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8
-
-#EXTINF:-1 tvg-id="beINSPORTSXTRAenEspanol.us@SD" tvg-logo="https://i.imgur.com/V562tpO.png" group-title="WorldCup 2026",beIN Sports XTRA en Espanol
-https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8
-
-#EXTINF:-1 tvg-id="auto.caze.tv.br" tvg-logo="https://images.seeklogo.com/logo-png/61/1/cazetv-logo-png_seeklogo-619708.png" group-title="WorldCup 2026",Caze TV BR
-https://dfr80qz435crc.cloudfront.net/MNOP/Amagi/Caze/Caze_TV_BR/Caze_TV.m3u8
-
-#EXTINF:-1 tvg-id="auto.d.sports" tvg-logo="https://png.pngtree.com/png-clipart/20250628/original/pngtree-golden-fifa-2026-trophy-isolated-on-clean-white-background-png-image_21215061.png" group-title="WorldCup 2026",D Sports
-https://1nyaler.streamhostingcdn.top/stream/106/index.m3u8
-
-#EXTINF:-1 tvg-id="auto.dd.sports" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/8/8b/DD_Sports_Logo.svg/960px-DD_Sports_Logo.svg.png" group-title="WorldCup 2026",DD Sports
-https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8
-
-#EXTINF:-1 tvg-id="auto.fifa.toffee.direct.1080p" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png" group-title="WorldCup 2026",FIFA+ (Toffee Direct
-https://kazimmt.ami.bd/playlist/TF/TF-1.m3u8
-
-#EXTINF:-1 tvg-id="FoxSports.us@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FOX_Sports_logo.svg/960px-FOX_Sports_logo.svg.png" group-title="WorldCup 2026",FOX Sports
-https://d1jzu95oc8fgt3.cloudfront.net/FOX_Sports.m3u8
-
-#EXTINF:-1 tvg-id="auto.telemundo.us" tvg-logo="https://png.pngtree.com/png-clipart/20250628/original/pngtree-golden-fifa-2026-trophy-isolated-on-clean-white-background-png-image_21215061.png" group-title="WorldCup 2026",Telemundo (US)
-https://nbculocallive.akamaized.net/hls/live/2037499/puertorico/stream1/master.m3u8
-
-#EXTINF:-1 tvg-id="auto.tudn.sports" tvg-logo="https://png.pngtree.com/png-clipart/20250628/original/pngtree-golden-fifa-2026-trophy-isolated-on-clean-white-background-png-image_21215061.png" group-title="WorldCup 2026",Tudn Sports
-https://1nyaler.streamhostingcdn.top/stream/52/index.m3u8
-
-#EXTINF:-1 tvg-id="auto.tvp.sports.poland" tvg-logo="https://png.pngtree.com/png-clipart/20250628/original/pngtree-golden-fifa-2026-trophy-isolated-on-clean-white-background-png-image_21215061.png" group-title="WorldCup 2026",TVP Sports (Poland)
-https://1nyaler.streamhostingcdn.top/stream/89/index.m3u8
-
-#EXTINF:-1 tvg-id="auto.win.sports" tvg-logo="https://png.pngtree.com/png-clipart/20250628/original/pngtree-golden-fifa-2026-trophy-isolated-on-clean-white-background-png-image_21215061.png" group-title="WorldCup 2026",WIN Sports
-https://1nyaler.streamhostingcdn.top/stream/32/index.m3u8
-
-#EXTINF:-1 tvg-id="JakTV.id" tvg-logo="https://www.visionplus.id/images/repository/598/598-LOGO-m.png" group-title="Local Channels",JAKTV (Vision +)
-https://astatv.karaa.web.id/api/s/23.m3u8
-
-#EXTINF:-1 tvg-id="26" tvg-logo="https://www.visionplus.id/images/repository/700/700-LOGO-m.png" group-title="Local Channels",Bali TV
-http://103.165.207.108:8000/play/a00d/index.m3u8
-
-#EXTINF:-1 tvg-id="24" tvg-logo="https://www.visionplus.id/images/repository/856/856-LOGO-m.png" group-title="Local Channels",JTV (Vision +)
-http://122.248.43.242:1935/JTVSURABAYA/_definst_/myStream/playlist.m3u8
-
-#EXTINF:-1 tvg-id="radar.tasikmalaya.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Local Channels",Radar Tasikmalaya TV
-https://astatv.karaa.web.id/api/s/i10039.m3u8
-
 #EXTINF:-1 tvg-id="2669" tvg-name="Jowo Channel" tvg-logo="https://astatv.karaa.web.id/api/lg?t=BGY6nhtL4YhkjhPawEJgbJeOGow1iTHmk1AClxh5FC5N9dJThosXohCdtZPj4G7m3ZDhPhcWyBxSDviNvzikP8lw22IGRa04EYB5YxKvsL6sH5y0KUIlQfAnuyCzld_JwSfCYk40pICpCIGRZ2yuV2vmvI9AYit8CIG5teAxcswaz26-B_3Z4yntZ3y8KQUFX9GxpIdPLdXRWUhOmhBRelGxMobePLiZBg" group-title="Local Channels",Jowo Channel
 https://astatv.karaa.web.id/api/s/2669.m3u8
 
@@ -697,439 +1008,6 @@ https://astatv.karaa.web.id/api/s/5471.m3u8
 
 #EXTINF:-1 tvg-id="tv.tabalong" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Local Channels",TV Tabalong
 https://astatv.karaa.web.id/api/s/2649.m3u8
-
-#EXTINF:-1 tvg-id="HBOFamily.id" tvg-name="HBO Family" tvg-logo="" group-title="HBO Group",HBO Family
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-http://45.171.64.30:6060/play/a00k
-
-#EXTINF:-1 tvg-id="CartoonNetwork.jp@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png" group-title="Japan",Cartoon Network (Japan)
-https://astatv.karaa.web.id/api/s/1092.m3u8
-
-#EXTINF:-1 tvg-id="CelestialMovies.id" tvg-logo="https://alchetron.com/cdn/celestial-movies-bb30cf54-c796-47e1-aa8f-f2b8bdbbf5a-resize-750.png" group-title="Premium Movies",Celestial Movies (2)
-https://dsgtq5sngxkde.cloudfront.net/celestialmovies/index.m3u8
-
-#EXTINF:-1 tvg-id="HITS.sg@SD" tvg-logo="https://www.hitstv.com/assets/hits.png" group-title="Premium Movies",Hits
-https://dsgtq5sngxkde.cloudfront.net/hits/index.m3u8
-
-#EXTINF:-1 tvg-id="Galaxy.id@SD" tvg-logo="https://static.wikia.nocookie.net/logos/images/1/19/Galaxy_tv_2020.png/revision/latest/scale-to-width-down/1200?cb=20241026110710&path-prefix=id" group-title="Premium Movies",Galaxy
-https://dsgtq5sngxkde.cloudfront.net/galaxy/index.m3u8
-
-#EXTINF:-1 tvg-id="Thrill.hk@SD" tvg-logo="https://www.mncvision.id/userfiles/image/channel/thrill_150x150px.jpg" group-title="Premium Movies",Thriil
-https://dsgtq5sngxkde.cloudfront.net/thrill/index.m3u8
-
-#EXTINF:-1 tvg-id="KIX.id" tvg-logo="https://static.wikia.nocookie.net/logos/images/2/21/KIX_HD.png/revision/latest?cb=20220216043203&path-prefix=vi" group-title="Premium Movies",KIX
-https://dsgtq5sngxkde.cloudfront.net/kix/index.m3u8
-
-#EXTINF:-1 tvg-id="HanacarakaTV.id" tvg-logo="https://www.mncvision.id/userfiles/image/channel/channel_90.png" group-title="Indonesian Entertainment & Movies",Hanacaraka TV
-https://dsgtq5sngxkde.cloudfront.net/hanacaraka/index.m3u8
-
-#EXTINF:-1 tvg-id="i10112" tvg-name="Quran TV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=VW-h6RJYIytzmVQJlpaYpsitEoaJgKwNAiHt7CpCZSnP5mvbY6p4ykL57ocotGOML_Ib5xmIq6MdLuwbQXka0i3F6_SE0yfB_LeQoFQv4qSC" group-title="Saudi Arabia",Quran TV
-https://astatv.karaa.web.id/api/s/i10112.m3u8
-
-#EXTINF:-1 tvg-id="Channel Jowo" tvg-logo="https://channeljowo.com/wp-content/uploads/2024/09/cropped-LOGO-CHANNEL-JOWO_04-1536x642.png" group-title="Indonesian Entertainment & Movies",Channel Jowo (DensTV)
-https://astatv.karaa.web.id/api/s/5490.m3u8
-
-#EXTINF:-1 tvg-id="2648" tvg-name="Dhoho TV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=49UBm6VpcNEAZPMNk4E_So37AkC4gRzojsdUpri-MbF8qznRLkHtfE57PtlETZ6enWr1IL082Aq3KcRBKyAm-RhNXwptALH9b3CBaWqtmYT6r08c1vXtdMSBMY10vlVIa7YAtM87i09fhBZiKITzmLoV1dB-0a3HyhNeywzra3ka-EgaBmUOm490cka7G6Ljy95SxuX1yEbokQaBjJ9e1TKzQD-m7kbajg" group-title="TV Lokal",Dhoho TV
-https://astatv.karaa.web.id/api/s/2648.m3u8
-
-#EXTINF:-1 tvg-id="317" tvg-name="ISTV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=kJUstY9uK3fLFXVdwWwzKJliADCaLKaB0eKn14fKAx702hXS67yFNMSxETdtNG4iT2nBko3fths2fn3BkiPHHXvlVcnVbACc12b4nUTJw80dnrwU-uuPNECibJ9vYFf1fggvTA4N7Txofl5pWVGXt-65YNau83dmQmj4fXQmIU2C2j84O2rnK_lODB0Kdbeab18nDHSvs2XqGtgHUC8mWlDy7F_dnQRefg" group-title="Brazil",ISTV
-https://astatv.karaa.web.id/api/s/317.m3u8
-
-#EXTINF:-1 tvg-id="BBCWorldNews.id" tvg-name="BBC World News" tvg-logo="" group-title="News",BBC World News
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8
-
-#EXTINF:-1 tvg-id="AlJazeeraEnglish.id" tvg-logo="https://picture.dens.tv/wp/img/tvchannels_v1/340x160/1755135969_tvchannels_v1.jpg" group-title="News",Al Jazeera English
-https://dsgtq5sngxkde.cloudfront.net/aljazeera/index.m3u8
-
-#EXTINF:-1 tvg-id="i10106" tvg-name="Al Jazeera English" tvg-logo="https://astatv.karaa.web.id/api/lg?t=ZOpUf1WwQLmtvlFL1WJ_5OocK8QjUUOxcCLUV8FohMyMEpfTTZ6kHotZoghk4E1O4JlOYCqjyvkJjP3vV7GnCmpW-TK65APXE-TV6zDP0XK0B0E_3QNSpQ" group-title="Qatar",Al Jazeera English (2)
-https://astatv.karaa.web.id/api/s/i10106.m3u8
-
-#EXTINF:-1 tvg-id="NHKWorldJapan.id" tvg-logo="https://www.mncvision.id/userfiles/image/channel/channel_355.jpeg" group-title="News",NHK World Japan
-https://dsgtq5sngxkde.cloudfront.net/nhkworld/index.m3u8
-
-#EXTINF:-1 tvg-id="2706" tvg-name="NHK World Japan" tvg-logo="https://astatv.karaa.web.id/api/lg?t=3yHYNOTXfWpCDsTiDX9WIMisPWrZfwpnJcZBLY_cklbvviw49XnVHBtPIjlBU_2yXPbxNu2F1VoEoKZv4PdyQkXWhAaWR3yL_CxGf9vE4qZT82Bx_O6qEbeNanj1OADVBEic4mMGeC_6wpp_LxWf5sH-Ofeq_TpYCMFVXTnjrhvveJLZ39fTzDWIt7k_Fdv9FtcOPjcqooxfJP2ezrk6Ru888FCNq2WOow" group-title="Japan",NHK World Japan (2)
-https://astatv.karaa.web.id/api/s/2706.m3u8
-
-#EXTINF:-1 tvg-id="auto.dw.english" group-title="News" tvg-logo="",DW English
-https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8
-
-#EXTINF:-1 tvg-id="France24English.id" tvg-logo="https://static.mncnow.id/images/channel/feee5d98/3c51_r32.jpg" group-title="News",France 24 (2)
-https://dsgtq5sngxkde.cloudfront.net/france24/index.m3u8
-
-#EXTINF:-1 tvg-id="CNA.id" tvg-name="" tvg-logo="https://cms.cignal.tv/Upload/Images/CNA%20LOGO%20-horizontal%20-%20on%20light%20background.png" group-title="News",Channel News Asia
-https://dsgtq5sngxkde.cloudfront.net/cna/index.m3u8
-
-#EXTINF:-1 tvg-id="auto.channel.news.asia" tvg-name="" tvg-logo="https://cms.cignal.tv/Upload/Images/CNA%20LOGO%20-horizontal%20-%20on%20light%20background.png" group-title="Singapore",Channel News Asia (2)
-#KODIPROP:inputstreamaddon=inputstream.adaptive
-https://tglmp03.akamaized.net/out/v1/43856347987b4da3890360b0d18b5dc5/manifest.mpd
-
-#EXTINF:-1 tvg-id="BloombergTV.id" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/image_ch_bloomberg.png" group-title="News",Bloomberg
-https://dsgtq5sngxkde.cloudfront.net/bloomberg/index.m3u8
-
-#EXTINF:-1 tvg-id="3016" tvg-name="Sky News Extra 1" tvg-logo="https://astatv.karaa.web.id/api/lg?t=vRTB3z-AnIY-jhyh5B-beKykan7QdH43kTjpTDrJxJmMLZOnP7f9bMWebKdtLOiufgZIF7YzB3dbuzuLG0UG9KgvvzRN-BcZfkyy7os1cZtbshTbzcqWfE0V3PnauagXvKya_tcVr40HbNFxFwiQl6-pIsrujnRuoiJHPyCf7gHyM4GevceaVCaj0DNOIaRFV-lExwv6MvKxKtbUJ1fM38OqP3RW1cDWMg" group-title="Australia",Sky News Extra 1
-https://astatv.karaa.web.id/api/s/3016.m3u8
-
-#EXTINF:-1 tvg-id="ABCAustralia.au@SD" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/image_ch_abcaustrlia.png" group-title="Entertainment",ABC Australia
-https://dsgtq5sngxkde.cloudfront.net/abcaus/index.m3u8
-
-#EXTINF:-1 tvg-id="Euronews.id" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/EuroNews.svg/2560px-EuroNews.svg.png" group-title="News",Euronews
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01f/index.m3u8
-
-#EXTINF:-1 tvg-id="TRT World" tvg-logo="https://static.mncnow.id/images/channel/ab7f9e6a/4023_r32.jpg" group-title="News",TRT World
-https://astatv.karaa.web.id/api/s/i10105.m3u8
-
-#EXTINF:-1 tvg-id="CNBC Asia" tvg-logo="https://www.mncvision.id/userfiles/image/channel/cnbc.png" group-title="News",CNBC Asia
-https://dsgtq5sngxkde.cloudfront.net/cnbc/index.m3u8
-
-#EXTINF:-1 tvg-id="auto.cgtn" group-title="News" tvg-logo="",CGTN
-https://astatv.karaa.web.id/api/s/5483.m3u8
-
-#EXTINF:-1 tvg-id="Russia Today" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/imageCir_180x180-CL-RT_2025_10_24_15_49_57.jpg" group-title="News",Russia Today
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-https://astatv.karaa.web.id/api/s/i10125.m3u8
-
-#EXTINF:-1 tvg-id="AlJazeera.qa@Arabic" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/image_ch_aljazeera.png" group-title="News",Al Jazeera Arabic
-https://dsgtq5sngxkde.cloudfront.net/bbcworld/index.m3u8
-
-#EXTINF:-1 tvg-id="abc.news" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="News",ABC News
-https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8
-
-#EXTINF:-1 tvg-id="FOXNews.id" tvg-logo="https://www.visionplus.id/images/repository/721/627721-SQUARE-l.jpg" group-title="News",FOX News
-https://dsgtq5sngxkde.cloudfront.net/foxnews/index.m3u8
-
-#EXTINF:-1 tvg-id="703" tvg-name="FOX News" tvg-logo="https://astatv.karaa.web.id/api/lg?t=EY6MmSPs9gFlxPIpvhenR_9M76np4ShGQV8bzEcqVOc3OFU_s3Sn4HrRFApgzCup3XqIez3DmIJKyabI33F6FkSSonCsxZfWbwLCttmoDrA8R2yxfKXjfYeCmPPGOrOkG7HQgn5UU9F0K68D5SwFcsZH_WivxAza4aJdQjVXSx-D838YfkcuoogdUZo_xN4JqOmVGP-1lDrcUy7v66VsbYDjCY5MMWnImQ" group-title="United Kingdom",FOX News (2)
-https://astatv.karaa.web.id/api/s/703.m3u8
-
-#EXTINF:-1 tvg-id="3017" tvg-name="Sky News Extra 2" tvg-logo="https://astatv.karaa.web.id/api/lg?t=wHiiScsN25GQ2cxTEla31Xyi0S85JKNOnxca7fA-JVppLl7yw4IC-U1jQe6URNAnEpqTtsDf5-_2gC4cEnrm9YhWLhe7142xbID5U5EDuhFIiflXYriBSxEhsELHJMWczQ59yx1QNMeDDNf96kJ-74EAFEiFJ5dci1PL4MTyycadWgVdsazGUIyV06xpqgrLUaFxCtrCUQZGrhKpsAqVfuGHucXCM1vi5w" group-title="Australia",Sky News Extra 2
-https://astatv.karaa.web.id/api/s/3017.m3u8
-
-#EXTINF:-1 tvg-id="bloomberg.originals" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Documentary",Bloomberg Originals
-https://bloomberg.com/media-manifest/streams/qt.m3u8
-
-#EXTINF:-1 tvg-id="PremierSports2.ph@SD" tvg-logo="https://i.imgur.com/UQeXWd2.png" group-title="Philippines",Premier Sports 2
-https://amg19223-amg19223c4-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c4-amgplt0351/playlist.m3u8
-
-#EXTINF:-1 tvg-id="amc.europe" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Premium Movies",AMC Europe
-https://dokagents.site/live/amc/mono.m3u8
-
-#EXTINF:-1 tvg-id="StudioUniversal.id" tvg-logo="https://i.imgur.com/484iq4l.jpeg" group-title="Premium Movies",STUDIO UNIVERSAL
-https://dsgtq5sngxkde.cloudfront.net/universal/index.m3u8
-
-#EXTINF:-1 tvg-id="5431" tvg-name="HOLLYWOOD MOVIES" tvg-logo="https://astatv.karaa.web.id/api/lg?t=n9zrcdnZPvB2xb4CZlidSlZUErbQxlG9tJ1E1NTgimZEvpzZG7ei93vU1RIYa2uAKIO0g9kqvjwXk1iVdt3SehXKAE9_W6t8HuDhc41cEniNcq3InTp9j8cF7pJDFky5ZmIEOcqDEA_39rmnNc3JQtD34KLxIdz8AXeP-0wNkmUMG2RxfX8qo5HmJl6Km2V_w2oL0uS1aw8LPeF2yshl6ix5x_PDhaH-pw" group-title="United States",HOLLYWOOD MOVIES
-https://astatv.karaa.web.id/api/s/5431.m3u8
-
-#EXTINF:-1 tvg-id="MoviesAction.sa@SD" tvg-logo="https://i.imgur.com/NIVhISa.png" group-title="Saudi Arabia",Movies Action
-https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8
-
-#EXTINF:-1 tvg-id="MoviesThriller.sa@SD" tvg-logo="https://i.imgur.com/JWihdcl.png" group-title="Saudi Arabia",Movies Thriller
-https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8
-
-#EXTINF:-1 tvg-id="auto.new.kmovies" tvg-logo="https://cdn88-accio.its-newid.net/channel/newid_009/lg_channels/img/default/channel_logo/channel_logo.png" group-title="Korea",NEW KMOVIES
-https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=7737
-
-#EXTINF:-1 tvg-id="398" tvg-name="TCM 10 HD" tvg-logo="https://astatv.karaa.web.id/api/lg?t=20qhtN1nX0i6-DmF0UNxYjJiIltY1mnNJGLVJJgHh20h9fTBsBgAwx3WNzAcKaj-oyGC39veEX8PtEaSkcgHl80B90IbBRzowHSENI_EucYIJF4d4aVwGP2xZNEFu6TQ579v_Bp-S1MJcwK2Wns8uV7ZmettdWBbN9aPonurPODLlcA-Hd_ZwZcv7EAC6mEL9_PaiYGi-yhOJelcK_4YaNLW7kmRMjjA2Q" group-title="Brazil",TCM 10
-https://astatv.karaa.web.id/api/s/398.m3u8
-
-#EXTINF:-1 tvg-id="AMCSeriesLatinAmerica.us@Panregional" tvg-logo="https://amc-series.s3.amazonaws.com/menu/hbfen1Gom0_k1cyqi7rw4-amc-series-train-w.png" group-title="Argentina",AMC Series Latin America
-http://45.171.64.30:6060/play/a005/index.m3u8
-
-#EXTINF:-1 tvg-id="amc.absolute.reality" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Entertainment",AMC Absolute Reality
-https://amc-absolutereality-1-us.plex.wurl.tv/playlist.m3u8
-
-#EXTINF:-1 tvg-id="ROCKAction.id" tvg-logo="https://i.imgur.com/l6lmlqG.png" group-title="Entertainment",Rock Action
-https://dsgtq5sngxkde.cloudfront.net/rockaction/index.m3u8
-
-#EXTINF:-1 tvg-id="BeJoykids.it@HD" tvg-logo="https://bejoy.kids/wp-content/uploads/2025/09/Logo_Bejoy.png" group-title="Italy",BeJoy.kids
-https://stream.paroledivita.org/bejoy.m3u8
-
-#EXTINF:-1 tvg-id="disney.jr.latin.america" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Animation & Anime",Disney Jr. Latin America
-http://190.93.224.42/DISNEY-JR/index.m3u8
-
-#EXTINF:-1 tvg-id="bbc.earth" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Documentary",BBC Earth
-https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist.m3u8
-
-#EXTINF:-1 tvg-id="BBCEarth.id" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/5/56/Sony_BBC_Earth.png" group-title="Documentary",BBC Earth (2)
-https://dsgtq5sngxkde.cloudfront.net/bbcearth/index.m3u8
-
-#EXTINF:-1 tvg-id="History.id" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/a/af/HistoryHD_Logo_2015_4C_Black_type.png" group-title="Documentary",History
-https://dsgtq5sngxkde.cloudfront.net/history/index.m3u8
-
-#EXTINF:-1 tvg-id="LoveNature.id" tvg-logo="https://blueantmedia.com/wp-content/uploads/2025/02/LoveNature2024_Logo_Coral-300x119.png" group-title="Documentary",Love Nature
-https://dsgtq5sngxkde.cloudfront.net/lovenature/index.m3u8
-
-#EXTINF:-1 tvg-id="CrimeInvestigation.id" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/71/Crime_and_Investigation_logo.png" group-title="Documentary",Crime Investigation
-https://dsgtq5sngxkde.cloudfront.net/crimeinvest/index.m3u8
-
-#EXTINF:-1 tvg-id="GlobalTrekker.id" tvg-logo="https://images.squarespace-cdn.com/content/v1/616632df4479e534656ecf49/2017e527-15ce-4a89-acb0-6ad018d314fb/Global-Trekker_logo_primary.png" group-title="Documentary",Global Trekker
-https://dsgtq5sngxkde.cloudfront.net/globetrekker/index.m3u8
-
-#EXTINF:-1 tvg-id="OutdoorChannel.id" tvg-logo="https://mir-s3-cdn-cf.behance.net/project_modules/1400/57409e50258033.58cb840c2bbbb.jpg" group-title="Documentary",Outdoor Channel
-https://dsgtq5sngxkde.cloudfront.net/outdoor/index.m3u8
-
-#EXTINF:-1 tvg-id="cgtn.documentary" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Documentary",CGTN Documentary
-https://astatv.karaa.web.id/api/s/5489.m3u8
-
-#EXTINF:-1 tvg-id="CGTNDocumentary.id" tvg-logo="https://i.ibb.co.com/BK5DCBY9/cgtn-documentary.png" group-title="Documentary",CGTN Documentary (2)
-https://dsgtq5sngxkde.cloudfront.net/cgtndoc/index.m3u8
-
-#EXTINF:-1 tvg-id="AstroAwani.my" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/ff/Astro_Awani.png" group-title="Malaysia",Astro Awani
-https://astatv.karaa.web.id/api/s/100.m3u8
-
-#EXTINF:-1 tvg-id="Suria" tvg-logo="https://poster.starhubgo.com/Linear_channels2/104_1920x1080_HTV.png" group-title="Singapore" group-logo="",Suria
-#KODIPROP:inputstreamaddon=inputstream.adaptive
-https://tglmp02.akamaized.net/out/v1/0fa7dd7d7b6447478f26db79ea7c5779/manifest.mpd
-
-#EXTINF:-1 tvg-id="Ch 5" tvg-name="Channel 5" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Mediacorp_Channel_5_2023.svg/960px-Mediacorp_Channel_5_2023.svg.png" group-title="Singapore",Channel 5
-https://astatv.karaa.web.id/api/s/374.m3u8
-
-#EXTINF:-1 tvg-id="375" tvg-name="Channel 8" tvg-logo="https://astatv.karaa.web.id/api/lg?t=D-79D7mL6leI79LVkxflgJipNtbNYimzeZoT30_28bw0SjgY--jtHEj6Z6o1zfvfh3hqMdFygFjsjbdMpMgjXq3oz50KdYSRgWTezc3P7tLwAF1JOsvFP4sZpBz3t0O6NGWgjCggIWeWvFMQG9HW8JMKPu_XOcEdEHNrfVvpCgcejfGLjdXvZn95ESk3cMaMFvACgwbxonib5DYpBx9H0QGowipgOPyZow" group-title="Singapore",Channel 8
-https://astatv.karaa.web.id/api/s/375.m3u8
-
-#EXTINF:-1 tvg-id="Ch U" tvg-logo="https://poster.starhubgo.com/Linear_channels2/107_1920x1080_HTV.png" group-title="Singapore" group-logo="",Channel U
-#KODIPROP:inputstreamaddon=inputstream.adaptive
-https://tglmp04.akamaized.net/out/v1/0ba219dbd030477784e4a8104bd9e827/manifest.mpd
-
-#EXTINF:-1 tvg-id="Vasantham" tvg-logo="https://poster.starhubgo.com/Linear_channels2/105_1920x1080_HTV.png" group-title="Singapore" group-logo="",Vasantham
-#KODIPROP:inputstreamaddon=inputstream.adaptive
-https://tglmp01.akamaized.net/out/v1/8605c1013e3148aa809c296dd76c3fa5/manifest.mpd
-
-#EXTINF:-1 tvg-id="auto.phoenix.chinese" tvg-name="Phoenix Chinese" tvg-logo="" group-title="International",Phoenix Chinese
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01j/index.m3u8
-
-#EXTINF:-1 tvg-id="auto.phoenix.info" tvg-name="Phoenix Info" tvg-logo="" group-title="News",Phoenix Info
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01i/index.m3u8
-
-#EXTINF:-1 tvg-id="NHKWorldPremium.id" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/logo_nhkworldpremium_small.png" group-title="News",NHK World Premium (2)
-https://dsgtq5sngxkde.cloudfront.net/nhkworldprem/index.m3u8
-
-#EXTINF:-1 tvg-id="Arirang.id" tvg-logo="https://www.mncvision.id/userfiles/image/channel/channel_351.png" group-title="Korea",Arirang
-https://dsgtq5sngxkde.cloudfront.net/arirang/index.m3u8
-
-#EXTINF:-1 tvg-id="113" tvg-name="Arirang" tvg-logo="https://astatv.karaa.web.id/api/lg?t=LQ7DI3QcT1FLzF3ZrvMr48ij9eYDGWeB4-6VCHIHT0ShHDApE4YxtHYgNgzfWAxNA70aijwXs5TH6YM7OaMPwIvZDN0s0FkyaiAi_UqXF-1YLYAP2V_7NsKXzGun0NZODr7RQ40rqlz-tNN2oSY9dOE3oj8v-NVSeG1xvXQwOQ03QL2RrnaCQRrIzG_n87KkwaMKeZhYr-lJNgmXNQNQc9KVV9-sCcbdXA" group-title="Korea",Arirang (2)
-https://astatv.karaa.web.id/api/s/113.m3u8
-
-#EXTINF:-1 tvg-id="KBS.World.id" tvg-name="KBS World (HD)" tvg-logo="https://mimipipi22.github.io/logo/international/kbsworld.jpg" group-title="Korea",KBS WORLD
-https://astatv.karaa.web.id/api/s/170.m3u8
-
-#EXTINF:-1 tvg-id="119" tvg-name="MBC" tvg-logo="https://astatv.karaa.web.id/api/lg?t=AZ7R_MWxyaB0Y1uOTeQGpP3U0yEscZvBXwqQQLSqYUgBi4LEZMti9xCFt5Ba5_-z1Vkvbi-ZVEvqqSSAspPQg3zA6YTHMH3ELsniwJzJWjG2bDonfEgI1wWgQyQGfjzsm8D9X8iOfgtdHatIaNLCz0IArc0C_JmT2cq2y3z-wTLXLfKLGgUvGwNaA3f8Oq0tQBYp1Ae7x12dBZXbyk86PHlZdiofWfM4Pw" group-title="Korea",MBC
-https://astatv.karaa.web.id/api/s/119.m3u8
-
-#EXTINF:-1 tvg-id="tvNAsia.hk@SD" tvg-logo="https://e7.pngegg.com/pngimages/120/627/png-clipart-south-korea-tvn-television-channel-television-show-fight-miscellaneous-television-thumbnail.png" group-title="Korea",TVN
-https://dsgtq5sngxkde.cloudfront.net/tvn/index.m3u8
-
-#EXTINF:-1 tvg-id="NipponTV.jp@JOAXDTV" tvg-logo="https://i.imgur.com/IxD8V5X.png" group-title="Japan",Nippon TV
-#EXTVLCOPT:http-referrer=https://mov3.co/
-#EXTVLCOPT:http-referer=https://mov3.co/
-#EXTHTTP:{"Referer": "https://mov3.co/", "referrer": "https://mov3.co/"}
-https://ntv5.mov3.co/hls/ntv.m3u8
-
-#EXTINF:-1 tvg-id="TVTokyo.jp@JOTXDTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/TV_Tokyo_%28Japanese%29_2023.svg/960px-TV_Tokyo_%28Japanese%29_2023.svg.png" group-title="Japan",TV Tokyo
-#EXTVLCOPT:http-referrer=https://mov3.co/
-#EXTVLCOPT:http-referer=https://mov3.co/
-#EXTHTTP:{"Referer": "https://mov3.co/", "referrer": "https://mov3.co/"}
-https://tvtokyo.mov3.co/hls/tvtokyo.m3u8
-
-#EXTINF:-1 tvg-id="AmarinTV.th@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/f/ff/Amarin_TV_2015.svg/revision/latest/scale-to-width-down/512" group-title="Thailand",Amarin TV
-https://live-us1.thaimomo.com/live-as/chamarin-3/playlist.m3u8
-
-#EXTINF:-1 tvg-id="Channel7.th@SD" tvg-logo="https://i.imgur.com/SBCIwek.png" group-title="Thailand",Channel 7 (Thailand)
-https://lb1-live-mv.v2h-cdn.com/hls/ffac/gohg/gohg.m3u8
-
-#EXTINF:-1 tvg-id="Channel5.th@SD" tvg-logo="https://i.imgur.com/wOIaqg7.png" group-title="Thailand",Channel 5 (Thailand)
-https://639bc5877c5fe.streamlock.net/tv5hdlive/tv5hdlive/playlist.m3u8
-
-#EXTINF:-1 tvg-id="auto.berita.rtm" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3d/Logo_Berita_RTM.png?utm_source=id.wikipedia.org&utm_campaign=index&utm_content=original" group-title="Malaysia",Berita RTM
-https://d25tgymtnqzu8s.cloudfront.net/live/media0/berita/HLS/berita-mp4a_128000_eng=4263252627.m3u8
-
-#EXTINF:-1 tvg-id="auto.tv1" tvg-logo="https://raw.githubusercontent.com/Iqbalbala/CHANNEL/refs/heads/main/tv1my.png" group-title="Malaysia",TV1
-#KODIPROP:inputstreamaddon=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-https://astatv.karaa.web.id/api/s/104.mpd
-
-#EXTINF:-1 tvg-id="auto.tv2" tvg-logo="https://raw.githubusercontent.com/Iqbalbala/CHANNEL/refs/heads/main/tv2my.png" group-title="Malaysia",TV2
-https://astatv.karaa.web.id/api/s/105.m3u8
-
-#EXTINF:-1 tvg-id="MBC1Egypt.eg@HD" tvg-logo="https://i.imgur.com/CiA3plN.png" group-title="Egypt",MBC 1 Egypt
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-na/eec141533c90dd34722c503a296dd0d8/index.m3u8
-
-#EXTINF:-1 tvg-id="MBCMasr.eg@SD" tvg-logo="https://i.imgur.com/o2elx0u.png" group-title="Egypt",MBC Masr
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8
-
-#EXTINF:-1 tvg-id="MBCMasr2.eg@SD" tvg-logo="https://i.imgur.com/KHo7Gtn.png" group-title="Egypt",MBC Masr 2
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8
-
-#EXTINF:-1 tvg-id="MBCMasrDrama.sa@SD" tvg-logo="https://media0070.elcinema.com/tvguide/1399_1.png" group-title="Egypt",MBC Masr Drama
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8
-
-#EXTINF:-1 tvg-id="mbc.5" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Family",MBC 5
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8
-
-#EXTINF:-1 tvg-id="MBCPersia.ae@SD" tvg-logo="https://i.imgur.com/4FXiyjn.png" group-title="UAE & Arab",MBC Persia
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-persia/818ee8e4b592dc497608f066d825bfb4/index.m3u8
-
-#EXTINF:-1 tvg-id="MBCLoud.sa@SD" tvg-logo="https://i.imgur.com/mptwwLs.png" group-title="Saudi Arabia",MBC Loud
-https://radio-loud-fm.mbc.net/radio-loud-fm_1.m3u8
-
-#EXTINF:-1 tvg-id="MBCMood.sa@HD" tvg-logo="https://shahid.mbc.net/mediaObject/c2b6a882-458b-446e-b0fe-f97f7992149a?height=auto&width=144&croppingPoint=&version=1&type=png" group-title="Saudi Arabia",MBC Mood
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-mood/78367bf48ccdba501d0d014a10c21031/index.m3u8
-
-#EXTINF:-1 tvg-id="2713" tvg-name="Al Saudiya" tvg-logo="https://astatv.karaa.web.id/api/lg?t=d7Xtem-3d61kQlOnSKlao3uhQROrQU_kfJJ5W9hOY-G-4RQ5pgq9lXnHYchBp-W6Wn6vbC249weuhST8tes0E4y-dTE2qbJDr3p73a4Neia6BXqLckpU9dS4cz8QxyZ26cOkVwIOELlGDTb5N9WRV4UdhecDK_50sRdlRzzF-zkSdxnUMuI7iuMXvkLw6Gd2O7SZ9Hy9O-MqQwbWc7IgpVPz6G77FKuruA" group-title="Saudi Arabia",Al Saudiya
-https://astatv.karaa.web.id/api/s/2713.m3u8
-
-#EXTINF:-1 tvg-id="AlEkhbariya.sa@SD" tvg-logo="https://i.imgur.com/WcRlHQm.png" group-title="Saudi Arabia",Al Ekhbariya
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8
-
-#EXTINF:-1 tvg-id="2710" tvg-name="Al Ekhbariya" tvg-logo="https://astatv.karaa.web.id/api/lg?t=FQ9KtqsL2djh2ykRhHfgVbAB11ra1HZe8akgnVroUkr4Va538gFCBzfEgDEY-IrK_osdtD0UIilo5v7cvnnf1Fxyra40riaN1fHCalyRYLEwnak-NPEHjCuYiCL0qhFJXGRzGS-ho6XGOsHO6masaBTIJ2EWwGtEBRUKP5cyZ7vIMkRr7t_NOm6-dM9Q2U7TzPavV5VsPIlV4tOlrHzv2Jl-ZruYQD1SVg" group-title="Saudi Arabia",Al Ekhbariya (2)
-https://astatv.karaa.web.id/api/s/2710.m3u8
-
-#EXTINF:-1 tvg-id="AsharqNews.sa@SD" tvg-logo="https://i.imgur.com/bqRC3sl.png" group-title="Saudi Arabia",Asharq News
-https://live-news.asharq.com/asharq.m3u8
-
-#EXTINF:-1 tvg-id="2717" tvg-name="Asharq News" tvg-logo="https://astatv.karaa.web.id/api/lg?t=kAiw9clVELlpHE6GQzKSope6MUsVIPcOQmkSH4tOI8Y4t-DeXBdiWcLIxPg_QZnfDqkYWHVAT5-4SZQW89qXqnV3HkhvG5NMNme3YPHmVrl_Oh3S38o-d1Il3LscCDjSlFrARRTnw_KCNgxbHKQjzDAA79Ei3tkUax3qrWXi8hz_g0z9PcoI7-nxNqdvHps5jdxzrNWLb_9JmmsAW0kEtFM4zB5JjbP6bA" group-title="Saudi Arabia",Asharq News (2)
-https://astatv.karaa.web.id/api/s/2717.m3u8
-
-#EXTINF:-1 tvg-id="AlArabiyaEnglish.sa@SD" tvg-logo="https://shahid.mbc.net/mediaObject/7cfc0baf-1201-477f-b722-d3099fafe17f?height=230&width=512&croppingPoint=&version=1&type=png" group-title="Saudi Arabia",Al Arabiya English
-https://live.alarabiya.net/alarabiapublish/english/playlist_dvr.m3u8
-
-#EXTINF:-1 tvg-id="620" tvg-name="Sky News Arabia" tvg-logo="https://astatv.karaa.web.id/api/lg?t=BaQd_lLHKQ8xRHdh5Bfrk5WVAMLJOm2XWTpvoZgHLm0t67m12vGEFbuGVBELvV40ErDznPuv1SPIxahPaW1kAkLmizhSNCCV5QfgQlHQGqOd7XCBpNr9W5pdkcBp7nsV8Wj6qGFx0P0fArau7AUF8Yi0j1jL1tJS6ToEZvZLn0mRVt-BMf_qO7DymTD6KR27L6Z7CpAfkiDzAI-Qhp07oDxyQnaTsKDFCw" group-title="United Kingdom",Sky News Arabia
-https://astatv.karaa.web.id/api/s/620.m3u8
-
-#EXTINF:-1 tvg-id="auto.dubai.tv" tvg-name="Dubai TV" tvg-logo="" group-title="International",Dubai TV
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01r/index.m3u8
-
-#EXTINF:-1 tvg-id="AlHadath.sa@SD" tvg-logo="https://i.imgur.com/De4SEWE.png" group-title="Saudi Arabia",Al Hadath
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-hadath/2ff87ec4c2f3ede35295a20637d9f8fd/index.m3u8
-
-#EXTINF:-1 tvg-id="AlGhadTV.eg@SD" tvg-logo="https://i.imgur.com/ga6NXb9.png" group-title="Egypt",Al Ghad TV
-https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8
-
-#EXTINF:-1 tvg-id="AlMashhad.ae@SD" tvg-logo="https://i.imgur.com/6G6fxs5.png" group-title="UAE & Arab",Al Mashhad
-https://amg30483-amg30483c23-amgplt0794.playout.now3.amagi.tv/ts-ap-s1-n1/playlist/amg30483-amg30483c23-amgplt0794/playlist.m3u8?ads.appname=[APP_NAME]&ads.appstoreurl=[APP_STOREURL]&ads.appversion=[APP_VERSION]&ads.bundleid=[APP_BUNDLE]&ads.coppa=0&ads.country=[COUNTRY]&ads.deviceid=[DEVICE_ID]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.devicetype=[DEVICE_TYPE]&ads.donotsell=[DNS]&ads.fck=[FCK]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.givn=[NONCE]&ads.ic=[IC]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.ip=[IP]&ads.lat=[LMT]&ads.network_name=[networkname]&ads.targetad=[TARGETAD_ALLOWED]&ads.ua=[UA]&ads.usprivacy=[US_PRIVACY]&ads.viewsize=[VIEWSIZE]
-
-#EXTINF:-1 tvg-id="2711" tvg-name="Al Khalij" tvg-logo="https://astatv.karaa.web.id/api/lg?t=hOYlpVGBP4BHFzWrrw04Jcj4D-z368Fs9opOyMJBwxOytMHqww6Mt3Bli7pIvSWpqseiTXjZA0tz9YDGe09uvEWCiBL3aSQAZnpAKm8I9QaQd1uZQ127aApDU1eJflWnIQTH1uIMpDaiZz2qeBKGXYfoaOPEitH0d2MW3VE2kbmQwXAH9povBGCBRRYcz9ciM8GjFtVYLrUVZ3vX0mS93AifuiBgu6fdEQ" group-title="Saudi Arabia",Al Khalij
-https://astatv.karaa.web.id/api/s/2711.m3u8
-
-#EXTINF:-1 tvg-id="AlYaumTV.ae@SD" tvg-logo="https://i.imgur.com/rBixF3P.png" group-title="UAE & Arab",Al Yaum TV
-https://hlspackager.akamaized.net/live/DB/ALYAUM_TV/HLS/ALYAUM_TV.m3u8
-
-#EXTINF:-1 tvg-id="AjmanTV.ae@SD" tvg-logo="https://i.imgur.com/hVNIwgE.png" group-title="UAE & Arab",Ajman TV
-https://cdn1.logichost.in/ajmantv/live/playlist.m3u8
-
-#EXTINF:-1 tvg-id="NTVUAEHD.ae@SD" tvg-logo="https://play-lh.googleusercontent.com/YwH6c1AqIM7LFOIBx0taFOmdHeoyIhLChk8PZCEHMtdm06-fK4fmpmsTl9tMjDRHSvOtz6gFKQygccgXQgAVSTE" group-title="UAE & Arab",NTV UAE
-https://stream.logichost.in/NTV/live/chunklist_w833817414.m3u8
-
-#EXTINF:-1 tvg-id="auto.rai.italia" tvg-name="Rai Italia" tvg-logo="" group-title="International",Rai Italia
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01m/index.m3u8
-
-#EXTINF:-1 tvg-id="Canale7.it@SD" tvg-logo="https://canale7.tv/assets/front/img/fb_logo.jpg" group-title="Italy",Canale 7
-http://wms.shared.streamshow.it/canale7/canale7/playlist.m3u8
-
-#EXTINF:-1 tvg-id="Canale8.it@SD" tvg-logo="https://i.imgur.com/xwYmFgj.png" group-title="Italy",Canale 8
-http://wms.shared.streamshow.it/canale8/canale8/playlist.m3u8
-
-#EXTINF:-1 tvg-id="TV5MondeAsia.fr@SD" tvg-logo="https://w7.pngwing.com/pngs/573/795/png-transparent-france-tv5monde-television-channel-streaming-media-france-television-blue-text.png" group-title="Entertainment",TV5 Monde (2)
-https://dsgtq5sngxkde.cloudfront.net/tv5/index.m3u8
-
-#EXTINF:-1 tvg-id="arte.de@SD" tvg-logo="https://i.imgur.com/ecXMjNl.png" group-title="Germany",arte (Germany)
-https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/index.m3u8
-
-#EXTINF:-1 tvg-id="arte.de@HD" tvg-logo="https://i.imgur.com/ecXMjNl.png" group-title="Germany",arte (Germany) (2)
-https://dash4.antik.sk/live/test_arte_avc_25p/playlist.m3u8
-
-#EXTINF:-1 tvg-id="3sat.de@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/3sat_2019.svg/960px-3sat_2019.svg.png" group-title="Germany",3sat
-https://dash4.antik.sk/live/test_drei_sat_tizen/playlist.m3u8
-
-#EXTINF:-1 tvg-id="ARDalpha.de@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/ARD_alpha.svg/960px-ARD_alpha.svg.png" group-title="Germany",ARD-alpha
-https://mcdn.br.de/br/fs/ard_alpha/hls/de/master.m3u8
-
-#EXTINF:-1 tvg-id="BBCFourCBeebies.uk@HD" tvg-logo="https://i.imgur.com/aH0PCPy.png" group-title="United Kingdom",BBC Four/CBeebies
-http://193.46.58.239:8080/CbeebiesHD/index.m3u8
-
-#EXTINF:-1 tvg-id="LN24SA.za@SD" tvg-logo="https://i.imgur.com/Hg5YTwu.png" group-title="South Africa",LN24SA
-https://cdnstack.internetmultimediaonline.org/ln24/ln24.stream/playlist.m3u8
-
-#EXTINF:-1 tvg-id="antenne.kaernten" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Music",Antenne Kaernten
-https://60efd7a2b4d02.streamlock.net/a_kaernten/ngrp:livestream_all/playlist.m3u8
-
-#EXTINF:-1 tvg-id="AugsburgTV.de@SD" tvg-logo="https://i.imgur.com/27AKMUL.png" group-title="Germany",Augsburg TV
-https://stream02.welocal.stream/stream/fhd-augsburgtv_104951/ngrp:stream_all/playlist.m3u8
-
-#EXTINF:-1 tvg-id="AlexBerlin.de@SD" tvg-logo="https://i.imgur.com/eTmHk4e.png" group-title="Germany",Alex Berlin
-https://alex-stream.rosebud-media.de/bounce/alexlivetv50.smil/index.m3u8
-
-#EXTINF:-1 tvg-id="AltoAdigeTV.it@SD" tvg-logo="https://i.imgur.com/yt7JJrn.png" group-title="Italy",Alto Adige TV
-https://5f204aff97bee.streamlock.net/AltoAdigeTV/livestream/playlist.m3u8
-
-#EXTINF:-1 tvg-id="BergamoTV.it@SD" tvg-logo="https://i.imgur.com/Np3RaKv.png" group-title="Italy",Bergamo TV
-https://db142859fd5541b09de25d6507f1f2d3.msvdn.net/live/S17501676/oIxAsgEEA46M/playlist_dvr.m3u8
-
-#EXTINF:-1 tvg-id="CalabriaTV.it@SD" tvg-logo="https://i.imgur.com/noTgJJp.png" group-title="Italy",Calabria TV
-https://64b16f23efbee.streamlock.net/calabriatv/calabriatv/playlist.m3u8
-
-#EXTINF:-1 tvg-id="EtnaEspressoChannel.it@SD" tvg-logo="https://i.imgur.com/lSI5QgV.png" group-title="Italy",Etna Espresso Channel
-https://5db313b643fd8.streamlock.net/Etnachannelponte/Etnachannelponte/playlist.m3u8
-
-#EXTINF:-1 tvg-id="KissKissTV.it@SD" tvg-logo="https://i.imgur.com/ja6c2YZ.png" group-title="Italy",Kiss Kiss TV
-https://58f12ffd2447a.streamlock.net/KKMulti/livestream/playlist.m3u8
-
-#EXTINF:-1 tvg-id="DeejayTV.it@SD" tvg-logo="https://i.imgur.com/YV27Chs.png" group-title="Italy",Deejay TV
-https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S85984808/sMO0tz9Sr2Rk/playlist.m3u8
-
-#EXTINF:-1 tvg-id="FMITALIA.it@SD" tvg-logo="https://i.imgur.com/54CO2u9.png" group-title="Italy",FM ITALIA
-https://stream2.xdevel.com/video0s975817-1183/stream/playlist.m3u8
-
-#EXTINF:-1 tvg-id="Juwelo.it@SD" tvg-logo="https://i.imgur.com/T3r1khc.png" group-title="Italy",Juwelo Italia
-https://sdn-global-live-streaming-packager-cache.3qsdn.com/7841/7841_264_live.m3u8
-
-#EXTINF:-1 tvg-id="Band.br@SD" tvg-logo="https://i.imgur.com/1r5T6Pw.png" group-title="Brazil",Band
-http://170.84.165.204/BAND_HD/index.m3u8
-
-#EXTINF:-1 tvg-id="BandSports.br@SD" tvg-logo="https://i.imgur.com/EuPvzJe.png" group-title="Brazil",Band Sports
-https://cdn-5.nxplay.com.br/BAND_SPORTS/index.m3u8
-
-#EXTINF:-1 tvg-id="332" tvg-name="Rede Brasil" tvg-logo="https://astatv.karaa.web.id/api/lg?t=xxtGC9qG3lQk2jK0TDsp1M09w6UWxPV764uG2yxfjzfghf2GvURggZctozVcHGFbUfZtPZ4rbYr7cyErQw0RwjK0AF4-SLCODqD6Se6oYQg-EbI6OMh2C7ylyBtD3lB47zB74wQEgqjV3Nd5cgV7icoW2plggoEuWe1eVwH4TgIFKjQiX3QksNdKP7f15ttfLRUO351XzLaJT_hXH55N7r1XFXW8la89Dw" group-title="Brazil",Rede Brasil
-https://astatv.karaa.web.id/api/s/332.m3u8
-
-#EXTINF:-1 tvg-id="335" tvg-name="Rede NGT" tvg-logo="https://astatv.karaa.web.id/api/lg?t=WLjmoqextatkZWnCXO1yON-34Xge0eQ_f_aGlnSQ8IoA6OP4qoIXUe_HIo6zGNPotH4EM0oM0qppBwyfS6E9dX05y9DVpkPrXhAGcGUuGQSQjvV7zxQEZyQZd-9WEFi3lsFdqRm2kC84S9JoKDg3oIS34w4ktMiQ9Nfp-texqC99S1IcIkWi_odqFwnz_KudA1-U-F0UJzlNFz6nrjboiUMHd--VDF3eeg" group-title="Brazil",Rede NGT
-https://astatv.karaa.web.id/api/s/335.m3u8
-
-#EXTINF:-1 tvg-id="337" tvg-name="Rede SPTV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=HNEIrvDS5KgfRWuwBLkE8iz8L6vuCnUxgGKJzxKDDt5m4qCTpbw00S0vbie7hzavkW6gQmYOByMTR4X1mV9mxMKgKTjmQIQVbuuWW7-w6l-j5kxh7rL9zWJog7SJAAS9H-fxPM7XUQKKro5GbOD7XVXB1HKyIu7UH8zcWMDxzawQejwQuSRAKs0hLA_f5x5QkNqKM8AG0xiPbGQmaU-L6-5T-bk-t60YEg" group-title="Brazil",Rede SPTV
-https://astatv.karaa.web.id/api/s/337.m3u8
-
-#EXTINF:-1 tvg-id="339" tvg-name="Rede UTV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=39yRUNn6YYEChvgsKPu59SktKIN_FmpUH6vm7mJ9N6gAPZKXn-7pBckeL0AP4VXnV8T9w7_lk5-tQPk4u7jgHhB_eWCx11Hxi5KH7bYvmKWv5DYAtCxRdn0NuKgT2vAuszCetdbGQ9TalyKsh-fE4-awdHz_Qlmoe-ze10lF0qxsWkD3oqp_ZTxX1wqp22qoA1441sNPrHzUGyG2ObjZX4Cieo3UkZchXQ" group-title="Brazil",Rede UTV
-https://astatv.karaa.web.id/api/s/339.m3u8
-
-#EXTINF:-1 tvg-id="302" tvg-name="COM Brasil" tvg-logo="https://astatv.karaa.web.id/api/lg?t=XKa7penNRJFnycQ2N0V6mT7vu-_5nttS-jmHtII3pcylv_ZxsMvk5o0tnEekNVRy3JCAzBQlgJ2ps_v3Gg0O9SYbbRje0PNJ2YJ1JnzB9eT3eDAP_8zC6FTKOHpOlrteG7by6oU5ioxtqz4tACFFMR3ibOo8RIAO42PpATbblfLyDcRxOSkK0ztmSxaBfasqH01VR-EbnzUUyNDF0R4OWMx5obDlSR0ZeQ" group-title="Brazil",COM Brasil
-https://astatv.karaa.web.id/api/s/302.m3u8
-
-#EXTINF:-1 tvg-id="AztecaUno.mx@SD" tvg-logo="https://i.imgur.com/rRxgBtI.png" group-title="Mexico",Azteca Uno
-http://38.44.109.41:8003/play/a033/index.m3u8
-
-#EXTINF:-1 tvg-id="ADN40.mx@SD" tvg-logo="https://i.imgur.com/Og17U9N.png" group-title="Mexico",ADN 40
-https://mdstrm.com/live-stream-playlist/60b578b060947317de7b57ac.m3u8
-
-#EXTINF:-1 tvg-id="AmericaTV.ar@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Am%C3%A9rica_TV_%28Nuevo_logo_Junio_2020%29.png/500px-Am%C3%A9rica_TV_%28Nuevo_logo_Junio_2020%29.png" group-title="Argentina",America TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/112.0.0.0 Mobile Safari/537.36
-#EXTHTTP:{"User-Agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/112.0.0.0 Mobile Safari/537.36"}
-https://prepublish.f.qaotic.net/a07/americahls-100056/playlist_720p.m3u8
-
-#EXTINF:-1 tvg-id="ChannelsTV.ng@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/en/7/76/Channels_TV.jpg" group-title="Nigeria",Channels TV
-https://cs2.push2stream.com/CHANNELSTV-DVR/playlist.m3u8
-
-#EXTINF:-1 tvg-id="CapeTownTV.za@SD" tvg-logo="https://i.imgur.com/Y8FK1Kk.png" group-title="South Africa",Cape Town TV
-https://cdn.freevisiontv.co.za/sttv/smil:ctv.stream.smil/playlist.m3u8
-
-#EXTINF:-1 tvg-id="InooroTV.ke@SD" tvg-logo="https://i.imgur.com/5qFJtmo.png" group-title="Kenya",Inooro TV
-https://live-onesignal.royalmedia.co.ke/live/T-MxRsFebq6zx7k2QFMbLw.m3u8
-
-#EXTINF:-1 tvg-id="1KZNTV.za@SD" tvg-logo="https://admango.cdn.mangomolo.com/analytics/uploads/188/6544bebaae.jpg" group-title="South Africa",1KZN TV
-https://cdn.freevisiontv.co.za/sttv/smil:1kzn.stream.smil/playlist.m3u8
 
 #EXTINF:-1 tvg-id="591" tvg-name="TVRI Ambon" tvg-logo="https://astatv.karaa.web.id/api/lg?t=RqJAHKt7zwz6NPSWu1GL5p4OqJ2l4HDodGyKLRbKXmqVy8zokkVuDZRbgD2jem3-DC-2NyoO8QZkm3GJnj5WoFXtCV_aNV5-nAXQte9OmJaUyPCV8DAkKH-fBo841rdho-RbXAqCPbQND75HsrANay0SASbhfFqoYY4tpYXKzv4uDBfqAKqO0Qw8pEXyyWi1maFHSs7sAAarfBEpI5MTDji_ec3swQKBjQ" group-title="TVRI",TVRI Ambon
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
@@ -1218,6 +1096,106 @@ https://astatv.karaa.web.id/api/s/615.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 https://astatv.karaa.web.id/api/s/616.m3u8
 
+#EXTINF:-1 tvg-id="beINSPORTSXTRAenEspanol.us@SD" tvg-logo="https://i.imgur.com/V562tpO.png" group-title="WorldCup 2026",beIN Sports XTRA en Espanol
+https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8
+
+#EXTINF:-1 tvg-id="auto.caze.tv.br" tvg-logo="https://images.seeklogo.com/logo-png/61/1/cazetv-logo-png_seeklogo-619708.png" group-title="WorldCup 2026",Caze TV BR
+https://dfr80qz435crc.cloudfront.net/MNOP/Amagi/Caze/Caze_TV_BR/Caze_TV.m3u8
+
+#EXTINF:-1 tvg-id="auto.d.sports" tvg-logo="https://png.pngtree.com/png-clipart/20250628/original/pngtree-golden-fifa-2026-trophy-isolated-on-clean-white-background-png-image_21215061.png" group-title="WorldCup 2026",D Sports
+https://1nyaler.streamhostingcdn.top/stream/106/index.m3u8
+
+#EXTINF:-1 tvg-id="auto.dd.sports" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/8/8b/DD_Sports_Logo.svg/960px-DD_Sports_Logo.svg.png" group-title="WorldCup 2026",DD Sports
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8
+
+#EXTINF:-1 tvg-id="auto.fifa.toffee.direct.1080p" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png" group-title="WorldCup 2026",FIFA+ (Toffee Direct
+https://kazimmt.ami.bd/playlist/TF/TF-1.m3u8
+
+#EXTINF:-1 tvg-id="FoxSports.us@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FOX_Sports_logo.svg/960px-FOX_Sports_logo.svg.png" group-title="WorldCup 2026",FOX Sports
+https://d1jzu95oc8fgt3.cloudfront.net/FOX_Sports.m3u8
+
+#EXTINF:-1 tvg-id="auto.telemundo.us" tvg-logo="https://png.pngtree.com/png-clipart/20250628/original/pngtree-golden-fifa-2026-trophy-isolated-on-clean-white-background-png-image_21215061.png" group-title="WorldCup 2026",Telemundo (US)
+https://nbculocallive.akamaized.net/hls/live/2037499/puertorico/stream1/master.m3u8
+
+#EXTINF:-1 tvg-id="auto.tudn.sports" tvg-logo="https://png.pngtree.com/png-clipart/20250628/original/pngtree-golden-fifa-2026-trophy-isolated-on-clean-white-background-png-image_21215061.png" group-title="WorldCup 2026",Tudn Sports
+https://1nyaler.streamhostingcdn.top/stream/52/index.m3u8
+
+#EXTINF:-1 tvg-id="auto.tvp.sports.poland" tvg-logo="https://png.pngtree.com/png-clipart/20250628/original/pngtree-golden-fifa-2026-trophy-isolated-on-clean-white-background-png-image_21215061.png" group-title="WorldCup 2026",TVP Sports (Poland)
+https://1nyaler.streamhostingcdn.top/stream/89/index.m3u8
+
+#EXTINF:-1 tvg-id="auto.win.sports" tvg-logo="https://png.pngtree.com/png-clipart/20250628/original/pngtree-golden-fifa-2026-trophy-isolated-on-clean-white-background-png-image_21215061.png" group-title="WorldCup 2026",WIN Sports
+https://1nyaler.streamhostingcdn.top/stream/32/index.m3u8
+
+#EXTINF:-1 tvg-id="accdn" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Sports",ACCDN
+https://raycom-accdn-firetv.amagi.tv/playlist.m3u8
+
+#EXTINF:-1 tvg-id="ado.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Sports",ADO TV
+https://strhls.streamakaci.tv/ortb/ortb2-multi/playlist.m3u8
+
+#EXTINF:-1 tvg-id="1129" tvg-name="Bahrain Sports 1" tvg-logo="https://astatv.karaa.web.id/api/lg?t=KckYee7IxwNLVYm66l8FBdJp_rTpxf94Ptgelg6tN92OlDcKlIuH2Rllz4wb0PqSPpDHlevRCUwDNHkYBGFhsBig-GU27glBdCnn0llBhyJRT7Z9CvE4wIGnDoMaIt-Udu_3VlrqKM5yiA-mTDN1e_bytzteKFKNP1KusSoQdvtaTDzMCraA1pR0umWcyGc3dueqoVfT6FNE_4DP61ftJPYJP1LN3w5yVw" group-title="Sports",Bahrain Sports 1
+https://astatv.karaa.web.id/api/s/1129.m3u8
+
+#EXTINF:-1 tvg-id="1130" tvg-name="Bahrain Sports 2" tvg-logo="https://astatv.karaa.web.id/api/lg?t=y16OaICTLv72u9H6edpBlkHB9yNxwzNcJRMy1JO1E24ZjUfqc-XIawD7nWcJHtZ4YSnxJHue1TzjQfHn66uPoZqnHWv0qjR3iK0mybF-59HqJ7YbfHNWgA9svBKx-weY9uSWSUlGC8OwE4UkLbd-Ncl1aQclyXHuPv3aQGnqcs7Yll0pbH3Vc2lsnNPca9tuUBgTpLCnxL7JIfcz0ymF19x1lAxYM4ow4Q" group-title="Sports",Bahrain Sports 2
+https://astatv.karaa.web.id/api/s/1130.m3u8
+
+#EXTINF:-1 tvg-id="5429" tvg-name="Barca TV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=RHqa9ohua3GpieVEK1QJIPfs2FfB-VRs6IMumjstMmmagvSTvXmFgfJneMIc5kJLN746zXXTXHqooCAGEsbFPaSt5Zd1zWCgfpa30QQ_hkdw9kffNcuYVSAwUzlh2uAqsMzOizKQEJ2siTRoXomVkdrg2bJewL1v4h9QKSNjff2XKhEVSA3R7cqcQilWUtXNCOXJ2Zx297l3rnwKHZ4vhQCYrQlOsgowyQ" group-title="Sports",Barca TV
+https://astatv.karaa.web.id/api/s/5429.m3u8
+
+#EXTINF:-1 tvg-id="auto.bein.sports.eng.1.720p" group-title="Sports" tvg-logo="",beIN Sports ENG 1
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://bein-xtra-bein.amagi.tv/playlistR720P.m3u8
+
+#EXTINF:-1 tvg-id="4444" tvg-name="CTV Sport" tvg-logo="https://astatv.karaa.web.id/api/lg?t=4NSBrY6JexVBK4gomICmFcLEJjm1AHXB0g-DMGJZVYK3mR8oYNx5INKiI9CmRqNKVUz1GN1-i2d7NL98WgBjjA8Sg5IP6wGVMxt06FFZvnPNLXugiXAIFULGagKlZ_TrBoqwwQyzWsRyqXKSG_zgiqUD7hcpxPSas3kT5g4Cap9_phXoNaZhRSFCpC-OqVSYMkW6-gjjYvD3hafS2dN3U0-3D8jonyFlTw" group-title="Sports",CTV Sport
+https://astatv.karaa.web.id/api/s/4444.m3u8
+
+#EXTINF:-1 tvg-id="548" tvg-name="FIFA Plus [CH1]" tvg-logo="https://astatv.karaa.web.id/api/lg?t=dUvO6nGjMD60BzEqkKKQebsX1tTicX_jN7cqj5ZigoW_Hv6wsp9xywlnR4pwwWZs20x82RwZUN_QTmcHTLw2pCqH3PPT_4bhupYG3wkxYL8SR2rsRVSVcpNVRVYXwYZZGFLanl_NpMV7BV3xwq_6uJEta5gFtU5P_gI7HiI8twEMGRYZWz8K95zTFHTU8Y6alyc7yxHrFYLjI5If0eTR8K9Y-EGgDSK3cw" group-title="Sports",FIFA Plus [CH1]
+https://astatv.karaa.web.id/api/s/548.m3u8
+
+#EXTINF:-1 tvg-id="5398" tvg-name="FIFA Plus [CH2]" tvg-logo="https://astatv.karaa.web.id/api/lg?t=aeGFnRaiZJG-Icnl1jEyyLYxQx5-N4-KJRYG7ZLaFwhQlV1AWd7QsnkLZIc8C2o-KEU5G9kbcibglgyvLKuVQUsB2igkSfWmgewDzuwsPe0jtDrOp84PEmtvE7baW2brx7FYBjP17sdVLMU0jU1L989Pa5dCqfSuk99KHaAVOI56ufv0BkYI1gN_NWhrrDEIMzLcLm1VFhg9aqlnaUmbik7PJ6oQvPERGA" group-title="Sports",FIFA Plus [CH2]
+https://astatv.karaa.web.id/api/s/5398.m3u8
+
+#EXTINF:-1 tvg-id="5197" tvg-name="Monomax Sports" tvg-logo="https://astatv.karaa.web.id/api/lg?t=rdbEXnlwkjWNhxC2RxeUaqULzlHLQ9rFVdSX8zRm1-GmuESnbMs_b3VnENG9zfIDegvUhh_RLV14DkZ3qRSrcaM1JyTW2toUHtKWn7NYSTjRBcWym2sgDnmulySQmlOEztZeUvhvlSZ9REMWssEmPF__d7TveqnvoLij9UBhvCsLHaCjot076OyNJ8r5bVwlpoRt1fQCC7LZnHuUVFE4F2Xl5mkikk7Q_w" group-title="Sports",Monomax Sports
+#KODIPROP:inputstreamaddon=inputstream.adaptive
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+https://astatv.karaa.web.id/api/s/5197.mpd
+
+#EXTINF:-1 tvg-id="250" tvg-name="MUTV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=miGePXeQgYxQr2XN9vOY5NtbETVwitoJJBqfcoHhxDJxr5o9R4LSh5f-MfQtlYn3yiF6EdgMOCxFt-hQXbOW-513WQKOSU8bkzCLQKfeRWhWb1AH9RSe1FUSMwP6xr-rmPwjMCc1a5xC8YxT-IE8xS-16y_vniz9YTCBHGb1R1Enz9u9zqcMYcNBL4Lp9yGvkUUMRBOWheW_IlK7cAzvzIoKJuxGR1ZSzg" group-title="Sports",MUTV
+#KODIPROP:inputstreamaddon=inputstream.adaptive
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+https://astatv.karaa.web.id/api/s/250.mpd
+
+#EXTINF:-1 tvg-id="39" tvg-name="RedBull" tvg-logo="https://astatv.karaa.web.id/api/lg?t=Q9nkEpyfOjM8pejtUPlhVWNW_oTnFeWty4lrtnEWz4euZhkTYi3BCvbxkUxeBHi2HK36MCOJLGA2aCAvIfZxR6JguxopXJ3WN7lFuw_csWh5b1yrzMMKFHBHeSQxIa8uk168YBubZNpzm-zuaiHc3vAzXYq0h2AYVOenxuOnxWQWydSu-5hsMqG2hm-gof9bA3fFLPEBcuiuK69x7quyGmH5EWqmksrcQw" group-title="Sports",RedBull
+https://astatv.karaa.web.id/api/s/39.m3u8
+
+#EXTINF:-1 tvg-id="5388" tvg-name="Sportdigital Fussball 2" tvg-logo="https://astatv.karaa.web.id/api/lg?t=MhvSTUWYBX08RO1RgQgV7CoDwS79djYt6jAuVY5vPJgFB1DpgWzyTTzmCbRCNhAYDfLrf1P9JdrI3XRwMnbC9JNEg1Q2bwJHUaFx0lPeyCDQ1d6yMAaAX0Rvz-PQVQjscQnpgyCyJNXKvZ71tKVcDb_uVYYF9PnceQmQKNYmDjgH1sXQaKfD4nIThdju2w4BDbM6YmVsGNSsp02Zkd0QzwsQMSpJrRA-_A" group-title="Sports",Sportdigital Fussball 2
+#KODIPROP:inputstreamaddon=inputstream.adaptive
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+https://astatv.karaa.web.id/api/s/5388.mpd
+
+#EXTINF:-1 tvg-id="auto.sportsone" group-title="Sports" tvg-logo="",SportsOne
+https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
+
+#EXTINF:-1 tvg-id="Sportstars2.id" tvg-name="Sportstars 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/d/d7/Sportstars_2.png" group-title="Sports",SPORTSTARS 2
+https://dsgtq5sngxkde.cloudfront.net/ss2/index.m3u8
+
+#EXTINF:-1 tvg-id="652" tvg-name="Thairath Sports" tvg-logo="https://astatv.karaa.web.id/api/lg?t=gQZhiTUXmUIww5RUATEjxwyydh8vsTTfiMJplXXBNN743C86WjIOJhZV4hozQyZk14lEN0_pSgXz5rCMN9HwPh2MrCkJqSdIY7Ghk1p7JZJcYjtqn5i1k-jpy2YAxP8kY5Lz4iJ-tvQZanPHlILiXCGsueHnJpLmSvVRMG_aRZx9JMPmJ7AsayB7jHJIP3fbY4fb5Uq0sVnTKFTvPR0n08tkQj4tGPMTgg" group-title="Sports",Thairath Sports
+#KODIPROP:inputstreamaddon=inputstream.adaptive
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+https://astatv.karaa.web.id/api/s/652.mpd
+
+#EXTINF:-1 tvg-id="5400" tvg-name="TV Real Madrid EN" tvg-logo="https://astatv.karaa.web.id/api/lg?t=2Ds0RcGZnogQvcep2omhsq0YIlw4yumUSDrsAhzX8tlj4Omn7cuTQ-7b68ZUuW4r1BV9aybxi7ChCf1XZDOYqDsBnNvtorI3OP5kkMlAYXb-1OGeChlrvwPYJv0BpWfHjmyBDrgzAEO5e-O4sGai1P51ubjZcEX3TbAmGl9pbS_-BTNn2R_Gay0SS57QajHVqfAXZ8qNReo1oE_HDXusiMrOAZ41kg8o5Q" group-title="Sports",TV Real Madrid EN
+https://astatv.karaa.web.id/api/s/5400.m3u8
+
+#EXTINF:-1 tvg-id="59" tvg-name="TV Real Madrid ES" tvg-logo="https://astatv.karaa.web.id/api/lg?t=V6MqW_zmxox1lqVA8U0hANS0rY1jElEHH71HpFBxbHRlcEFcGQ5qfghN6f6jYdAnIUYZ8M5c88NHfhRTd-2-5ySZ2BSsuEmjX6RnYr99PW2rf3s7YooNTdMR0Bqqd8BsENVytmVzsUJ01Kp-EHj7fb6n7lO3xQfLGoyD4XYdXo1aqeTBvAH3GAG_IDrtxmBd0vAeSwELa9_jiBxRHNQp-YNIMaa8ddet_w" group-title="Sports",TV Real Madrid ES
+https://astatv.karaa.web.id/api/s/59.m3u8
+
+#EXTINF:-1 tvg-id="i10123" tvg-name="wedoSports" tvg-logo="https://astatv.karaa.web.id/api/lg?t=BvhDTVCRbbtURl7VT9o42T58Wbybk1RmMA6S21zd9u1JNjRiYaUYrIiZ00slOeY-FOPTjDTNIidstIH9trhe_rnVVHDl-xh7IC-rq1mqxhCBHeN5GiBr4lEi9B7U1NI" group-title="Sports",wedoSports
+https://astatv.karaa.web.id/api/s/i10123.m3u8
+
 #EXTINF:-1 tvg-id="abn.bible.movies" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Premium Movies",ABN Bible Movies
 https://mediaserver.abnvideos.com/streams/abnbiblemovies.m3u8
 
@@ -1258,6 +1236,27 @@ http://103.165.207.108:8000/play/a00i/index.m3u8
 #EXTINF:-1 tvg-id="auto.cinemachi.xtra" tvg-name="Cinemachi Xtra" tvg-logo="" group-title="Movies",Cinemachi Xtra
 #EXTVLCOPT:http-user-agent=VLC/3.0.20
 http://103.165.207.108:8000/play/a00j/index.m3u8
+
+#EXTINF:-1 tvg-id="amou.yazid.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Kids",Amou Yazid TV
+http://mkstream.servehttp.com:1940/AmouYazid/ay1/playlist.m3u8
+
+#EXTINF:-1 tvg-id="balapan.international" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Kids",Balapan International
+https://live-3.otcnet.ru/Balapan/index.m3u8
+
+#EXTINF:-1 tvg-id="box.kids.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Kids",Box Kids TV
+http://45.190.28.50/BOX_KIDS_HD/index.m3u8
+
+#EXTINF:-1 tvg-id="brat.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Kids",Brat TV
+https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/04072b68-dc6a-4d5e-98af-f356ba8d5063/playlist.m3u8
+
+#EXTINF:-1 tvg-id="BuddyStar.id" tvg-logo="https://www.mncvision.id/userfiles/image/channel/channel_9.png" group-title="Kids",Buddy Star
+https://dsgtq5sngxkde.cloudfront.net/buddystars/index.m3u8
+
+#EXTINF:-1 tvg-id="DreamWorks.id" tvg-logo="https://e7.pngegg.com/pngimages/393/234/png-clipart-dreamworks-animation-animated-film-logo-dreamworks-poppy-text-film.png" group-title="Kids",Dreamworks
+https://dsgtq5sngxkde.cloudfront.net/dreamworks/index.m3u8
+
+#EXTINF:-1 tvg-id="auto.vtv" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7b/VTV_Indonesia_red.png" group-title="Kids",VTV
+https://flv.intechmedia.net/live/ch107.m3u8
 
 #EXTINF:-1 tvg-id="312" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Entertainment",312 ТВ (406p)
 http://176.126.166.43:1935/live/312musik/playlist.m3u8
@@ -1616,9 +1615,6 @@ https://astatv.karaa.web.id/api/s/340.m3u8
 #EXTINF:-1 tvg-id="341" tvg-name="SIC TV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=9vnnvzHoWECpftl-Nk0VEhPyMu_SjLtdnLgglOKLEPvH0bHRXl7YMt9FhmKHrx9E1Zkk1nUeZSinFjiUNJu-bmLzuPeNOpTr-7thF6t5h_QBdTqDLKWYTHSpywY_AgqupRcHnNDJJMj75o7EVY7IYzySrXyJMcHBbFS0KePd9UhvoCgF_QTMbvC-Z48gvUPCVbVK9jbjYJNFXSYUmTPhhkShK2u8xaOCNA" group-title="Brazil",SIC TV
 https://astatv.karaa.web.id/api/s/341.m3u8
 
-#EXTINF:-1 tvg-id="431" tvg-name="Terra Viva" tvg-logo="https://astatv.karaa.web.id/api/lg?t=vuVPsZdVOFLJN7fDkKtkvqJ3N5zompeSa52JxpreD3LnE2Rkr9x2q8g__ipEgT_txddExfSA3qBdJHYV9zNPZy8_6IMCoRKbOwc5BehTRfGiA0a-fP3NDROrFqpB_f2dcYiimG_Y6-P1hei-iCwdIDv9rXNiE2J5FlhlvpVpzgPpE0SiOlbfAq7IpLEF6jn2lpEW17vJIHbtqCNZWrwq7OS-GoaKdTq8wg" group-title="Brazil",Terra Viva
-https://astatv.karaa.web.id/api/s/431.m3u8
-
 #EXTINF:-1 tvg-id="399" tvg-name="TV A Folha" tvg-logo="https://astatv.karaa.web.id/api/lg?t=KpdUQMz2PBrHVUlszYJXj95qAna8ZmGc_dlsdBkZaiG1GrLy75q60rdoJ38si514Y5LwQ5zkzLJ1oGkgLKFHt9heR547oYepztpHSXE6LoEfZGwqZzlxobJWkQfAfo9ij4glQ3xQsPT9H67_b2RIg05K9_4iosVaOJs-Hu_8wZIoGJihO-7-hyP290nInwPU0InnzC2pIJAHddlZx-SqVEXpkf05Fe7RLQ" group-title="Brazil",TV A Folha
 https://astatv.karaa.web.id/api/s/399.m3u8
 
@@ -1648,9 +1644,6 @@ https://astatv.karaa.web.id/api/s/424.m3u8
 
 #EXTINF:-1 tvg-id="425" tvg-name="TV Rio Preto" tvg-logo="https://astatv.karaa.web.id/api/lg?t=dFOTdN3EYyhW0iBln6VpDZeWKus4w-7X_FwbRJ_-e-iIMBPaP6JONJshkoMqGOwrVZaHGd37MqgiFvp9iccD2nJRd6dPES-t9gSw0n4bFt4x0uZAx3pr-s-QAD8xErt_tniEyCh26hHjLWlN4wTzyTukd0t3OkASKxnQM6fxu-sdIQPtr9DrQcrFRkbmynHXkmr7EMUEZo_tWNHvsLFWIav5-oMSqPMvoA" group-title="Brazil",TV Rio Preto
 https://astatv.karaa.web.id/api/s/425.m3u8
-
-#EXTINF:-1 tvg-id="427" tvg-name="TV Sim Cachoeiro" tvg-logo="https://astatv.karaa.web.id/api/lg?t=H7FS7eTkMV6Q1grH-ye2x1q8fmpMYAvFueor4TeN2rN28dWbPTpv_bdp5pWplYNWP8-mSnEiIi4k_f3WZ09YtQmmWfWi9nTyMcv6BAZCdAd26ovEY-At53l7_OZFazyIpRm6FvJll3Y1XajaCvuJqYAlHHAd4aCe0U8s3evNXf7zEHs_eda236lz3avjSXVRrd-jhkvVaKr83BO83f46Kmq8Y4pEilgA3Q" group-title="Brazil",TV Sim Cachoeiro
-https://astatv.karaa.web.id/api/s/427.m3u8
 
 #EXTINF:-1 tvg-id="429" tvg-name="TVNBN" tvg-logo="https://astatv.karaa.web.id/api/lg?t=N6k9nzM6ymA1RVoLaYVbvFxLhe9Y4weZFZRp42bxvJf92H3MyCVMjoFJNdherTC7oC2UzYQe3oTnDuvm03Trs1DoUCXq6Q8UI_yn0Zg8xKlr4l4Jw6duexDopq2j3wsjB9ySgG7tMZJD3VBBU_yBsa2VvgW2B06u7Tx4ndfV_jPi8Ug3nI-rcOg8xFaUIgiqD4FLNThEI6iIcT-snJzmemJ0o-9sa8R3Cw" group-title="Brazil",TVNBN
 https://astatv.karaa.web.id/api/s/429.m3u8
@@ -2324,6 +2317,7 @@ https://astatv.karaa.web.id/api/s/i10107.m3u8
 
 #EXTINF:-1 tvg-id="3446" tvg-name="M-Live 1" tvg-logo="https://astatv.karaa.web.id/api/lg?t=VRZ5Ps9spAu2l6KMCUeHdEif47LPhSdT2Uh0g7dDqxgrfwNGm2__B_BCXrxihUgK2MwoxOGrwrFa8uRszxze_CduUuOxSHrVSNRHnZUFSxv8raG7QnHkR-KZ1R08e-s3TIVQ3KjalQInzJBBBftaboEqgltK_IZuaSJE_lNvMssm5vxntaGjcTi-xYrWcApSCbKNqe8ivDUPoTEOxwBt_7-8BsGIR_d9Jw" group-title="Singapore",M-Live 1
 #KODIPROP:inputstreamaddon=inputstream.adaptive
+#KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 https://astatv.karaa.web.id/api/s/3446.mpd
 

@@ -8,8 +8,8 @@ sampai siaran jalan lengkap dengan jadwal acara.
 
 | Varian | Link | Channel | Untuk siapa |
 |--------|------|--------:|-------------|
-| **Lengkap** | **https://bit.ly/dhanytv-televizo** | 809 | Semua grup: Indonesia, olahraga, berita, film, anak, regional |
-| **Indonesia saja** | **https://bit.ly/dhanytv-televizo-id** | 216 | Yang cuma butuh kanal lokal + FTA nasional |
+| **Lengkap** | **https://bit.ly/dhanytv-televizo** | 805 | Semua grup: Indonesia, olahraga, berita, film, anak, regional |
+| **Indonesia saja** | **https://bit.ly/dhanytv-televizo-id** | 215 | Yang cuma butuh kanal lokal + FTA nasional |
 
 Keduanya boleh dipasang bersamaan — Televizo tidak membatasi jumlah playlist.
 
@@ -84,13 +84,13 @@ aplikasi tidak bertanggung jawab atas isi playlist pihak ketiga. Centang
 
 ## 5. Daftar grup channel muncul
 
-<img src="img/05-daftar-grup.jpg" alt="Daftar grup channel Televizo: Semua saluran 809" width="300">
+<img src="img/05-daftar-grup.jpg" alt="Daftar grup channel Televizo: Semua saluran 805" width="300">
 
 Setelah dimuat, muncul daftar grup. Isi varian lengkap:
 
 | Grup | Jumlah |
 |---|---:|
-| Semua saluran | 809 |
+| Semua saluran | 805 |
 | Indonesia Channels | 130 |
 | Brazil | 47 |
 | Italy | 41 |
@@ -129,7 +129,7 @@ lewat `tvg-id`.
 - **EPG name**: `DhanyTV`
 - **Link to the EPG**: `https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml`
 
-Lalu **Assign program guide** ke playlist DhanyTV. `epg.xml` memuat 872 channel
+Lalu **Assign program guide** ke playlist DhanyTV. `epg.xml` memuat 868 channel
 dan seluruh `tvg-id` di playlist ada di dalamnya (0 kanal tanpa EPG).
 
 ---
@@ -138,7 +138,7 @@ dan seluruh `tvg-id` di playlist ada di dalamnya (0 kanal tanpa EPG).
 
 | | Lengkap | Indonesia saja |
 |---|---:|---:|
-| Entri | 809 | 216 |
+| Entri | 805 | 215 |
 | Grup | 60 | 12 |
 | DASH non-DRM | ✅ ikut | ✅ ikut |
 | DASH ber-DRM (ClearKey/CENC/Widevine) | ❌ dibuang (63 kanal) | ❌ dibuang |
@@ -190,7 +190,7 @@ auto-update, sebelum Safety Gate.
 ## ✅ QC terakhir
 
 - Struktural (`qc_strict.py --struct-only`): **OK** untuk kedua varian.
-- EPG: 872 channel, **0** entri tanpa EPG.
+- EPG: 868 channel, **0** entri tanpa EPG.
 - DRM tersisa: **0**; duplikat URL: **0**.
 - Uji tayang playlist induk: kanal Indonesia 115/131 jalan (87,8%).
   Detail: [`../docs/qc-terakhir.md`](../docs/qc-terakhir.md).

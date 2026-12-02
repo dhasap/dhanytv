@@ -11,8 +11,8 @@
 #   - Awali dengan "re:"  -> diperlakukan sebagai pola regex (mis. re:^http://115\.42\.)
 #
 # Cara menambah: tempel URL stream yang mati di bawah, commit. Selesai.
-# Terakhir diperbarui otomatis: 2026-07-24 00:00 UTC
-# Total entri saat ini: 161
+# Terakhir diperbarui manual: 2026-12-02
+# Total entri saat ini: 516
 # ============================================================
 
 # ── Channel lokal Indonesia mati (confirmed 404) ───
@@ -628,3 +628,13 @@ dsgtq5sngxkde.cloudfront.net/bein2/
 dsgtq5sngxkde.cloudfront.net/bein3/
 # beIN Sports AU (astatv) - video kosong/blank, terverifikasi frame
 re:^https://astatv(\.karaa\.web\.id|-api\.pages\.dev)/api/s/(2939|2940|2972)\.m3u8(\?|$)
+
+# ── astatv host baru (karraa/web.id), diverifikasi 2026-12-02 ───
+# Regex besar di atas hanya cocok untuk host lama *.pages.dev. Id baru tidak
+# bisa disamakan dengan id lama (mis. i10033 di host ini justru hidup), jadi
+# entri di bawah ini hanya id yang diuji mati lewat /api/test dan /api/s.
+#   280 AXN              -> upstream EHOSTUNREACH
+#   339 Rede UTV         -> upstream EHOSTUNREACH
+#   427 TV Sim Cachoeiro -> upstream 404 "bukan playlist"
+#   431 Terra Viva       -> upstream connect timeout
+re:^https://astatv(\.karaa\.web\.id|-api\.pages\.dev)/api/s/(280|339|427|431)\.m3u8(\?|$)
