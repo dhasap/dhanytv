@@ -37,5 +37,9 @@ server, bukan kesalahan URL playlist.
 - 26 unit test lulus (`python3 -m unittest discover -s update-script/tests`).
 - Semua URL DASH berakhiran `.mpd`; `license_key` ClearKey hanya muncul pada URL
   `.mpd` (aturan R13).
-- Kunci ClearKey diambil dari `/api/ck/<id>` dan dicocokkan dengan `default_KID`
-  di MPD; entri multi-KID memakai URL lisensi `/api/ck/<id>`.
+- 45 entri memakai `license_key` ClearKey; setiap `kid` dicocokkan dengan
+  `default_KID` MPD saat build (44 statis cocok, 1 multi-KID memakai URL
+  lisensi `/api/ck/<id>`). KID yang berotasi otomatis jatuh ke URL lisensi.
+- `fubo SPORTS 1/2` dan `NBA TV` sebelumnya memakai kunci basi (metadata
+  `drm` kosong). Kini kunci diambil untuk setiap MPD, bukan hanya yang
+  ditandai `drm=clearkey`.

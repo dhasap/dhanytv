@@ -176,8 +176,21 @@ def parse(text: str) -> Tuple[str, List[object]]:
     return header, items
 
 
+def fetch_mpd_kids(base: str, cid: str, timeout: float = 20.0) -> Optional[set[str]]:
+    """KID aktif (hex lowercase) dari MPD kanal; None bila MPD tak terbaca."""
+    try:
+        req = urllib.request.Request(f"{base}/api/s/{cid}.mpd", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
+            body = r.read().decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return None
+    return {k.lower().replace("-", "")
+            for k in re.findall(r'default_KID="([0-9A-Fa-f-]{32,36})"', body)}
+
+
 def rewrite(items: List[object], meta: Dict[str, Tuple[str, str]],
-            keys: Dict[str, Optional[str]], base: str) -> Tuple[List[str], dict]:
+            keys: Dict[str, Optional[str]], base: str,
+            mpd_kids: Dict[str, Optional[set]]) -> Tuple[List[str], dict]:
     stats = {"total": 0, "dash": 0, "url_fixed": 0,
              "clearkey": 0, "widevine": 0, "rewritten": 0}
     out: List[str] = []
@@ -205,24 +218,34 @@ def rewrite(items: List[object], meta: Dict[str, Tuple[str, str]],
             changed = True
 
         props = [p for p in b.props if not PROP_KEY_RE.match(p)]
-        wants_key = cdrm == "clearkey"
+        # Metadata astatv bisa bilang drm=none walau MPD tetap terenkripsi
+        # (mis. NBA TV / fubo). Jadi keberadaan kunci di /api/ck yang
+        # menentukan, bukan hanya kolom drm.
+        key = keys.get(cid) or ""
+        pairs = [p for p in key.split(",") if p]
+        wants_key = cdrm == "clearkey" or bool(pairs)
         props.append(ADDON_PROP)
         props.append(INSTREAM_PROP)
         props.append(DASH_PROP)
-        if wants_key:
-            key = keys.get(cid) or ""
-            pairs = [p for p in key.split(",") if p]
+        # Kunci statis hanya sah bila KID-nya ada di MPD. Kalau MPD memakai
+        # KID lain (rotasi), serahkan ke server JWK astatv.
+        kids = mpd_kids.get(cid)
+        if len(pairs) == 1 and kids and pairs[0].split(":", 1)[0] not in kids:
+            stats["kid_rotated"] = stats.get("kid_rotated", 0) + 1
+            pairs = []
+
+        if wants_key and pairs:
             if len(pairs) == 1:
                 props.append(KEY_TYPE_PROP)
                 props.append(KEY_PROP_PREFIX + pairs[0])
                 stats["clearkey"] += 1
-            elif key:
-                # KID di MPD tidak cocok dengan kunci statis: pakai server JWK
-                # astatv supaya kunci selalu yang berlaku saat diputar.
+            else:
+                # Beberapa KID aktif dalam satu kanal: server JWK astatv yang
+                # memilih kunci yang berlaku, jadi pakai URL lisensi.
                 props.append(KEY_TYPE_PROP)
                 props.append(f"{KEY_PROP_PREFIX}{base}/api/ck/{cid}")
                 stats["clearkey_url"] = stats.get("clearkey_url", 0) + 1
-        elif cdrm == "widevine":
+        if not pairs and cdrm == "widevine":
             props.append("#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha")
             stats["widevine"] += 1
 
@@ -273,7 +296,13 @@ def main() -> int:
         for cid, key in zip(dash_ids, pool.map(lambda i: fetch_clearkey(args.base, i), dash_ids)):
             keys[cid] = key
 
-    lines, stats = rewrite(items, meta, keys, args.base)
+    mpd_kids: Dict[str, Optional[set]] = {}
+    if dash_ids:
+        with futures.ThreadPoolExecutor(max_workers=8) as pool:
+            for cid, kids in zip(dash_ids, pool.map(lambda i: fetch_mpd_kids(args.base, i), dash_ids)):
+                mpd_kids[cid] = kids
+
+    lines, stats = rewrite(items, meta, keys, args.base, mpd_kids)
     body = header + "\n\n" + "\n\n".join(lines) + "\n"
     print(json.dumps(stats, indent=1))
     if args.write:
