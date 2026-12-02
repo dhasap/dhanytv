@@ -13,6 +13,46 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/), dan project in
 memakai penamaan tanggal (rolling release, bukan versi semantik) karena playlist
 diperbarui otomatis.
 
+## [2026-12-02] — astatv API v2: DASH/ClearKey, Widevine, bug pipeline
+
+### Fixed
+- **Pipeline**: `merge_astatv.py` membangun ulang playlist dari pasangan
+  `attr+URL`, sehingga semua `#EXTVLCOPT`/`#KODIPROP`/`#EXTHTTP` per-channel
+  hilang setiap merge (DensTV, Vidio, ClearKey ikut rusak). Sekarang blok
+  disalin utuh; hanya baris URL yang diganti.
+- **Pipeline**: `fix_tags.py` menghapus `manifest_type=mpd` dari URL non-`.mpd`,
+  padahal astatv menyajikan MPD di balik `/api/s/<id>.m3u8`. Penanda sekarang
+  dipertahankan untuk endpoint itu.
+- **Pipeline**: `tag_dash.py` menebak DASH lewat HEAD (sering timeout/200 tanpa
+  header). Kini memakai metadata `/api/channels` lebih dulu, HEAD hanya cadangan.
+- **Pipeline**: `check_playlist.py` tidak mengenali 520–524/530 sebagai server
+  mati; `repair_playlist.py` tidak punya status itu di `DEAD`, jadi baris mati
+  dipertahankan selamanya.
+- **Pipeline**: kanal astatv `route=client` (302 ke CDN yang hanya menerima IP
+  penonton) dicap 404/424 dari VPS. Sekarang diverifikasi ulang lewat
+  `/api/test/<id>` dan diberi status `geo/client` (tidak dibuang).
+- **Web**: `parseName()` memakai koma pertama, bukan koma pertama *di luar
+  tanda kutip* — nama rusak bila `group-title` mengandung koma.
+- **Web**: host fallback astatv masih `*.pages.dev`; playlist sudah memakai
+  `astatv.karaa.web.id`, jadi fallback tidak pernah aktif.
+- **Proxy**: `HEAD` diteruskan sebagai `GET`, dan `rewriteDash()` meninggalkan
+  `BaseURL` relatif sehingga segmen DASH menunjuk ke origin asli (CORS blokir).
+- **Manual**: `update_playlist.sh` memakai `curl -sL` tanpa `-f`, sehingga
+  halaman error HTML diterima sebagai playlist.
+
+### Added
+- Channel DASH/ClearKey astatv masuk varian OTT sebagai HLS hasil repack
+  (`/api/h/<id>.m3u8`) — 45 kanal yang sebelumnya hilang dari playlist OTT.
+- Channel Widevine-only tidak lagi ditambahkan; baris lama dibersihkan
+  (`--prune-unplayable`).
+- `web/test/m3u.test.mjs` (node --test) untuk parser M3U.
+
+### Changed
+- Angka README/badge disamakan dengan artefak: 872 kanal utama, 837 OTT,
+  854 Televizo, 217 Indonesia, 872 kanal EPG / 21.662 programme.
+- `CONTRIBUTING.md`: gate minimal 250 → 600 (sesuai workflow).
+
+
 ## [2026-11-30] — web player
 
 ### Fixed

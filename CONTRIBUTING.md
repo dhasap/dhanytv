@@ -87,7 +87,7 @@ Pipeline auto-update di GitHub Actions menjalankan quality check berlapis:
 2. **Header check** — `head -1 source | grep '#EXTM3U'` — pastikan source
    valid (bukan HTML error page).
 3. **Anti-wipe guard** — `merge_source.py` exit 1 kalau result 0 channel.
-4. **Safety gate** — channel count minimal 250 dan EPG coverage harus lengkap,
+4. **Safety gate** — channel count minimal 600 dan EPG coverage harus lengkap,
    kalau tidak commit dibatalkan.
 5. **Blocklist auto-filter** — `cleanup_playlist.py` membuang URL dari
    `blocklist.txt` (verified 418 exact + 91 regex saat ini).

@@ -82,7 +82,7 @@ fi
 
 # Step 2: Download source
 echo -e "${YELLOW}[2/8] Downloading source playlist...${NC}"
-curl -sL "$SOURCE_URL" -o source_latest.m3u
+curl -sSfL --max-time 120 -A "Mozilla/5.0 (dhanytv-updater)" "$SOURCE_URL" -o source_latest.m3u
 echo "  Downloaded: $(wc -c < source_latest.m3u) bytes"
 if [ ! -s source_latest.m3u ]; then
     echo -e "${RED}ERROR: File sumber kosong!${NC}"
@@ -152,6 +152,13 @@ fi
 AFTER=$(grep -c '#EXTINF' "$TARGET_FILE" || echo "0")
 OTT_COUNT=$(grep -c '#EXTINF' dhanytv-ott.m3u 2>/dev/null || echo "0")
 echo -e "  ${GREEN}Channel: $BEFORE → $AFTER | OTT: $OTT_COUNT${NC}"
+
+# Step 5b: kembalikan channel DASH/ClearKey astatv ke varian OTT sebagai HLS.
+if [ -f "update-script/astatv_ott.py" ]; then
+    python3 update-script/astatv_ott.py --main "$TARGET_FILE" --ott dhanytv-ott.m3u --write || true
+    OTT_COUNT=$(grep -c '#EXTINF' dhanytv-ott.m3u 2>/dev/null || echo "0")
+    echo -e "  ${GREEN}OTT setelah astatv HLS: $OTT_COUNT${NC}"
+fi
 
 # Step 6: Generate Custom EPG (multi-source)
 echo -e "${YELLOW}[7/8] Downloading EPG sources & generating custom EPG...${NC}"

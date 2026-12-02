@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures as futures
+import json
 import re
 import ssl
 import sys
@@ -37,6 +38,25 @@ def head_ct(url: str, timeout: float = 12.0) -> str:
             return (r.headers.get("Content-Type") or "").lower()
     except Exception:
         return ""
+
+
+def api_dash_ids(host: str, timeout: float = 30.0) -> set[str]:
+    """ID channel astatv yang tipenya DASH menurut /api/channels.
+
+    HEAD ke /api/s/<id>.m3u8 bisa balas 200 tanpa header Content-Type DASH
+    (edge cache) atau timeout, sehingga sebagian entri DASH lolos dan ikut
+    masuk varian OTT. Metadata API adalah sumber kebenaran.
+    """
+    try:
+        req = urllib.request.Request(f"https://{host}/api/channels?all=1",
+                                     headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
+            payload = json.loads(r.read().decode("utf-8", "replace"))
+        chans = payload["channels"] if isinstance(payload, dict) else payload
+        return {str(c["id"]) for c in chans if (c.get("type") or "").lower() == "dash"}
+    except Exception as e:  # noqa: BLE001
+        print(f"WARN: metadata astatv gagal ({e}) — fallback ke HEAD", file=sys.stderr)
+        return set()
 
 
 def blocks(text: str) -> list[str]:
@@ -74,6 +94,7 @@ def main() -> int:
 
     text = open(args.playlist, encoding="utf-8", errors="replace").read()
     parts = blocks(text)
+    header_text = text.split("#EXTINF", 1)[0].rstrip("\n") + "\n" if text.lstrip().startswith("#EXTM3U") else "#EXTM3U\n"
 
     targets = {}
     for b in parts:
@@ -83,8 +104,16 @@ def main() -> int:
 
     print(f"cek {len(targets)} URL {args.host} …", flush=True)
     dash = set()
+    known = api_dash_ids(args.host)
+    if known:
+        for u in targets:
+            m = re.search(r"/api/(?:s|h)/(\d+)\.m3u8", u)
+            if m and m.group(1) in known:
+                dash.add(u)
+        print(f"metadata API: {len(dash)} channel DASH", flush=True)
+    todo = [u for u in targets if u not in dash]
     with futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for u, ct in zip(targets, pool.map(head_ct, list(targets))):
+        for u, ct in zip(todo, pool.map(head_ct, todo)):
             if "dash" in ct:
                 dash.add(u)
     print(f"terdeteksi DASH di balik .m3u8: {len(dash)}")
@@ -108,7 +137,7 @@ def main() -> int:
     # buang duplikasi HLS_PROP yang bertentangan
     out = [b.replace(HLS_PROP + "\n", "") if url_of(b) in dash else b for b in out]
 
-    new_text = "#EXTM3U\n" + "\n\n".join(out) + "\n"
+    new_text = header_text + "\n".join(out) + "\n"
     print(f"entri ditandai: {tagged} | total: {text.count('#EXTINF')} -> {new_text.count('#EXTINF')}")
 
     if args.write:

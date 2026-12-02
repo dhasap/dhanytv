@@ -81,7 +81,7 @@ export default {
 
     let upstream;
     try {
-      upstream = await fetch(tUrl.toString(), { method: 'GET', headers: fwd, redirect: 'follow' });
+      upstream = await fetch(tUrl.toString(), { method: request.method === 'HEAD' ? 'HEAD' : 'GET', headers: fwd, redirect: 'follow' });
     } catch (e) {
       return deny(502, 'upstream fetch failed', cors);
     }
@@ -160,7 +160,28 @@ function rewriteHls(text, manifestUrl, selfBase, h) {
   }).join('\n');
 }
 function rewriteDash(text, manifestUrl, selfBase, h) {
-  text = text.replace(/<BaseURL>([^<]+)<\/BaseURL>/g, (_m, u) => `<BaseURL>${wrap(absolutize(u.trim(), manifestUrl), selfBase, h)}</BaseURL>`);
-  text = text.replace(/(media|initialization|sourceURL)="((?:https?:)?\/\/[^"]+)"/g, (_m, attr, u) => `${attr}="${wrap(absolutize(u, manifestUrl), selfBase, h)}"`);
+  // BaseURL dokumen dipakai untuk menyelesaikan path relatif, lalu DIBUANG.
+  // Kalau dibiarkan/ di-rewrite, player menyelesaikan segmen relatif terhadap
+  // URL proxy ("?url=...") dan query-nya hilang -> semua segmen 404.
+  const baseMatch = text.match(/<BaseURL>\s*([^<]+?)\s*<\/BaseURL>/);
+  const docBase = baseMatch ? absolutize(baseMatch[1], manifestUrl) : manifestUrl;
+  text = text.replace(/<BaseURL>[\s\S]*?<\/BaseURL>/g, '');
+
+  const abs = (v) => {
+    const s = String(v).trim();
+    if (/^(?:https?:)?\/\//i.test(s) || /^[a-z][a-z0-9+.-]*:/i.test(s)) return s;
+    return absolutize(s, docBase);
+  };
+  // $Number$ / $Time$ / $RepresentationID$ harus tetap literal di query;
+  // encodeURIComponent mengubah "$" menjadi %24, jadi kembalikan.
+  const wrapTpl = (u) => wrap(abs(u), selfBase, h).replace(/%24/g, '$');
+
+  for (const attr of ['media', 'initialization', 'sourceURL']) {
+    text = text.replace(new RegExp(`\\b${attr}="([^"]+)"`, 'g'),
+      (_m, u) => `${attr}="${wrapTpl(u)}"`);
+  }
+  // Sisakan referensi absolut lama yang belum tertangkap (mis. di luar template).
+  text = text.replace(/(media|initialization|sourceURL)="((?:https?:)?\/\/[^"]+)"/g,
+    (_m, attr, u) => `${attr}="${wrapTpl(u)}"`);
   return text;
 }

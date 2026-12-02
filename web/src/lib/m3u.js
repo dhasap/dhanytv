@@ -12,10 +12,19 @@ function parseAttrs(line) {
   return attrs;
 }
 
-// Channel name = teks setelah koma terakhir di baris #EXTINF
+// Channel name = teks setelah koma PERTAMA di luar tanda kutip.
+// indexOf(',') memotong nama kalau group-title mengandung koma
+// (group-title="News, Sport"), sedangkan koma terakhir memotong nama channel
+// yang memang mengandung koma. Koma pemisah atribut selalu yang pertama di
+// luar tanda kutip.
 function parseName(line) {
-  const idx = line.indexOf(',');
-  return idx === -1 ? '' : line.slice(idx + 1).trim();
+  let quote = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') quote = !quote;
+    else if (ch === ',' && !quote) return line.slice(i + 1).trim();
+  }
+  return '';
 }
 
 function streamType(url) {

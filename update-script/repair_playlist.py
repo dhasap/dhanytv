@@ -21,16 +21,23 @@ import re
 import sys
 from collections import Counter
 
-KEEP_OK = {"ok", "geo/auth 403", "geo 451", "dash-seg"}
+KEEP_OK = {"ok", "geo/auth 403", "geo 451", "dash-seg", "geo/client"}
 DEAD = {
     "404", "dns", "timeout", "timeout/refused", "empty", "error", "seg-kecil",
     "http 414", "http 400", "http 302", "http 200", "server 500", "server 502",
-    "server 503", "server 504", "rate 429", "http 401", "http 405", "http 406",
+    "server 503", "server 504", "server 520", "server 521", "server 522",
+    "server 523", "server 524", "server 530", "dead-source",
+    "rate 429", "http 401", "http 405", "http 406",
 }
 
 SAFE_ONLY_DEAD = {
     "404", "empty", "seg-kecil", "http 414", "http 400", "http 302", "http 200",
-    "server 500", "server 502", "server 503", "server 504", "http 405", "http 406",
+    "server 500", "server 502", "server 503", "server 504", "server 520",
+    "server 521", "server 522", "server 523", "server 524", "server 530",
+    "http 405", "http 406",
+    # DNS tidak me-resolve bukan kondisi sesaat: domain mati/typo permanen.
+    # dead-source = astatv sendiri bilang /api/test/<id> tidak playable.
+    "dns", "dead-source",
 }
 
 ATTR_RE = re.compile(r'([a-zA-Z0-9_-]+)="([^"]*)"')
@@ -46,19 +53,42 @@ def norm(name: str) -> str:
 
 
 def split_blocks(text: str) -> list[str]:
-    out, cur = [], []
+    """Pisahkan playlist jadi blok utuh, termasuk direktif di ATAS #EXTINF.
+
+    cleanup_playlist.py menaruh `#KODIPROP` sebelum `#EXTINF` (format Kodi).
+    Versi lama memulai blok di #EXTINF sehingga direktif itu menempel ke entri
+    sebelumnya dan berpindah/lenyap saat blok diurutkan ulang.
+    """
+    out: list[str] = []
+    cur: list[str] = []
+    lead: list[str] = []
+
+    def flush() -> None:
+        nonlocal cur
+        if any(l.startswith("#EXTINF") for l in cur):
+            out.append("\n".join(cur).strip("\n"))
+        cur = []
+
     for line in text.splitlines():
-        if line.startswith("#EXTINF"):
-            if cur:
-                out.append(cur)
-            cur = [line]
-        elif cur is not None and (cur or line.strip()):
-            if line.startswith("#EXTM3U"):
-                continue
-            cur.append(line)
-    if cur:
-        out.append(cur)
-    return ["\n".join(b).strip("\n") for b in out if any(l.startswith("#EXTINF") for l in b)]
+        s = line.rstrip()
+        if s.startswith("#EXTM3U"):
+            continue
+        if s.startswith("#EXTINF"):
+            flush()
+            cur = lead + [s]
+            lead = []
+        elif not s.strip():
+            flush()
+        elif cur and any(l.strip() and not l.startswith("#") for l in cur):
+            # entri sudah lengkap (punya URL): baris ini milik entri berikutnya
+            flush()
+            lead.append(s)
+        elif cur:
+            cur.append(s)
+        else:
+            lead.append(s)
+    flush()
+    return out
 
 
 def block_url(block: str) -> str:
@@ -134,15 +164,27 @@ def main() -> int:
         twin = astatv_ok.get("id:" + (attrs.get("tvg-id", "") or "").lower()) or astatv_ok.get("n:" + norm(name))
 
         if twin:
-            head = block.splitlines()[0]
-            new_block = f"{head}\n{twin}"
+            lines = block.splitlines()
+            new_lines = []
+            swapped = False
+            for ln in lines:
+                if not swapped and ln.strip() and not ln.startswith("#"):
+                    new_lines.append(twin)
+                    swapped = True
+                else:
+                    new_lines.append(ln)
+            if not swapped:
+                new_lines.append(twin)
+            new_block = "\n".join(new_lines)
             replaced.append({"name": name, "from": url, "to": twin, "status": st})
             kept.append(new_block)
         else:
             drop_stat[st] += 1
             dropped.append({"name": name, "url": url, "status": st, "detail": res.get("detail", "")})
 
-    out = "#EXTM3U\n" + "\n\n".join(kept) + "\n"
+    header = next((l for l in text.splitlines() if l.startswith("#EXTM3U")),
+                  '#EXTM3U url-tvg="https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"')
+    out = header + "\n" + "\n\n".join(kept) + "\n"
     print("== repair ==")
     print(f"  dipertahankan: {len(kept)}")
     print(f"  diganti ke astatv: {len(replaced)}")

@@ -33,6 +33,8 @@ jobs:
           echo "All update scripts compile OK"
           echo "=== Unit test pengurutan & generator Televizo ==="
           python3 -m unittest discover -s update-script/tests -v
+          echo "=== Unit test parser M3U web player ==="
+          node --test web/test/m3u.test.mjs
 
       - name: Download Latest Source
         env:
@@ -137,6 +139,7 @@ jobs:
           python3 update-script/merge_astatv.py dhanytv.m3u \
             --base "https://astatv.karaa.web.id" \
             --prefer-astatv \
+            --prune-unplayable \
             --replace-hosts "mncmedia.malingtv.workers.dev,proxy-v.rctiplus.id" \
             --report astatv_report.json || {
               echo "WARNING: merge astatv gagal, lanjut tanpa sumber ini"
@@ -218,6 +221,16 @@ jobs:
             exit 1
           fi
           echo "OTT validation: OK (0 DASH channels)"
+
+      - name: Add astatv DASH/ClearKey to OTT as HLS
+        run: |
+          # cleanup membuang semua DASH dari varian OTT; astatv menyediakan
+          # repack HLS (/api/h) untuk channel ClearKey, jadi tambahkan kembali
+          # dalam bentuk yang bisa diputar player HLS-only.
+          python3 update-script/astatv_ott.py \
+            --main dhanytv.m3u --ott dhanytv-ott.m3u --write \
+            --report /tmp/astatv_ott.json || echo "WARN: astatv OTT dilewati"
+          echo "OTT channels      : $(grep -c '#EXTINF' dhanytv-ott.m3u || echo '0')"
 
       - name: Apply protected sources (final pass)
         run: |

@@ -257,7 +257,10 @@ def classify_http(code: int) -> str:
         return "404"
     if code == 451:
         return "geo 451"
-    if code in (500, 502, 503, 504):
+    # 520-524 dan 530 adalah kode Cloudflare (origin mati / koneksi ke origin
+    # gagal). Sebelumnya jatuh ke "http 530" generik sehingga repair_playlist
+    # tidak mengenalinya sebagai mati dan barisnya dipertahankan selamanya.
+    if code in (500, 502, 503, 504, 520, 521, 522, 523, 524, 530):
         return f"server {code}"
     if code == 429:
         return "rate 429"
@@ -302,6 +305,35 @@ TRANSIENT = {"404", "http 404", "timeout", "timeout/refused", "server 500",
              "server 502", "server 503", "server 504", "rate 429", "error"}
 RETRY_DELAY = 1.2
 
+# Status yang layak ditanyakan ulang ke /api/test astatv. Kanal route=client
+# hanya bisa diputar dari IP penonton, jadi probe dari VPS sering 404.
+DEAD_FOR_ASTATV = {
+    "404", "http 424", "timeout", "timeout/refused", "dns", "seg-kecil", "empty",
+    "error", "server 500", "server 502", "server 503", "server 504",
+    "server 520", "server 521", "server 522", "server 523", "server 524", "server 530",
+}
+
+
+def astatv_test(ident: str) -> bool | None:
+    """Tanya /api/test/<id> bila uji lokal gagal.
+
+    astatv merutekan sebagian kanal dengan ``route=client``: /api/s/<id> 302 ke
+    CDN asal yang hanya menerima IP penonton (Transvision, dll). Dari VPS luar
+    Indonesia hasilnya 404/403 padahal kanal hidup. /api/test melakukan uji dari
+    sisi server astatv, jadi keputusannya lebih benar daripada probe kita.
+    """
+    url = f"https://astatv.karaa.web.id/api/test/{ident}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA_DEFAULT})
+        with urllib.request.urlopen(req, timeout=25, context=ssl._create_unverified_context()) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+        return bool(data.get("playable"))
+    except Exception:
+        return None
+
+
+_ASTATV_CACHE: dict[str, bool | None] = {}
+
 
 def probe(entry: Entry) -> dict:
     res = _probe_once(entry)
@@ -312,6 +344,20 @@ def probe(entry: Entry) -> dict:
             again["detail"] = (again["detail"] + " (retry ok)").strip()
             return again
         res["detail"] = (res["detail"] + " (retry tetap gagal)").strip()
+
+    if res["astatv"] and res["status"] in DEAD_FOR_ASTATV:
+        m = re.search(r"/api/(?:s|h)/([A-Za-z0-9]+)\.m3u8", entry.url)
+        if m:
+            ident = m.group(1)
+            if ident not in _ASTATV_CACHE:
+                _ASTATV_CACHE[ident] = astatv_test(ident)
+            verdict = _ASTATV_CACHE[ident]
+            if verdict is True:
+                res["status"] = "geo/client"
+                res["detail"] = f"server astatv: playable ({res['detail']})"
+            elif verdict is False:
+                res["status"] = "dead-source"
+                res["detail"] = f"astatv: tidak playable ({res['detail']})"
     return res
 
 

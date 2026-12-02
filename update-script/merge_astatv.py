@@ -1,12 +1,32 @@
 #!/usr/bin/env python3
 """Merge channel dari astatv ke playlist dhanytv.
 
-Sumber utama: https://astatv.karaa.web.id (host lama astatv-api.pages.dev
-sudah mati — /api/channels & /api/s balas 404, jadi jangan dipakai lagi).
+Sumber: https://astatv.karaa.web.id (host lama astatv-api.pages.dev sudah mati).
 
-Dipakai di CI sebagai sumber tambahan. Aman: tidak menghapus channel,
-hanya menambah yang belum ada dan (opsional) mengganti URL mati.
+Sejak API v2 katalog membawa metadata yang tidak ada di versi lama:
+
+  type   hls | dash
+  drm    "" | clearkey | widevine
+  hls    URL hasil repack DASH/ClearKey menjadi HLS (mis. /api/h/4641.m3u8)
+  route  server | client (client = sumber butuh IP penonton, /api/s 302)
+
+Aturan yang dipakai di sini:
+
+* Channel Widevine TIDAK PERNAH ditambahkan / dipakai sebagai pengganti,
+  karena tidak bisa diputar tanpa lisensi resmi (drm_only di /api/health).
+* Channel DASH ditulis dengan ``#KODIPROP:inputstream.adaptive.manifest_type=mpd``
+  supaya Kodi/VLC/OTT Navigator tidak menebak HLS dari akhiran ``.m3u8``.
+* Baris lama (``#EXTVLCOPT`` / ``#KODIPROP`` / ``#EXTHTTP``) dipertahankan apa
+  adanya. Versi sebelumnya membangun ulang playlist dari pasangan
+  attr+URL saja sehingga seluruh header per-channel hilang — channel DensTV,
+  Vidio, dan ClearKey ikut rusak setiap kali merge jalan.
+
+Aman: tidak menghapus channel, hanya menambah yang belum ada dan (opsional)
+mengganti URL mati. ``--prune-unplayable`` membuang baris astatv ber-DRM
+Widevine yang sudah terlanjur masuk playlist lama.
 """
+from __future__ import annotations
+
 import argparse
 import json
 import re
@@ -20,10 +40,7 @@ UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
 # yang baris-barisnya di playlist masih harus dianggap "sudah dari astatv".
 AST_HOSTS = ('astatv.karaa.web.id', 'astatv-api.pages.dev', 'astatv.pages.dev')
 AST_DEFAULT_BASE = 'https://' + AST_HOSTS[0]
-
-
-def is_astatv_url(url: str) -> bool:
-    return any(h in (url or '') for h in AST_HOSTS)
+DASH_PROP = '#KODIPROP:inputstream.adaptive.manifest_type=mpd'
 
 GROUP_BY_CAT = {
     'Sports': 'Sports Channels',
@@ -43,6 +60,15 @@ REGION_GROUP = {
 }
 
 
+def is_astatv_url(url: str) -> bool:
+    return any(h in (url or '') for h in AST_HOSTS)
+
+
+def astatv_id(url: str) -> str:
+    m = re.search(r'/api/(?:s|h)/(\d+)\.m3u8', url or '')
+    return m.group(1) if m else ''
+
+
 def fetch(url, timeout=60):
     req = urllib.request.Request(url, headers={'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -50,43 +76,93 @@ def fetch(url, timeout=60):
 
 
 def norm(s):
-    s = s.lower()
+    s = (s or '').lower()
     s = re.sub(r'\b(fhd|uhd|hd|sd|4k|8k|hevc|h265)\b', ' ', s)
     s = re.sub(r'[^a-z0-9]+', '', s)
     return s
 
 
-def parse_playlist(text):
-    lines = text.splitlines()
-    out = []
-    for i, l in enumerate(lines):
-        if not l.startswith('#EXTINF'):
-            continue
-        url = None
-        j = i + 1
-        while j < len(lines) and j < i + 6:
-            nxt = lines[j]
-            if nxt.startswith('#EXTINF'):
-                break
-            if nxt.strip() and not nxt.startswith('#'):
-                url = nxt.strip()
-                break
-            j += 1
-        out.append({
-            'index': len(out),
-            'attr': l,
-            'url': url or '',
-            'name': l.rsplit(',', 1)[-1].strip(),
-            'id': (re.search(r'tvg-id="([^"]*)"', l) or [None, ''])[1],
-            'logo': (re.search(r'tvg-logo="([^"]*)"', l) or [None, ''])[1],
-            'group': (re.search(r'group-title="([^"]*)"', l) or [None, ''])[1],
-        })
-    return out
-
-
 def esc(s):
     return (s.replace('&', '&amp;').replace('"', '&quot;')
              .replace('<', '&lt;').replace('>', '&gt;'))
+
+
+def split_blocks(text: str) -> tuple[str, list[list[str]]]:
+    """Header + blok utuh; direktif di ATAS #EXTINF ikut ke entri berikutnya."""
+    header: list[str] = []
+    blocks: list[list[str]] = []
+    cur: list[str] = []
+    lead: list[str] = []
+
+    def flush():
+        nonlocal cur
+        if any(l.startswith('#EXTINF') for l in cur):
+            blocks.append(list(cur))
+        cur = []
+
+    for line in text.splitlines():
+        if line.startswith('#EXTM3U') and not cur and not lead:
+            header.append(line)
+            continue
+        if line.startswith('#EXTINF'):
+            flush()
+            cur = lead + [line]
+            lead = []
+        elif not line.strip():
+            flush()
+        elif cur and block_url(cur):
+            flush()
+            lead.append(line)
+        elif cur:
+            cur.append(line)
+        else:
+            lead.append(line)
+    flush()
+    return '\n'.join(header), blocks
+
+
+def block_url(block: list[str]) -> str:
+    for line in block:
+        s = line.strip()
+        if s and not s.startswith('#'):
+            return s
+    return ''
+
+
+def set_block_url(block: list[str], url: str) -> None:
+    for i, line in enumerate(block):
+        s = line.strip()
+        if s and not s.startswith('#'):
+            block[i] = url
+            return
+    block.append(url)
+
+
+def extinf_of(block: list[str]) -> str:
+    return next((l for l in block if l.startswith('#EXTINF')), '')
+
+
+def block_meta(block: list[str]) -> dict:
+    attr = extinf_of(block)
+    url = block_url(block)
+    return {
+        'attr': attr,
+        'url': url,
+        'name': attr.rsplit(',', 1)[-1].strip(),
+        'id': (re.search(r'tvg-id="([^"]*)"', attr) or [None, ''])[1],
+        'logo': (re.search(r'tvg-logo="([^"]*)"', attr) or [None, ''])[1],
+        'group': (re.search(r'group-title="([^"]*)"', attr) or [None, ''])[1],
+    }
+
+
+def has_prop(block: list[str], needle: str) -> bool:
+    return any(needle in line for line in block)
+
+
+def pruned_unplayable(block: list[str], wide_ids: set[str]) -> bool:
+    """True bila blok ini baris astatv yang hanya bisa diputar lewat Widevine."""
+    ident = astatv_id(block_url(block))
+    return bool(ident) and ident in wide_ids
 
 
 def main():
@@ -107,26 +183,40 @@ def main():
                     help='kategori astatv yang boleh DITAMBAH (koma) atau * untuk semua')
     ap.add_argument('--min-status', default='verified', choices=['verified', 'alive', 'all'],
                     help='kualitas minimum channel astatv yang dipakai (default: verified)')
+    ap.add_argument('--prune-unplayable', action='store_true',
+                    help='buang baris astatv Widevine-only yang sudah ada di playlist')
+    ap.add_argument('--no-add', action='store_true', help='hanya ganti, tidak menambah channel baru')
     a = ap.parse_args()
 
     text = open(a.playlist, encoding='utf-8', errors='replace').read()
-    ents = parse_playlist(text)
+    header_text, blocks = split_blocks(text)
 
     try:
-        chans = json.loads(fetch(a.base + '/api/channels?all=1'))['channels']
+        payload = json.loads(fetch(a.base + '/api/channels?all=1'))
+        chans = payload['channels'] if isinstance(payload, dict) else payload
     except Exception as e:
         print(f'WARN: astatv tidak bisa dihubungi ({e}) — lewati merge', file=sys.stderr)
         return 0
 
+    wide_ids = {str(c['id']) for c in chans if (c.get('drm') or '').lower() == 'widevine'}
+
     for c in chans:
         if not c.get('stream'):
             c['stream'] = f"{a.base}/api/s/{c['id']}.m3u8"
+        if not c.get('hls') and (c.get('type') or '').lower() == 'dash':
+            c['hls'] = f"{a.base}/api/h/{c['id']}.m3u8"
+
     if a.min_status == 'all':
         ast = list(chans)
     elif a.min_status == 'alive':
         ast = [c for c in chans if c.get('verified') or c.get('alive')]
     else:
         ast = [c for c in chans if c.get('verified')]
+
+    # Widevine-only tidak bisa diputar tanpa lisensi resmi. Jangan pernah
+    # dipakai sebagai pengganti atau tambahan.
+    ast = [c for c in ast if (c.get('drm') or '').lower() != 'widevine' and c.get('stream')]
+
     by_key = {}
     for c in ast:
         by_key.setdefault(norm(c['name']), c)
@@ -137,7 +227,7 @@ def main():
         for r in json.load(open(a.dead_json)):
             if str(r.get('st', '')).startswith('ok'):
                 continue
-            dead_keys.add(r.get('id') or '')
+            dead_keys.add(str(r.get('id') or ''))
             dead_keys.add(norm(r.get('name') or ''))
             if r.get('url'):
                 dead_urls.add(r['url'].strip())
@@ -146,35 +236,52 @@ def main():
     add_regions = {x.strip() for x in a.add_regions.split(',') if x.strip()}
     add_cats = {x.strip() for x in a.add_cats.split(',') if x.strip()}
 
+    if a.prune_unplayable:
+        before = len(blocks)
+        blocks = [b for b in blocks if not pruned_unplayable(b, wide_ids)]
+        removed = before - len(blocks)
+        if removed:
+            print(f'  buang Widevine-only: {removed} entri')
+
+    metas = [block_meta(b) for b in blocks]
     have_key = {}
     have_url = set()
-    for e in ents:
-        have_key.setdefault(norm(e['name']), e)
-        if e['id']:
-            have_key.setdefault(norm(e['id']), e)
-        have_url.add(e['url'])
+    for m in metas:
+        have_key.setdefault(norm(m['name']), m)
+        if m['id']:
+            have_key.setdefault(norm(m['id']), m)
+        have_url.add(m['url'])
 
     replaced, added, mapped = 0, [], []
-    out_lines = []
-    e_by_url = {}
-    for e in ents:
-        e_by_url.setdefault(e['url'], []).append(e)
+    used = {m['url'] for m in metas}
 
-    for e in ents:
-        k_name = norm(e['name'])
-        k_id = norm(e['id'])
-        cand = by_key.get(k_name) or by_key.get(k_id)
-        is_dead = (e['url'] in dead_urls or e['id'] in dead_keys or k_name in dead_keys
-                   or any(h in e['url'] for h in replace_hosts))
-        want = (a.prefer_astatv or is_dead)
-        if cand and want and cand.get('stream') and not is_astatv_url(e['url']):
-            old = e['url']
-            e['url'] = cand['stream']
-            replaced += 1
-            mapped.append({'name': e['name'], 'old': old, 'new': cand['stream'], 'astatv_id': cand['id']})
+    for block, m in zip(blocks, metas):
+        cand = by_key.get(norm(m['name'])) or by_key.get(norm(m['id']))
+        is_dead = (m['url'] in dead_urls or m['id'] in dead_keys
+                   or norm(m['name']) in dead_keys
+                   or any(h in m['url'] for h in replace_hosts))
+        if not cand or not (a.prefer_astatv or is_dead):
+            continue
+        if is_astatv_url(m['url']):
+            continue
+        old = m['url']
+        # DASH native (MPD) tetap dipakai untuk player yang paham DASH;
+        # beri penanda supaya tidak ditebak sebagai HLS.
+        if (cand.get('type') or '').lower() == 'dash' and not has_prop(block, 'manifest_type'):
+            idx = next((i for i, l in enumerate(block) if l.strip() and not l.startswith('#')), len(block))
+            block.insert(idx, DASH_PROP)
+        set_block_url(block, cand['stream'])
+        m['url'] = cand['stream']
+        replaced += 1
+        mapped.append({
+            'name': m['name'], 'old': old, 'new': cand['stream'],
+            'astatv_id': str(cand['id']), 'type': cand.get('type'),
+            'drm': cand.get('drm') or '', 'hls': cand.get('hls') or '',
+        })
 
-    used = {e['url'] for e in ents}
     for c in ast:
+        if a.no_add:
+            continue
         k = norm(c['name'])
         if k in have_key or c['stream'] in used:
             continue
@@ -182,50 +289,58 @@ def main():
                 and '*' not in add_cats and c.get('category') not in add_cats):
             continue
         grp = (REGION_GROUP.get(c.get('region', ''))
-               or ('Sports Channels' if c.get('category') == 'Sports' else '')
+               or GROUP_BY_CAT.get(c.get('category', ''))
                or (c.get('region_name') or '') or 'Other')
-        line_attr = (f'#EXTINF:-1 tvg-id="{esc(c["id"])}" tvg-name="{esc(c["name"])}" '
-                     f'tvg-logo="{esc(c.get("logo") or "")}" group-title="{esc(grp)}",{esc(c["name"])}')
-        ents.append({'attr': line_attr, 'url': c['stream'], 'name': c['name'], 'id': c['id'], 'group': grp})
+        attr = (f'#EXTINF:-1 tvg-id="{esc(str(c["id"]))}" tvg-name="{esc(c["name"])}" '
+                f'tvg-logo="{esc(c.get("logo") or "")}" group-title="{esc(grp)}",{esc(c["name"])}')
+        block = [attr]
+        if (c.get('type') or '').lower() == 'dash':
+            block.append(DASH_PROP)
+        block.append(c['stream'])
+        blocks.append(block)
         used.add(c['stream'])
-        added.append({'name': c['name'], 'id': c['id'], 'group': grp})
+        added.append({
+            'name': c['name'], 'id': str(c['id']), 'group': grp,
+            'type': c.get('type'), 'drm': c.get('drm') or '', 'hls': c.get('hls') or '',
+        })
 
     if not a.keep_dupes:
         seen_n, keep = {}, []
-        for e in ents:
-            k = norm(e['name'])
+        for block in blocks:
+            m = block_meta(block)
+            k = norm(m['name'])
             if k in seen_n:
-                prev = seen_n[k]
-                if is_astatv_url(e['url']) and not is_astatv_url(prev['url']):
-                    keep[keep.index(prev)] = e
-                    seen_n[k] = e
+                prev_idx = seen_n[k]
+                prev_url = block_url(keep[prev_idx])
+                if is_astatv_url(m['url']) and not is_astatv_url(prev_url):
+                    keep[prev_idx] = block
                 continue
-            seen_n[k] = e
-            keep.append(e)
-        dropped = len(ents) - len(keep)
+            seen_n[k] = len(keep)
+            keep.append(block)
+        dropped = len(blocks) - len(keep)
         if dropped:
             print(f'  dedupe nama: {dropped} entri dibuang')
-        ents = keep
+        blocks = keep
 
-    header = text.split('#EXTINF', 1)[0].rstrip('\n')
-    body = []
-    for e in ents:
-        body.append(e['attr'])
-        body.append(e['url'])
-    new_text = header + '\n' + '\n'.join(body) + '\n'
+    body = '\n'.join('\n'.join(b) for b in blocks)
+    new_text = (header_text.rstrip('\n') + '\n' if header_text.strip() else '') + body + '\n'
 
     if not a.dry_run:
         open(a.playlist, 'w', encoding='utf-8').write(new_text)
 
-    print(f'astatv: {len(ast)} channel terverifikasi sumber')
-    print(f'  diganti: {replaced} | ditambah: {len(added)} | total hasil: {len(ents)}')
+    print(f'astatv: {len(ast)} channel terverifikasi sumber '
+          f'({sum(1 for c in ast if (c.get("type") or "") == "dash")} DASH, '
+          f'{len(wide_ids)} Widevine dikecualikan)')
+    print(f'  diganti: {replaced} | ditambah: {len(added)} | total hasil: {len(blocks)}')
     for x in mapped[:12]:
-        print(f'    GANTI {x["name"][:30]:32} -> astatv/{x["astatv_id"]}')
+        print(f'    GANTI {x["name"][:30]:32} -> astatv/{x["astatv_id"]} [{x["type"]}/{x["drm"] or "-"}]')
     for x in added[:12]:
         print(f'    TAMBAH {x["name"][:30]:32} [{x["group"]}]')
     if a.report:
-        json.dump({'replaced': mapped, 'added': added, 'total': len(ents)},
-                  open(a.report, 'w'), ensure_ascii=False, indent=1)
+        json.dump({
+            'replaced': mapped, 'added': added, 'total': len(blocks),
+            'astatv_total': len(ast), 'widevine_excluded': len(wide_ids),
+        }, open(a.report, 'w'), ensure_ascii=False, indent=1)
     return 0
 
 

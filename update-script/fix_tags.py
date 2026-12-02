@@ -205,11 +205,15 @@ def patch(path, drop_dead=False, add_inputstream=False):
 
         # ---- P2 manifest_type mismatch ----
         low = url.split("|")[0].lower().split("?")[0]
+        # astatv menyajikan MPD di balik path .m3u8 (/api/s/<id>.m3u8), jadi
+        # akhiran URL bukan penentu. tag_dash.py sudah memverifikasi content-type;
+        # jangan buang penandanya di sini.
+        dash_behind_m3u8 = bool(re.search(r"^https?://astatv\.karaa\.web\.id/api/s/\d+\.m3u8$", low))
         keep = []
         for o in others:
             if o.startswith("#KODIPROP:inputstream.adaptive.manifest_type="):
                 mt = o.split("=", 1)[1].strip().lower()
-                if mt in ("mpd", "dash") and not low.endswith(".mpd"):
+                if mt in ("mpd", "dash") and not low.endswith(".mpd") and not dash_behind_m3u8:
                     stats["P2"] += 1
                     log.append(f"P2 baris {ln}: hapus manifest_type={mt} (URL bukan .mpd: {url[:50]})")
                     continue
