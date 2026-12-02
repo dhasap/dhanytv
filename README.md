@@ -371,6 +371,20 @@ Channel manual (yang tidak ada di source) ditambahkan di **`update-script/extra_
       </a>
     </td>
     <td align="center" width="140">
+      <a href="https://github.com/CSJ486">
+        <img src="https://github.com/CSJ486.png?size=200" width="96" alt="CSJ486"><br>
+        <sub><b>CSJ486</b></sub><br>
+        <sub>lapor bug Indosiar</sub>
+      </a>
+    </td>
+    <td align="center" width="140">
+      <a href="https://github.com/MeowLuckly">
+        <img src="https://github.com/MeowLuckly.png?size=200" width="96" alt="MeowLuckly"><br>
+        <sub><b>MeowLuckly</b></sub><br>
+        <sub>perbaiki Indosiar</sub>
+      </a>
+    </td>
+    <td align="center" width="140">
       <a href="https://github.com/dhasap/dhanytv/issues">
         <img src="https://img.shields.io/badge/+-kontributor-2b3137?style=flat-square" alt="jadilah kontributor"><br>
         <sub><b>kamu?</b></sub>

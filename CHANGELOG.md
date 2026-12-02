@@ -16,6 +16,12 @@ diperbarui otomatis.
 ## [2026-12-02] — blocklist host baru, kanal mati, label kanal
 
 ### Fixed
+- **Indosiar HD tertukar mOji** (issue #51): `extra_channels.m3u` dan
+  `protected_channels.json` masih memakai DensTV `h/h207` — id yang sama dengan
+  Moji TV — sehingga `apply_protected.py` menimpa hasil merge astatv setiap
+  build. Diganti ke `astatv /api/s/1053`; dua blok `Indosiar HD (Alt 3)` yang
+  menunjuk `h207/01.m3u8` dihapus. Perbaikan dari PR #53 (MeowLuckly), laporan
+  bug dari CSJ486.
 - **Blocklist**: regex besar di `update-script/blocklist.txt` hanya menunjuk
   host lama `astatv(-api).pages.dev`, jadi sejak migrasi ke
   `astatv.karaa.web.id` kanal mati lama tidak pernah terbuang. Ditambahkan pola
