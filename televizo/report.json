@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2541,
+  "jumlah_masuk": 2548,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2505,
+    "jumlah_keluar": 2512,
     "dibuang_drm": 32,
     "dibuang_tanpa_tvg_id": 1,
     "dibuang_duplikat": 3
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 189,
+    "jumlah_keluar": 195,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 192
+    "jumlah_kandidat_indonesia": 198
   },
   "drm_dibuang": [
     {
@@ -483,6 +483,18 @@
       ]
     },
     {
+      "nama": "AWTV (1080p) [Geo-blocked]",
+      "tvg_id": "AWTV.br@HD",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://awtv.com.br",
+        "#EXTVLCOPT:http-referer=https://awtv.com.br"
+      ]
+    },
+    {
       "nama": "Bem Mais TV (1080p)",
       "tvg_id": "BemMaisTV.br@HD",
       "alasan": [
@@ -529,10 +541,10 @@
       ]
     }
   ],
-  "jumlah_header_ditambal": 19,
+  "jumlah_header_ditambal": 20,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2540,
+    "jumlah_channel_epg": 2547,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
