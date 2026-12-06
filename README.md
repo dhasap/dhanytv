@@ -2,14 +2,14 @@
 
 # 📺 dhanytv — IPTV Indonesia Gratis · Playlist M3U & EPG XMLTV
 
-**Playlist IPTV Indonesia gratis** dengan **868 channel live TV** dari **30+ negara**, **EPG XMLTV** lengkap (21.600+ programme), dan **update otomatis tiap hari**. Siap pakai di **TiviMate, Kodi, VLC, OTT Navigator, Android TV & Smart TV**.
+**Playlist IPTV Indonesia gratis** dengan **2.600 channel live TV** dari **39 negara**, **EPG XMLTV** lengkap (30.100+ programme), dan **update otomatis tiap hari**. Siap pakai di **TiviMate, Kodi, VLC, OTT Navigator, Android TV & Smart TV**.
 
 [![Auto Update](https://img.shields.io/github/actions/workflow/status/dhasap/dhanytv/auto-update.yml?label=auto-update&logo=githubactions&logoColor=white)](https://github.com/dhasap/dhanytv/actions)
 [![Last Commit](https://img.shields.io/github/last-commit/dhasap/dhanytv?logo=git&logoColor=white)](https://github.com/dhasap/dhanytv/commits/main)
 [![Stars](https://img.shields.io/github/stars/dhasap/dhanytv?style=flat&logo=github)](https://github.com/dhasap/dhanytv/stargazers)
-[![Channels](https://img.shields.io/badge/channels-868-blue)](#-kategori-channel)
-[![OTT](https://img.shields.io/badge/OTT--friendly-792-purple)](#-link-playlist)
-[![EPG](https://img.shields.io/badge/EPG-868-channels-green)](#-epg-electronic-program-guide)
+[![Channels](https://img.shields.io/badge/channels-2.600-blue)](#-kategori-channel)
+[![OTT](https://img.shields.io/badge/OTT--friendly-2.544-purple)](#-link-playlist)
+[![EPG](https://img.shields.io/badge/EPG-2.600-channels-green)](#-epg-electronic-program-guide)
 [![Format](https://img.shields.io/badge/format-M3U%20%7C%20M3U8%20%7C%20XMLTV-orange)](#-link-playlist)
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
@@ -17,7 +17,7 @@
 
 </div>
 
-> **English:** Free Indonesia IPTV playlist — 868 M3U/M3U8 live TV channels from 27+ countries, XMLTV EPG guide, daily auto-update. Works with TiviMate, Kodi, VLC, OTT Navigator, Android TV & Smart TV.
+> **English:** Free Indonesia IPTV playlist — 2.600 M3U/M3U8 live TV channels from 39 countries, XMLTV EPG guide, daily auto-update. Works with TiviMate, Kodi, VLC, OTT Navigator, Android TV & Smart TV.
 
 ---
 
@@ -69,11 +69,11 @@ Salin salah satu link di bawah ke IPTV player kamu:
 
 | Statistik | Jumlah |
 |-----------|--------|
-| Channel playlist utama | **868** |
-| Channel OTT-friendly | **792** |
+| Channel playlist utama | **2.600** |
+| Channel OTT-friendly | **2.544** |
 | Channel varian Televizo | **805** (penuh) · **215** (Indonesia) |
-| Channel dengan EPG | **868** (semua tvg-id di playlist tercakup) |
-| Programme entries | **21.600+** |
+| Channel dengan EPG | **2.600** (semua tvg-id di playlist tercakup) |
+| Programme entries | **30.100+** |
 | Negara | **60 grup/negara** |
 | Update | **Otomatis tiap hari** |
 
@@ -157,12 +157,12 @@ Kalau kanal itu ber-DRM **ClearKey**, kuncinya sudah ditulis di baris
 
 ## 📡 EPG (Electronic Program Guide)
 
-Jadwal acara dalam format **XMLTV** supaya muncul di TiviMate, Kodi, OTT Navigator, dan player lain. **Semua 868 channel punya entri EPG** (audit otomatis memastikan tidak ada yang bolong) dengan **21.600+ programme**; channel yang belum cocok dengan sumber EPG diberi placeholder *"Jadwal belum tersedia"* agar tetap terbaca player.
+Jadwal acara dalam format **XMLTV** supaya muncul di TiviMate, Kodi, OTT Navigator, dan player lain. **Semua 2.600 channel punya entri EPG** (audit otomatis memastikan tidak ada yang bolong) dengan **30.100+ programme**; channel yang belum cocok dengan sumber EPG diberi placeholder *"Jadwal belum tersedia"* agar tetap terbaca player.
 
 | Statistik | Nilai |
 |-----------|-------|
-| Channel dengan EPG | 868 (jadwal asli + placeholder, 100% ter-cover) |
-| Programme entries | 21.600+ |
+| Channel dengan EPG | 2.600 (jadwal asli + placeholder, 100% ter-cover) |
+| Programme entries | 30.100+ |
 | File size | ~9 MB |
 | Format | XMLTV (`epg.xml`) |
 
@@ -227,13 +227,13 @@ Sedang memutar **RCTI**: player diplay HLS langsung, di bawahnya tampil jadwal
 **Sekarang / Berikutnya** dari `epg.xml`, tombol ☆ Favoritkan, dan daftar
 **Channel terkait** satu grup.
 
-![Halaman Panduan (EPG) web dhanytv — 829 channel dengan jadwal](docs/img/web-panduan.jpg)
+![Halaman Panduan (EPG) web dhanytv — 2.544 channel dengan jadwal](docs/img/web-panduan.jpg)
 
 | Fitur | Keterangan |
 |---|---|
-| Mode playlist | **OTT (kompatibel)** untuk semua player, **Lengkap** memakai `dhanytv.m3u` (868 channel, DASH/DRM via Shaka) |
+| Mode playlist | **OTT (kompatibel)** untuk semua player, **Lengkap** memakai `dhanytv.m3u` (2.600 channel, DASH/DRM via Shaka) |
 | EPG | Tab **Panduan**: jadwal per channel, progress acara, zona Asia/Jakarta |
-| Pencarian & kategori | Filter langsung dari 831 channel OTT |
+| Pencarian & kategori | Filter langsung dari 2.544 channel OTT |
 | Favorit | Simpan channel ke `localStorage`, muncul di tab **Favorit** |
 | Lanjut nonton | Riwayat tontonan terakhir di beranda |
 | PWA | Bisa di-install, shell di-cache service worker (stream tidak di-cache) |
@@ -281,8 +281,7 @@ python3 update-script/repair_playlist.py dhanytv.m3u /tmp/test.json --write --re
 python3 update-script/normalize_groups.py dhanytv.m3u --write
 ```
 
-Hasil uji terakhir (dari VPS luar Indonesia): **951 channel · 731 `ok` (77%) · 186 `geo 403` · 34 DASH/DRM**.
-186 itu geo-block ke luar Indonesia — di jaringan Indonesia main normal.
+Hasil uji terakhir (dari VPS luar Indonesia, 6 Des 2026): **2.600 channel · sampel 150 `ok` 110 (73%) · sisanya geo/DRM/upstream flap**. Kanal mati dipangkas otomatis tiap hari oleh pipeline.
 
 **Format:** `dhanytv.m3u` dan `dhanytv-ott.m3u` sama-sama playlist teks standar (`#EXTM3U`) — bisa dipakai di TiviMate, OTT Navigator, IPTV Smarters, VLC, Kodi, Televizo, XCIPTV, dan APK IPTV lain. Kalau aplikasi memaksa ekstensi `.m3u8`, cukup simpan/rename file-nya — isinya identik dan valid.
 
@@ -291,11 +290,11 @@ Hasil uji terakhir (dari VPS luar Indonesia): **951 channel · 731 `ok` (77%) ·
 ## 📁 Struktur Repo
 
 ```
-├── dhanytv.m3u                 # Playlist utama (868 channel)
-├── dhanytv-ott.m3u             # Playlist OTT-friendly (792 channel, HLS murni, DASH/DRM dibuang)
+├── dhanytv.m3u                 # Playlist utama (2.600 channel)
+├── dhanytv-ott.m3u             # Playlist OTT-friendly (2.544 channel, HLS murni, DASH/DRM dibuang)
 ├── televizo/                   # Varian khusus APK Televizo (penuh + Indonesia)
-│   ├── dhanytv-televizo.m3u8   # 805 channel, DASH non-DRM, DRM dibuang
-│   ├── dhanytv-televizo-id.m3u8# 215 channel Indonesia
+│   ├── dhanytv-televizo.m3u8   # 2.566 channel, DASH non-DRM, DRM dibuang
+│   ├── dhanytv-televizo-id.m3u8# 211 channel Indonesia
 │   └── img/                    # 6 screenshot tutorial pasang
 │   └── README.md               # Aturan format + cara pakai
 ├── update-script/popularity.json  # Tabel peringkat popularitas channel

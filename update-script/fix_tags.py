@@ -24,6 +24,45 @@ DEAD_HOSTS = {"vidio123.mikrofast.web.id", "proxy-v.rctiplus.id", "nextgenz.my.i
               "aspaltvpasti.top", "cdnbal1.indihometv.com"}
 TAG_PRIORITY = {"#EXTVLCOPT": 1, "#KODIPROP": 2, "#EXTHTTP": 3, "#EXTGRP": 4}
 
+TAG_NAMES = ("EXTM3U", "EXTINF", "EXTVLCOPT", "KODIPROP", "EXTHTTP", "EXTGRP")
+
+
+def repair_broken_tags(text):
+    """P0 perbaiki tag rusak yang lolos dari sumber.
+
+    * `# EXTINF` (spasi setelah pagar) membuat player tidak mengenali entri —
+      kanal jadi tanpa nama/EPG/logo (40 entri ketemu 2026-12-06).
+    * Atribut yang menempel ke tanda kutip sebelumnya (`"group"tvg-id=`) tidak
+      terbaca parser — beri spasi.
+    * Baris `#http://...` adalah komentar bekas penggantian sumber di tengah
+      stanza; player mengabaikannya tapi tidak ada gunanya — buang.
+    """
+    out = []
+    repaired = 0
+    for line in text.split("\n"):
+        s = line.strip()
+        m = re.match(r"^#\s+(%s)(:.*)?$" % "|".join(TAG_NAMES), s)
+        if m:
+            line = "#" + m.group(1) + (m.group(2) or "")
+            repaired += 1
+        if line.startswith("#EXTINF"):
+            # durasi hilang ('#EXTINF:- tvg-...' tanpa '-1') → kanal tanpa
+            # durasi dibuang beberapa parser (ketemu 2026-12-06, MFS Australia)
+            m2 = re.match(r"^#EXTINF:\s*-(?![0-9])(.*)$", line)
+            if m2:
+                line = "#EXTINF:-1 " + m2.group(1).lstrip()
+                repaired += 1
+            head, sep, _name = line.partition(",") if line.count(",") else (line, "", "")
+            fixed = re.sub(r'"(tvg-[a-z-]+|group-title|channel-id|logo)=', r'" \1=', head)
+            if fixed != head:
+                repaired += 1
+            line = fixed + sep + _name
+        if line.startswith("#http") or re.match(r"^#\s*[<=]", line):
+            repaired += 1
+            continue
+        out.append(line)
+    return "\n".join(out), repaired
+
 
 def split_extinf(line):
     """Return (prefix_without_name, name) using the same rule Kodi uses:
@@ -113,6 +152,7 @@ def dedupe_block_tags(text):
 
 def patch(path, drop_dead=False, add_inputstream=False):
     text = pathlib.Path(path).read_text(encoding="utf-8")
+    text, p0 = repair_broken_tags(text)
     lines = text.split("\n")
     # header line is emitted once, separately — it is not part of any stanza
     header = "#EXTM3U"
@@ -126,7 +166,9 @@ def patch(path, drop_dead=False, add_inputstream=False):
     out, log = [header, ""], []
     i = 0
     n = len(lines)
-    stats = {"P1": 0, "P2": 0, "P3": 0, "P4": 0, "P5": 0, "P6": 0}
+    stats = {"P0": p0, "P1": 0, "P2": 0, "P3": 0, "P4": 0, "P5": 0, "P6": 0}
+    if p0:
+        log.append(f"P0: {p0} tag rusak diperbaiki (spasi pagar/atribut menempel/komentar URL)")
 
     while i < n:
         # collect a stanza: tag lines until a URL line

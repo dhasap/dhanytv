@@ -1,5 +1,5 @@
 {
-  "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
+  "input": "/tmp/opencode/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
   "jumlah_masuk": 2600,
@@ -8,14 +8,14 @@
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
-    "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2565,
+    "file": "/tmp/opencode/dhanytv/televizo/dhanytv-televizo.m3u8",
+    "jumlah_keluar": 2566,
     "dibuang_drm": 32,
-    "dibuang_tanpa_tvg_id": 1,
+    "dibuang_tanpa_tvg_id": 0,
     "dibuang_duplikat": 2
   },
   "varian_indonesia": {
-    "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
+    "file": "/tmp/opencode/dhanytv/televizo/dhanytv-televizo-id.m3u8",
     "jumlah_keluar": 211,
     "filter_grup": [
       "Indonesia Channels",
@@ -251,14 +251,7 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     }
   ],
-  "tanpa_tvg_id_dibuang": [
-    {
-      "nama": "- tvg-logo=\"https://static.wikia.nocookie.net/logopedia/images/6/6c/Marriage-at-first-sight-logo-300x140.png/revision/latest?cb=20180809074751\" group-title=\"Australia\",Married At First Sight-Geo",
-      "group": "",
-      "url": "https://csm-e-nineext2au-eb.bln1.yospace.com/csm/extlive/nnaprd01,prod-fast-channels-mfs-nsa.m3u8",
-      "alasan": "tanpa tvg-id, EPG tidak bisa match"
-    }
-  ],
+  "tanpa_tvg_id_dibuang": [],
   "duplikat_dibuang": [
     {
       "nama": "Jawa Pos TV",
@@ -577,8 +570,8 @@
   ],
   "jumlah_header_ditambal": 23,
   "epg": {
-    "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2599,
+    "file": "/tmp/opencode/dhanytv/epg.xml",
+    "jumlah_channel_epg": 2600,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },

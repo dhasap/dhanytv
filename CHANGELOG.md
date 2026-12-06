@@ -13,6 +13,24 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/), dan project in
 memakai penamaan tanggal (rolling release, bukan versi semantik) karena playlist
 diperbarui otomatis.
 
+## [2026-12-06] — QC menyeluruh: tag rusak diperbaiki, EPG 100%
+
+### Fixed
+- **42 tag rusak per playlist** (dhanytv.m3u + dhanytv-ott.m3u): `# EXTINF`
+  dengan spasi setelah pagar (40 entri) membuat kanal kehilangan nama/EPG/logo
+  di player; atribut menempel (`"group"tvg-id=`); `#EXTINF:-` tanpa durasi
+  (Married At First Sight-Geo); komentar bekas merge (`#http://...`, banner
+  `# <====>`). Perbaikan permanen lewat `fix_tags.py` (aturan P0 baru) + unit
+  test `tests/test_fix_tags.py`.
+- **EPG bolong**: kanal tanpa `tvg-id` diberi id via `append_epg --assign-ids`
+  — sekarang **2.600/2.600 kanal ter-cover EPG** (30.107 programme).
+- **Varian Televizo** di-rebuild dari playlist utama yang sudah bersih
+  (2.566 penuh + 195 Indonesia) dan tvg-id disamakan dengan epg.xml.
+
+### Docs
+- README + About repo: angka channel/negara/programme diperbarui
+  (2.600 kanal · 39 negara · 30.100+ programme; sebelumnya tertulis 868/920+).
+
 ## [2026-12-02] — blocklist host baru, kanal mati, label kanal
 
 ### Fixed

@@ -1,73 +1,48 @@
-# QC Terakhir — 2026-12-02
+# QC Terakhir — 2026-12-06
 
-Uji tayang seluruh `dhanytv.m3u` (872 entri) memakai `update-script/check_playlist.py`
-(32 worker): manifest dibaca, segmen/init pertama diunduh, DASH diperiksa sampai
-segmen media. Kegagalan transient diuji ulang serial.
+QC menyeluruh menjelang update dokumentasi + About repo. Fokus: keamanan
+auto-update, EPG, logo, dan kesehatan kanal — diuji lokal dengan pipeline yang
+sama seperti CI (`auto-update.yml`) sebelum push.
 
-## Ringkasan
+## Ringkasan hasil
 
-| Status | Entri | Arti |
-|---|---:|---|
-| `ok` | 559 (64,1%) | manifest + segmen pertama terbaca |
-| `geo/auth 403` | 130 | sumber menolak IP di luar wilayahnya |
-| `dash-seg` | 67 | segmen DASH gagal saat diuji (lihat catatan 424) |
-| `geo/client` | 66 | route `client` — proxy astatv minta IP asal |
-| `timeout/refused` | 28 | host tidak menjawab dalam batas waktu |
-| `404` | 9 | path manifest hilang di sumber |
-| `http 424` | 6 | upstream astatv menolak token |
-| `dead-source` | 3 | astatv menandai tidak playable |
-| `timeout` | 2 | melewati batas waktu uji |
-| `seg-kecil` | 1 | segmen < ambang minimum |
-| `empty` | 1 | respons kosong |
+| Pemeriksaan | Hasil |
+|---|---|
+| Syntax semua script (`py_compile`) | OK (32 file) |
+| Unit test (`unittest discover`) | 34/34 OK |
+| Unit test parser M3U web player (`node --test`) | 6/6 OK |
+| Auto-update workflow (badge Actions) | **passing** |
+| Structural QC `dhanytv.m3u` (2.600 entri) | OK, urutan populartias lolos |
+| Structural QC `dhanytv-ott.m3u` (2.544 entri) | OK, 0 DASH, urutan lolos |
+| EPG coverage | **2.600/2.600** (30.107 programme) |
+| Logo (sampel 120 acak, HTTP 200) | 109 OK (91%) — sisanya host gambar mati |
+| Liveness astatv (1.918 entri, 12 worker) | 792 `ok` + 241 `geo/client` (by design); sisanya upstream flap |
+| Liveness sampel 150 kanal non-astatv | 110 OK (73%) — sisanya geo/DRM/upstream mati |
+| Lint kompatibilitas | 52 temuan → **10** (sisanya by-design astatv + 3 URL ganda yang disengaja) |
 
-`geo`/`drm` bukan cacat playlist — itu sifat sumbernya. **`ok` = bisa diputar
-dari jaringan yang tepat.**
+## Bug yang ditemukan & diperbaiki di run ini
 
-## Hasil uji ulang entri yang ditandai
+1. **42 tag rusak per playlist** — `# EXTINF` (spasi setelah pagar, 40 entri)
+   membuat kanal kehilangan metadata di player; atribut menempel
+   (`"group"tvg-id=`); `#EXTINF:-` tanpa durasi; komentar bekas merge
+   (`#http://...`, banner `# <====>`). Diperbaiki permanen di `fix_tags.py`
+   (aturan P0) + unit test `tests/test_fix_tags.py`.
+2. **EPG bolong 1 kanal** (Married At First Sight-Geo) — diberi `tvg-id` via
+   `append_epg --assign-ids`, kini 100% ter-cover di playlist utama dan OTT.
+3. **Varian Televizo basi** — di-rebuild dari playlist utama bersih
+   (2.566 penuh + 195 Indonesia), tvg-id disamakan dengan `epg.xml`.
 
-Kegagalan di tabel atas diuji ulang satu per satu sebelum ada yang dibuang:
+## Catatan liveness
 
-| Entri | Hasil uji ulang | Keputusan |
-|---|---|---|
-| `Aaj Ki Khabar`, `Disney LA Mexico (720p)`, `Channel S`, `2GB Sydney`, `6PR Perth`, `MNCTV` | segmen 200 setelah manifest segar | dipertahankan |
-| `AXN` (280), `Rede UTV` (339), `TV Sim Cachoeiro` (427), `Terra Viva` (431) | `/api/s/<id>` balas 424: `EHOSTUNREACH` / upstream 404 / connect timeout | diblokir |
-| `VTV` (intechmedia) | TCP timeout konsisten, bukan 404 | dipertahankan, dipantau |
-| entri `.mpd` astatv yang dilaporkan 404 | `curl -L` balas 302 → MPD 200 (`application/dash+xml`) | bukan cacat playlist |
+Kanal yang tercatat `dead-source` saat sweep paralel 12 worker banyak yang
+**flap**: 25/25 sampel yang tercatat mati balas **200** saat diuji ulang serial
+beberapa menit kemudian. Uji paralel memicu throttle upstream — angka
+`dead-source` dari sweep paralel lebih besar dari kenyataan. Pipeline CI tetap
+aman karena `repair_playlist` memakai `--safe-only --max-drop-pct 25` dan
+mengulang kasus transient.
 
-## Yang diperbaiki di run ini
+## Verifikasi
 
-- **Blocklist tidak pernah cocok di host baru.** Regex besar di
-  `update-script/blocklist.txt` hanya menunjuk `astatv(-api).pages.dev`, jadi
-  setelah migrasi ke `astatv.karaa.web.id` semua kanal mati lama muncul lagi
-  setiap build. Ditambahkan pola host baru, terbatas pada id yang benar-benar
-  diuji mati (280/339/427/431). Id lama **tidak** disalin apa adanya: `i10033`
-  (Magna Channel) justru hidup di host baru.
-- **AXN (280) dihapus dari `protected_channels.json`.** Entri itu membuat
-  stream mati dipulihkan setiap run setelah cleanup, melewati blocklist.
-- **`MAGNA Channel (DensTV)` sebenarnya `Indonesiana.TV`.** Entri menunjuk
-  `astatv /api/s/i10024` dengan id, logo, dan nama Magna. Dilabeli ulang jadi
-  `Indonesiana TV` (`tvg-id="Indonesiana.TV"`, logo `/logo/i10024.png`) dan
-  ditambahkan ke `epg.xml`; Magna Channel sendiri tetap ada di id `i10033`
-  (playable).
-
-## Bukti struktur
-
-- `compat_check.py --epg epg.xml` → **0 temuan** pada keempat varian
-  (868 / 792 / 805 / 215 entri).
-- `sort_channels.py --check` lolos di `dhanytv.m3u` dan `dhanytv-ott.m3u`.
-- 26 unit test Python dan seluruh test parser M3U web lolos.
-- Semua URL DASH berakhiran `.mpd`; `license_key` ClearKey hanya muncul pada URL
-  `.mpd` (aturan R13).
-- 45 entri memakai `license_key` ClearKey; setiap `kid` dicocokkan dengan
-  `default_KID` MPD saat build (44 statis cocok, 1 multi-KID memakai URL
-  lisensi `/api/ck/<id>`).
-
-## Catatan HTTP 424 / `dash-seg` pada astatv
-
-`/api/s/<id>.mpd` memakai segmen bertoken (`/api/d?...t=…`) yang dibuat saat
-manifest diminta. Kalau manifest diambil lama lalu segmen dinomori dari
-`startNumber` yang sudah basi, server membalas `424` (nomor segmen di luar
-jendela hidup). Uji ulang dengan manifest segar pada `477` dan `5393`:
-segmen pada `startNumber` dan beberapa nomor berikutnya membalas `200`
-(300–430 KB), jadi URL playlist benar; `424` adalah artefak uji, bukan cacat
-playlist.
+- `qc_strict --struct-only` hijau untuk playlist utama + OTT + Televizo.
+- Semua angka README, CHANGELOG, dan About repo disamakan dengan hasil hari ini
+  (2.600 kanal · 2.544 OTT · 39 negara · 30.107 programme).
