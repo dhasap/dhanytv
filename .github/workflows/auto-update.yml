@@ -359,6 +359,13 @@ jobs:
           echo "EPG channels: $(grep -c '<channel ' epg.xml)"
           echo "EPG programmes: $(grep -c '<programme ' epg.xml)"
 
+      - name: Buang tvg-logo yang file-nya 404 di astatv
+        timeout-minutes: 15
+        run: |
+          echo "=== Bersihkan referensi logo mati (astatv /logo/*.png yang tidak ada) ==="
+          python3 update-script/fix_astatv_logos.py dhanytv.m3u --write --report /tmp/logo_report.json
+          python3 update-script/fix_astatv_logos.py dhanytv-ott.m3u --write --report /tmp/logo_report_ott.json
+
       - name: Urutkan channel per popularitas + bangun varian Televizo
         run: |
           echo "=== Urutkan dhanytv.m3u (paling sering ditonton di atas) ==="
