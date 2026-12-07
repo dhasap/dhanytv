@@ -1,27 +1,23 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml" x-tvg-url="https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
 
 #EXTINF:-1 tvg-id="RCTI.id" tvg-logo="https://thumbor.prod.vidiocdn.com/9c-sEWp6Du7DoWDn56cjma0gMpY=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/665/337c4d.png" group-title="Indonesia Channels",RCTI (Vision+)
-http://103.165.207.108:8000/play/a00e/index.m3u8
+https://astatv.karaa.web.id/api/s/6.m3u8
 
 #EXTINF:-1 tvg-id="SCTV.id" tvg-logo="https://thumbor.prod.vidiocdn.com/kH-K9J4cROqL0TZrAyQhw7P5pBk=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/204/4e9f5c.png" group-title="Indonesia Channels",SCTV HD
-http://103.165.207.108:8000/play/a00b/index.m3u8
+https://astatv.karaa.web.id/api/s/871.m3u8
 
 #EXTINF:-1 tvg-id="Indosiar.id" tvg-logo="https://thumbor.prod.vidiocdn.com/0plBZ7Gso7gNBJxid9ksA8HMGxc=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/205/54ab19.png" group-title="Indonesia Channels",Indosiar HD
 https://astatv.karaa.web.id/api/s/1053.m3u8
 
 #EXTINF:-1 tvg-id="MNCTV.id" tvg-logo="https://thumbor.prod.vidiocdn.com/H-nyot3OCOIHY7qtKmguKyIUeBw=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/870/ca65b5.png" group-title="Indonesia Channels",MNC TV (Vision+)
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a00g/index.m3u8
+https://astatv.karaa.web.id/api/s/9.m3u8
 
 #EXTINF:-1 tvg-id="10" tvg-name="GTV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=SwkNmssWqHOJFLCr5qfYIRGh1dAHg-Oxyrla2IFb0KujDUgFZxjet1EWl_dXU469ElGPfG8QjFQExaEN_dqiWLzDjQnUIWu81wC5AGQz6RSBQPb5bBRNnCOUngvZib-_EOuRIpItWHSQSFDA21l-_Ct5Ipm543hGNN30D7N2rqi7AxkaXyQmZg4tyhB61tmiD3Kb-kwMtLcQa2_X5zZ2mE2RKuO0mmhg9MwTnQCKflA" group-title="Indonesia Channels",GTV
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a00f/index.m3u8
+https://astatv.karaa.web.id/api/s/10.m3u8
 
 #EXTINF:-1 tvg-id="ANTV.id" tvg-logo="https://thumbor.prod.vidiocdn.com/IRVkD3QGRzroJ4IZzXBpS-0MRls=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/782/e1af8b.png" group-title="Indonesia Channels",ANTV HD
-#EXTVLCOPT:http-referrer=https://www.vidio.com/
-#EXTVLCOPT:http-origin=https://www.vidio.com
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 14; Google TV Streamer Build/UTT3.240625.001.K5; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.60 Mobile Safari/537.36
-http://103.165.207.108:8000/play/a004/index.m3u8
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36
+http://103.58.160.157:8278/720-ANTV/playlist.m3u8
 
 #EXTINF:-1 tvg-id="TransTV.id" tvg-logo="https://thumbor.prod.vidiocdn.com/__j35q7LPpcS2EgkR7v8GpE4USQ=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/733/ecaa60.png" group-title="Indonesia Channels",TransTV HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36
@@ -36,16 +32,16 @@ https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_s
 #EXTINF:-1 tvg-id="tvOne.id" tvg-logo="https://thumbor.prod.vidiocdn.com/APQ6a9vXvN6lU1zjeyL15IV_AJQ=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/783/07750c.png" group-title="Indonesia Channels",TVOne HD
 #EXTVLCOPT:http-referrer=https://www.dens.tv/
 #EXTVLCOPT:http-origin=https://www.dens.tv
-#EXTVLCOPT:http-user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1
-#KODIPROP:inputstream.adaptive.stream_headers=Referer=https://www.dens.tv/|referrer=https://www.dens.tv/|Origin=https://www.dens.tv|User-Agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1|user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1
-#EXTHTTP:{"Referer":"https://www.dens.tv/","referrer":"https://www.dens.tv/","Origin":"https://www.dens.tv","User-Agent":"DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1","user-agent":"DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1"}
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36
+#KODIPROP:inputstream.adaptive.stream_headers=Referer=https://www.dens.tv/|referrer=https://www.dens.tv/|Origin=https://www.dens.tv|User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36|user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36
+#EXTHTTP:{"Referer":"https://www.dens.tv/","referrer":"https://www.dens.tv/","Origin":"https://www.dens.tv","User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36"}
 https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8
 
 #EXTINF:-1 tvg-id="MetroTV.id" tvg-logo="https://thumbor.prod.vidiocdn.com/u0aa_S_rQeujrp5eR6LwXdertrI=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/777/ea8483.png" group-title="Indonesia Channels",Metro TV HD
-http://103.165.207.108:8000/play/a00a/index.m3u8
+https://edge.medcom.id/live-edge/smil:metro.smil/playlist.m3u8
 
 #EXTINF:-1 tvg-id="NET.id" tvg-name="NET" group-title="Indonesia Channels",NET
-http://103.165.207.108:8000/play/a003/index.m3u8
+https://astatv.karaa.web.id/api/s/5486.m3u8
 
 #EXTINF:-1 tvg-id="KompasTV.id" tvg-logo="https://thumbor.prod.vidiocdn.com/Pf8yLSfHEUZeRI9tUzLDR2U8Zow=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/874/042ca3.png" group-title="Indonesia Channels",Kompas TV HD (Alt 2)
 #EXTVLCOPT:http-referrer=https://www.dens.tv/
@@ -71,7 +67,6 @@ https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8
 https://video.detik.com/livecnbc/smil:cnbctv/chunklist_w1279679883_b384000_sleng.m3u8
 
 #EXTINF:-1 tvg-id="cnn.indonesia" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Indonesia Channels",CNN Indonesia (ChannelFeed)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://www.cnnindonesia.com/
 https://live.cnnindonesia.com/livecnn/smil:cnntv/chunklist.m3u8
@@ -98,13 +93,13 @@ https://dsgtq5sngxkde.cloudfront.net/idx/index.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8
 
-#EXTINF:-1 tvg-id="auto.bein.sports.1.vision" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e5/Logo_bein_sports_1.png" group-title="Sports",beIN Sports 1 (Vision+)
+#EXTINF:-1 tvg-id="auto.bein.sports.1.vision" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e5/Logo_bein_sports_1.png" group-title="Sports",beIN Sports 1 (2)
 https://dsgtq5sngxkde.cloudfront.net/bein1/index.m3u8
 
-#EXTINF:-1 tvg-id="auto.bein.sports.2.vision" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/c9/Logo_bein_sports_2.png" group-title="Sports",beIN Sports 2 (Vision+)
+#EXTINF:-1 tvg-id="auto.bein.sports.2.vision" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/c9/Logo_bein_sports_2.png" group-title="Sports",beIN Sports 2 (2)
 https://dsgtq5sngxkde.cloudfront.net/bein2/index.m3u8
 
-#EXTINF:-1 tvg-id="auto.bein.sports.3.vision" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/c4/Logo_bein_sports_3.png" group-title="Sports",beIN Sports 3 (Vision+)
+#EXTINF:-1 tvg-id="auto.bein.sports.3.vision" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/c4/Logo_bein_sports_3.png" group-title="Sports",beIN Sports 3 (2)
 https://dsgtq5sngxkde.cloudfront.net/bein3/index.m3u8
 
 #EXTINF:-1 tvg-id="SPOTV" tvg-logo="https://www.visionplus.id/images/repository/957/49957-SNAPSHOT-l.png" group-title="Sports",SpoTV (Vision+)
@@ -155,8 +150,6 @@ https://dsgtq5sngxkde.cloudfront.net/ss1/index.m3u8
 #EXTINF:-1 group-title="Premium Movies" tvg-id="KIX.id" tvg-logo="https://static.wikia.nocookie.net/logos/images/2/21/KIX_HD.png/revision/latest?cb=20220216043203&path-prefix=vi",KIX (Vision+)
 https://dsgtq5sngxkde.cloudfront.net/kix/index.m3u8
 
-#EXTINF:-1 tvg-id="26" tvg-logo="https://www.visionplus.id/images/repository/700/700-LOGO-m.png" group-title="Local Channels",Bali TV (Vision+)
-http://103.165.207.108:8000/play/a00d/index.m3u8
 
 #EXTINF:-1 tvg-id="auto.jtv.vision" tvg-logo="https://www.visionplus.id/images/repository/856/856-LOGO-m.png" group-title="Local Channels",JTV (Vision +)
 http://122.248.43.242:1935/JTVSURABAYA/_definst_/myStream/playlist.m3u8
@@ -236,14 +229,12 @@ https://lingkartv.my.id/hls/lingkartv.m3u8
 https://astatv.karaa.web.id/api/s/65.m3u8
 
 #EXTINF:-1 tvg-id="PKTV.id@SD" tvg-logo="https://i.imgur.com/mldv8Sf.png" group-title="Indonesia Channels",PKTV (480p)
-#EXTVLCOPT:http-referrer=https://pktvkaltim.com/acara/live-content/?noamp=mobile
 https://streaming.id18.tunnel.my.id/hls/stream.m3u8
 
 #EXTINF:-1 tvg-id="i10037" tvg-name="PKTV" tvg-logo="https://astatv.karaa.web.id/logo/i10037.png" group-title="Indonesia Channels",PKTV (2)
 https://astatv.karaa.web.id/api/s/i10037.m3u8
 
 #EXTINF:-1 tvg-id="SalamTV.id@SD" tvg-logo="https://i.imgur.com/00Ifzgo.png" group-title="Indonesia Channels",Salam TV (720p)
-#EXTVLCOPT:http-referrer=salamtelevisi.com
 https://live.salamtelevisi.com/hls/0/stream.m3u8
 
 #EXTINF:-1 tvg-id="i10042" tvg-name="Salam TV" tvg-logo="https://astatv.karaa.web.id/logo/i10042.png" group-title="Indonesia Channels",Salam TV (2)
@@ -259,7 +250,6 @@ https://astatv.karaa.web.id/api/s/i10021.m3u8
 https://astatv.karaa.web.id/api/s/i10039.m3u8
 
 #EXTINF:-1 tvg-id="StaraTV.id@Jakarta" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/91/Stara_TV_Sumedang_fix.png" group-title="Indonesia Channels",Stara TV Jakarta (1080p)
-#EXTVLCOPT:http-referrer=https://jakarta.staratv.id/
 https://jakarta.staratv.id/hls/0/stream.m3u8
 
 #EXTINF:-1 tvg-id="BBCWorldNews.id" tvg-name="BBC World News" group-title="News",BBC World News
@@ -300,8 +290,7 @@ https://astatv.karaa.web.id/api/s/3016.m3u8
 https://dsgtq5sngxkde.cloudfront.net/abcaus/index.m3u8
 
 #EXTINF:-1 group-title="News" tvg-id="Euronews.id" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/EuroNews.svg/2560px-EuroNews.svg.png",Euronews (Vision+)
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01f/index.m3u8
+https://jmp2.uk/plu-61de96114757070008d33cae.m3u8
 
 #EXTINF:-1 group-title="News" tvg-id="TRT World" tvg-logo="https://static.mncnow.id/images/channel/ab7f9e6a/4023_r32.jpg",TRT World (Vision+)
 https://astatv.karaa.web.id/api/s/i10105.m3u8
@@ -312,9 +301,6 @@ https://dsgtq5sngxkde.cloudfront.net/cnbc/index.m3u8
 #EXTINF:-1 tvg-id="auto.cgtn" group-title="News",CGTN
 https://astatv.karaa.web.id/api/s/5483.m3u8
 
-#EXTINF:-1 group-title="News" tvg-id="Russia Today" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/imageCir_180x180-CL-RT_2025_10_24_15_49_57.jpg",Russia Today (Vision+)
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01c/index.m3u8
 
 #EXTINF:-1 tvg-id="AlJazeera.qa@Arabic" group-title="News" tvg-logo="https://raw.githubusercontent.com/apistech/project/refs/heads/main/logo/image_ch_aljazeera.png",Al Jazeera Arabic
 #EXTVLCOPT:http-referrer=https://www.dens.tv/
@@ -342,7 +328,7 @@ https://astatv.karaa.web.id/api/s/3017.m3u8
 #EXTINF:-1 tvg-id="bloomberg.originals" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Documentary",Bloomberg Originals (1080p)
 https://bloomberg.com/media-manifest/streams/qt.m3u8
 
-#EXTINF:-1 tvg-id="auto.fox.sports.1.alt" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FOX_Sports_logo.svg/960px-FOX_Sports_logo.svg.png" group-title="WorldCup 2026",FOX Sports 1 (Alt)
+#EXTINF:-1 tvg-id="auto.fox.sports.1.alt" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FOX_Sports_logo.svg/960px-FOX_Sports_logo.svg.png" group-title="WorldCup 2026",FOX Sports 1 (2)
 https://1nyaler.streamhostingcdn.top/stream/23/index.m3u8
 
 #EXTINF:-1 tvg-id="5396" tvg-name="DAZN Ringside" tvg-logo="https://astatv.karaa.web.id/api/lg?t=AZAdfofN2630-2LG_gXQH_yVzgCwo0jHNANg5a7Qq6nSB4nhJOwPOwPvAi_UFr5ZPD1BH4DMQa-uqH72BFIUNcszO-DoIo1--B-8q2F7VhkhVDZA-WSC10JtUHsFMka08Rdq7j5I-MFki1RHfp30TyfLhnIZzgda_pnsnAkOCNI0gAQZpJQXQNNlM0K2zRw-BhuZFECvNjCl8krQITjWm-vaivMWu9MsJYvir9_tnGQ" group-title="Sports",DAZN Ringside
@@ -377,7 +363,6 @@ https://astatv.karaa.web.id/api/s/7155.m3u8
 https://astatv.karaa.web.id/api/s/3489.m3u8
 
 #EXTINF:-1 tvg-id="amc.europe" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Premium Movies",AMC Europe
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3
 https://dokagents.site/live/amc/mono.m3u8
 
 #EXTINF:-1 tvg-id="StudioUniversal.id" tvg-logo="https://i.imgur.com/484iq4l.jpeg" group-title="Premium Movies", STUDIO UNIVERSAL (Vision+)
@@ -413,8 +398,6 @@ https://dsgtq5sngxkde.cloudfront.net/nickjr/index.m3u8
 #EXTINF:-1 tvg-id="MMoonbugKids.uk@SD" group-title="Kids" tvg-logo="https://www.visionplus.id/images/repository/909/162909-LOGO-m.png",Moonbug (Vision+)
 https://dsgtq5sngxkde.cloudfront.net/moonbug/index.m3u8
 
-#EXTINF:-1 tvg-id="NickJr.id" tvg-name="Nick Jr" group-title="Kids",Nick Jr
-http://103.165.207.108:8000/play/a00u/index.m3u8
 
 #EXTINF:-1 tvg-id="CBeebies.id" tvg-logo="https://ichef.bbci.co.uk/images/ic/1920xn/p0fpxchz.png" group-title="Kids",Cbeebies (Vision+)
 https://dsgtq5sngxkde.cloudfront.net/cbeebies/index.m3u8
@@ -431,9 +414,6 @@ https://dsgtq5sngxkde.cloudfront.net/kidstv/index.m3u8
 #EXTINF:-1 cuid="163" tvg-name="Ducktv" tvg-id="5f4fb4cf605ddf000748e16f" tvg-logo="https://github.com/eepunx/canlog/raw/refs/heads/main/Picsart_25-07-31_20-39-34-411.png" group-logo="" group-title="Kids",Duck tv
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=7617
 
-#EXTINF:-1 tvg-id="auto.cinemachi.kids" tvg-name="Cinemachi Kids" group-title="Kids",Cinemachi Kids
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a00w/index.m3u8
 
 #EXTINF:-1 tvg-id="BeJoykids.it@HD" tvg-logo="https://bejoy.kids/wp-content/uploads/2025/09/Logo_Bejoy.png" group-title="Italy",BeJoy.kids (1080p)
 https://stream.paroledivita.org/bejoy.m3u8
@@ -479,13 +459,7 @@ https://astatv.karaa.web.id/api/s/100.m3u8
 #EXTINF:-1 tvg-id="TV9Nusantara.id@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/id/e/ed/TV9_Nusantara.png" group-title="Indonesia Channels",TV9 Nusantara (720p)
 https://5bf7b725107e5.streamlock.net/tv9/tv9/playlist.m3u8
 
-#EXTINF:-1 tvg-id="auto.phoenix.chinese" tvg-name="Phoenix Chinese" group-title="International",Phoenix Chinese
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01j/index.m3u8
 
-#EXTINF:-1 tvg-id="auto.phoenix.info" tvg-name="Phoenix Info" group-title="News",Phoenix Info
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01i/index.m3u8
 
 #EXTINF:-1 tvg-id="5475" tvg-name="NHK World Premium" tvg-logo="https://astatv.karaa.web.id/logo/5475.png" group-title="Indonesia Channels",NHK World Premium
 https://astatv.karaa.web.id/api/s/5475.m3u8
@@ -512,12 +486,10 @@ https://astatv.karaa.web.id/api/s/119.m3u8
 https://dsgtq5sngxkde.cloudfront.net/tvn/index.m3u8
 
 #EXTINF:-1 tvg-id="NipponTV.jp@JOAXDTV" tvg-logo="https://i.imgur.com/IxD8V5X.png" group-title="Japan",Nippon TV
-#EXTVLCOPT:http-referrer=https://mov3.co/
 #EXTHTTP:{"Referer": "https://mov3.co/", "referrer": "https://mov3.co/"}
 https://ntv5.mov3.co/hls/ntv.m3u8
 
 #EXTINF:-1 tvg-id="TVTokyo.jp@JOTXDTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/TV_Tokyo_%28Japanese%29_2023.svg/960px-TV_Tokyo_%28Japanese%29_2023.svg.png" group-title="Japan",TV Tokyo
-#EXTVLCOPT:http-referrer=https://mov3.co/
 #EXTHTTP:{"Referer": "https://mov3.co/", "referrer": "https://mov3.co/"}
 https://tvtokyo.mov3.co/hls/tvtokyo.m3u8
 
@@ -587,9 +559,6 @@ https://live.alarabiya.net/alarabiapublish/english/playlist_dvr.m3u8
 #EXTINF:-1 tvg-id="620" tvg-name="Sky News Arabia" tvg-logo="https://astatv.karaa.web.id/api/lg?t=KVqBGZ87xopqY4hFeF84MGwTA6EJbXiRfmU3vZg2STxHsGBcIc1JkilREDMyQjYxNsgzL-tq51EWI0jIk11LNl4i5T1wYOYtRxGmh4nXLJq1x5_OsKnyk0-wOnL-cvUb7g0-NF8h_mc4CEkQ_80kLXdPK44DvNd_I9UVVvQaxvyvXuSZkw-ZCvDooMR10ud0EWk3rzxoEEXZx294vqjlEXeulFGXgQ4FGuvOQ8xVkzo" group-title="United Kingdom",Sky News Arabia
 https://astatv.karaa.web.id/api/s/620.m3u8
 
-#EXTINF:-1 tvg-id="auto.dubai.tv" tvg-name="Dubai TV" group-title="International",Dubai TV
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01r/index.m3u8
 
 #EXTINF:-1 tvg-id="AlHadath.sa@SD" tvg-logo="https://i.imgur.com/De4SEWE.png" group-title="Saudi Arabia",Al Hadath (1080p)
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-hadath/2ff87ec4c2f3ede35295a20637d9f8fd/index.m3u8
@@ -616,8 +585,7 @@ https://stream.logichost.in/NTV/live/chunklist_w833817414.m3u8
 https://astatv.karaa.web.id/api/s/653.m3u8
 
 #EXTINF:-1 tvg-id="auto.rai.italia" tvg-name="Rai Italia" group-title="International",Rai Italia
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01m/index.m3u8
+https://d3k8wzt41aflvx.cloudfront.net/RAIEU/Live.m3u8
 
 #EXTINF:-1 tvg-id="Canale7.it@SD" tvg-logo="https://canale7.tv/assets/front/img/fb_logo.jpg" group-title="Italy",Canale 7 (480p)
 http://wms.shared.streamshow.it/canale7/canale7/playlist.m3u8
@@ -703,9 +671,6 @@ https://astatv.karaa.web.id/api/s/337.m3u8
 #EXTINF:-1 tvg-id="302" tvg-name="COM Brasil" tvg-logo="https://astatv.karaa.web.id/api/lg?t=Y7MI5sAiKxw0dXYRDyFGTuZxbpIC54k3PbE8R5zIdVNuFfWSITjPRqjyivLZLZe4TbOC3b8jpBtTEmxgW3SZwr9Bh4s_5PZXdnPGVUFWQ7LEH14CyngyEAhLZOfO51D5VrcpBBBSRM6OQPIC0UJ4Bf1NbiqzuMjBb-q9soahuHa-tYciNdhwJhwXUj6f2bVfvrQMXUS1RjYMeUKwjiyPqaXxi76QZ8pGgV16QSM6cjA" group-title="Brazil",COM Brasil
 https://astatv.karaa.web.id/api/s/302.m3u8
 
-#EXTINF:-1 tvg-id="2873" tvg-name="Premiere Brazil 4" tvg-logo="https://astatv.karaa.web.id/api/lg?t=Yswg-BdC43tbTwSK8B1arf-TQWncez2s2FtVahPZs4HrISk7-44AM0RmM5Mfhl-qrNKIBCBNxpEW1dhjsOzntMG1EI5FKlBXpqAqlQL7uUvpqWjPTHy0e67cjXSRA_bWuu0KaFTQ-UVKRexBJEpBdIBWdCvtvSU7UVohZz_7zvUtx1ZLYDd4MdZep866p-EgtEaA1_3AlNt6GOR3IQ7FjBD5W0qmLEGEcIosMb20J4U" group-title="Sports",Premiere Brazil 4
-https://astatv.karaa.web.id/api/h/2873.m3u8
-
 #EXTINF:-1 tvg-id="3288" tvg-name="Telemundo" tvg-logo="https://astatv.karaa.web.id/api/lg?t=5DhJZVfqeAmrWKfiC5dQ3rI9hE3VwuiRGBwai47xqTkEfgXzp09Wd1RzI5WmPAxrrQwUI7n2Ymq1IRTDANt0nrezYx445Scx9WizUotEONu7xjj8JZ0T9744JuxKWkEeu8GDx3ZDJeEhQSz6L2vqkQ7dcWuofZblouce2qiyIS_H2DGanVqKzjWeZ1LLztg6dpJc_egk1ULNb8ZR68PfA9-TT9zhZnTuw4OUaV-wurI" group-title="Sports",Telemundo
 https://astatv.karaa.web.id/api/s/3288.m3u8
 
@@ -716,7 +681,6 @@ http://38.44.109.41:8003/play/a033/index.m3u8
 https://mdstrm.com/live-stream-playlist/60b578b060947317de7b57ac.m3u8
 
 #EXTINF:-1 tvg-id="AmericaTV.ar@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Am%C3%A9rica_TV_%28Nuevo_logo_Junio_2020%29.png/500px-Am%C3%A9rica_TV_%28Nuevo_logo_Junio_2020%29.png" group-title="Argentina",America TV (720p)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/112.0.0.0 Mobile Safari/537.36
 #EXTHTTP:{"User-Agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/112.0.0.0 Mobile Safari/537.36"}
 https://prepublish.f.qaotic.net/a07/americahls-100056/playlist_720p.m3u8
 
@@ -751,9 +715,6 @@ https://astatv.karaa.web.id/api/s/i10004.m3u8
 https://astatv.karaa.web.id/api/s/i10005.m3u8
 
 #EXTINF:-1 tvg-id="berita.satu" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Indonesia Channels",Berita Satu (DensTV)
-#EXTVLCOPT:http-referrer=https://www.dens.tv/
-#EXTVLCOPT:http-origin=https://www.dens.tv
-#EXTVLCOPT:http-user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1
 https://astatv.karaa.web.id/api/s/5474.m3u8
 
 #EXTINF:-1 tvg-id="i10010" tvg-name="BMS TV" tvg-logo="https://astatv.karaa.web.id/logo/i10010.png" group-title="Indonesia Channels",BMS TV
@@ -799,8 +760,7 @@ https://astatv.karaa.web.id/api/s/5487.m3u8
 https://astatv.karaa.web.id/api/s/5492.m3u8
 
 #EXTINF:-1 tvg-id="5493" tvg-name="FASHION TV" tvg-logo="https://astatv.karaa.web.id/logo/5493.png" group-title="Indonesia Channels",FASHION TV
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a016/index.m3u8
+http://stream.mcquack.net/287/index.m3u8
 
 #EXTINF:-1 tvg-id="5478" tvg-name="Gaming TV" tvg-logo="https://astatv.karaa.web.id/logo/5478.png" group-title="Indonesia Channels",Gaming TV
 https://astatv.karaa.web.id/api/s/5478.m3u8
@@ -817,7 +777,6 @@ https://op-flashcon-digdayahd-1.dens.tv/h/h10/01.m3u8
 https://linier-gtv.rctiplus.id/gtv-sdi-avc1_1000000=7-mp4a_96000=1.m3u8
 
 #EXTINF:-1 tvg-id="IAmChannel.id@SD" tvg-logo="https://i.imgur.com/Gg6OcGT.png" group-title="Indonesia Channels",I Am Channel (576p)
-#EXTVLCOPT:http-referrer=https://iamchannel.org/
 https://61146e7ab7a66.streamlock.net:8089/tes/1/chunklist.m3u8
 
 #EXTINF:-1 tvg-id="i10023" tvg-name="I Am Channel" tvg-logo="https://astatv.karaa.web.id/logo/i10023.png" group-title="Indonesia Channels",I Am Channel (2)
@@ -863,9 +822,9 @@ https://astatv.karaa.web.id/api/s/725.m3u8
 #EXTINF:-1 tvg-id="Moji.id" tvg-logo="https://thumbor.prod.vidiocdn.com/g7gTjD2Il1GI4DJULOZ1cv6NSj4=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/206/1823dc.png" group-title="Indonesia Channels",MOJI TV HD (Alt 3 - DensTV flashcon)
 #EXTVLCOPT:http-referrer=https://www.dens.tv/
 #EXTVLCOPT:http-origin=https://www.dens.tv
-#EXTVLCOPT:http-user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1
-#KODIPROP:inputstream.adaptive.stream_headers=Referer=https://www.dens.tv/|referrer=https://www.dens.tv/|Origin=https://www.dens.tv|User-Agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1|user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1
-#EXTHTTP:{"Referer":"https://www.dens.tv/","referrer":"https://www.dens.tv/","Origin":"https://www.dens.tv","User-Agent":"DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1","user-agent":"DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1"}
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36
+#KODIPROP:inputstream.adaptive.stream_headers=Referer=https://www.dens.tv/|referrer=https://www.dens.tv/|Origin=https://www.dens.tv|User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36|user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36
+#EXTHTTP:{"Referer":"https://www.dens.tv/","referrer":"https://www.dens.tv/","Origin":"https://www.dens.tv","User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36"}
 https://op-flashcon-digdayahd-1.dens.tv/h/h207/index.m3u8
 
 #EXTINF:-1 tvg-id="5488" tvg-name="MOVIES NEWS" tvg-logo="https://astatv.karaa.web.id/logo/5488.png" group-title="Indonesia Channels",MOVIES NEWS
@@ -877,9 +836,6 @@ https://astatv.karaa.web.id/api/s/i10035.m3u8
 #EXTINF:-1 tvg-id="724" tvg-name="Music TV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=JnHMVyxO7xyEpMYXvh23yGa4AsSczNQ2NLnsBG1kfNcgmmlLrqTv-SHFBczEFgCW9K71AwVSO3RoHn4j11QxlB94H2-q6gNz1mnZbuVQIXfwkrhRfd6yZviVngnextSlzGcEQNk342LCePxKqq75j1rptdKog19VNNou141suMQbHGFqc5g2fstvLIdD1usJMQR249-wQSwWkOOuYe5k1MFlY9KloWHRupX_q65WnqM" group-title="Indonesia Channels",Music TV
 https://astatv.karaa.web.id/api/s/724.m3u8
 
-#EXTINF:-1 tvg-id="5486" tvg-name="NET TV" tvg-logo="https://astatv.karaa.web.id/logo/5486.png" group-title="Indonesia Channels",NET TV
-https://astatv.karaa.web.id/api/s/5486.m3u8
-
 #EXTINF:-1 tvg-id="PONTV.id@SD" tvg-logo="https://i.imgur.com/P5erWzm.png" group-title="Indonesia Channels",PONTV (720p)
 http://122.248.43.242:1935/PONTV/_definst_/myStream/playlist.m3u8
 
@@ -890,14 +846,12 @@ https://astatv.karaa.web.id/api/s/i10040.m3u8
 https://astatv.karaa.web.id/api/s/i10043.m3u8
 
 #EXTINF:-1 tvg-id="SangajiTV.id@SD" tvg-logo="https://i.imgur.com/4rTNT8F.png" group-title="Indonesia Channels",Sangaji TV (720p)
-#EXTVLCOPT:http-referrer=https://sangajitv.co.id/
 https://cdn.adyadigitalteknologi.com:8090/vod/relay.m3u8
 
 #EXTINF:-1 tvg-id="SindoNewsTV.id" tvg-logo="https://nabelsakha.com/wp-content/uploads/2023/10/Sindonews.png" group-title="Indonesia Channels",SindoNews (Vision+)
 https://dsgtq5sngxkde.cloudfront.net/sindonews/index.m3u8
 
 #EXTINF:-1 tvg-id="SMTV.id@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/id/6/6e/Logo_SMTV_Sumedang.png" group-title="Indonesia Channels",SMTV (720p)
-#EXTVLCOPT:http-referrer=https://smtv.digital/
 https://e.siar.us/live/smtv.m3u8
 
 #EXTINF:-1 tvg-id="i10047" tvg-name="SMTV" tvg-logo="https://astatv.karaa.web.id/logo/i10047.png" group-title="Indonesia Channels",SMTV (2)
@@ -907,11 +861,9 @@ https://astatv.karaa.web.id/api/s/i10047.m3u8
 https://astatv.karaa.web.id/api/s/i10049.m3u8
 
 #EXTINF:-1 tvg-id="StaraTV.id@Bojonegoro" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/91/Stara_TV_Sumedang_fix.png" group-title="Indonesia Channels",Stara TV Bojonegoro (720p)
-#EXTVLCOPT:http-referrer=https://bojonegoro.staratv.id/
 https://bojonegoro.staratv.id/hls/stream.m3u8
 
 #EXTINF:-1 tvg-id="StaraTV.id@Parahyangan" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/91/Stara_TV_Sumedang_fix.png" group-title="Indonesia Channels",Stara TV Parahyangan (720p)
-#EXTVLCOPT:http-referrer=https://parahyangan.staratv.id/
 https://parahyangan.staratv.id/hls/0/stream.m3u8
 
 #EXTINF:-1 tvg-id="5480" tvg-name="Superyacht TV" tvg-logo="https://astatv.karaa.web.id/logo/5480.png" group-title="Indonesia Channels",Superyacht TV
@@ -959,7 +911,6 @@ https://ott-balancer.tvri.go.id/live/eds/Papua/hls/Papua.m3u8
 https://ott-balancer.tvri.go.id/live/eds/Riau/hls/Riau.m3u8
 
 #EXTINF:-1 tvg-id="UChannel.id@SD" tvg-logo="https://i.imgur.com/qxkb0cy.png" group-title="Indonesia Channels",U Channel
-#EXTVLCOPT:http-referrer=https://www.u-channel.tv
 https://astatv.karaa.web.id/api/s/i10056.m3u8
 
 #EXTINF:-1 tvg-id="84" tvg-name="UG.tv" tvg-logo="https://astatv.karaa.web.id/api/lg?t=FE1imtc6HMbJHbNfqam1EcdPxlj_OGbQfaOEIEJuCQ2IMPy18MSA9OY9qGukPRa-eaPUacg0dr2fxDAOA5qmvVemRK9Svh4UD0l0KHaDpahfciqYiuRbDDjNzjJQubLRD1PV3WYQjSuieTKmvgid19xpHAa__PGQQLIrD4Z_MwUsOfuvUU4WmR12QpcLuwRPn9kfEHBuvx9w5up2NQOnHAtdyc7YDFeUJg1WHacFelI" group-title="Indonesia Channels",UG.tv
@@ -1125,7 +1076,6 @@ https://astatv.karaa.web.id/api/s/7097.m3u8
 https://astatv.karaa.web.id/api/s/7098.m3u8
 
 #EXTINF:-1 tvg-id="5Sport.il@SD" tvg-logo="https://i.imgur.com/dRVsB89.png" group-title="International",5Sport (2)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36
 http://stream.mcquack.net/41/index.m3u8
 
 #EXTINF:-1 tvg-id="7100" tvg-name="5Stars" tvg-logo="" group-title="Sports",5Stars
@@ -1402,9 +1352,6 @@ https://astatv.karaa.web.id/api/s/7171.m3u8
 #EXTINF:-1 tvg-id="7172" tvg-name="Monterrico TV" tvg-logo="" group-title="Sports",Monterrico TV
 https://astatv.karaa.web.id/api/s/7172.m3u8
 
-#EXTINF:-1 tvg-id="plex.tv.MotoGP.Channel.plex" tvg-name="" tvg-logo="https://cdn.motorsport.com/images/mgl/YN1RZ4b2/s1000/motogp-logo.jpg" group-title="Sports",MotoGP Channel
-https://astatv.karaa.web.id/api/h/5370.m3u8
-
 #EXTINF:-1 tvg-id="250" tvg-name="MUTV" tvg-logo="https://astatv.karaa.web.id/api/lg?t=TFhaQlzt4RY6c5Ka6lw5f8H-sbimaHSbm9FF4iAIFgUJ2NZEPriqnBzZh9kZVpIRQdnWdH71DxrvB8PXAi2oXyOUA_XIRV9uwI57mhhqTk71rUObrfoSK7JwyZr2iKUqNELm7GuoyNp0P2gTxNFhh-CXCpFDI3F8ZnZjDG3kcKpaEYhXSSOkoLf8wNmdZncnBm_YAQe67iPktxE85tG979OIed4N3vPIIPNR-tjhhpA" group-title="Sports",MUTV
 https://astatv.karaa.web.id/api/s/250.m3u8
 
@@ -1646,9 +1593,6 @@ https://dsgtq5sngxkde.cloudfront.net/galaxyprem/index.m3u8
 https://dsgtq5sngxkde.cloudfront.net/hitsmovies/index.m3u8
 
 #EXTINF:-1 tvg-id="my.cinema.europe" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Premium Movies",My Cinema Europe (DensTV)
-#EXTVLCOPT:http-referrer=https://www.dens.tv/
-#EXTVLCOPT:http-origin=https://www.dens.tv
-#EXTVLCOPT:http-user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1
 https://astatv.karaa.web.id/api/s/i10116.m3u8
 
 #EXTINF:-1 tvg-id="Originals.id" tvg-logo="https://www.mncvision.id/userfiles/image/channel/channel_7.png" group-title="Premium Movies",ORIGINALS (Vision+)
@@ -1660,13 +1604,7 @@ https://dsgtq5sngxkde.cloudfront.net/superrix/index.m3u8
 #EXTINF:-1 tvg-id="CinemachiXtra.uk@SD" tvg-logo="https://www.mncvision.id/userfiles/image/channel/channel_6.png" group-title="Premium Movies",Uniquest (Vision+)
 https://dsgtq5sngxkde.cloudfront.net/uniques/index.m3u8
 
-#EXTINF:-1 tvg-id="auto.cinemachi.action" tvg-name="Cinemachi Action" group-title="Movies",Cinemachi Action
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a00i/index.m3u8
 
-#EXTINF:-1 tvg-id="auto.cinemachi.xtra" tvg-name="Cinemachi Xtra" group-title="Movies",Cinemachi Xtra
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a00j/index.m3u8
 
 #EXTINF:-1 tvg-id="6967" tvg-name="90's Kids" tvg-logo="https://astatv.karaa.web.id/api/lg?t=qvx7DBfhdtpZjjyLYo9HAHNxzvQOO0UryqzaRJwqVrT2NmG1sO2FxFEj4uIvUMYh5TSOb_bUfIgeY4xOeZQaMbPf9a-9dWbg3SEwRK1ukndkXZWqtCKY9agSWm15DrThbPWqaSZhcEcg9FKPMYAaZPa25J2CFH1cRhFvOASFf024IBA" group-title="Kids",90's Kids
 https://astatv.karaa.web.id/api/s/6967.m3u8
@@ -2223,9 +2161,6 @@ https://astatv.karaa.web.id/api/s/6418.m3u8
 #EXTINF:-1 tvg-id="7009" tvg-name="CBS en español" tvg-logo="https://astatv.karaa.web.id/api/lg?t=LuFd6Z9AOTw0X79sAszeaXeCyy05HLBMzOBaY2owhnqJupKBbumvaiwvWsvseo4MmS0gpwBlXFphyi7U0eqiOhwVLOUjWbbvngyBoBQfQOKJP8GNQvd2NLCB-HpE_PprHm5Cu8TNTC-gKKHbin7_Wyfd1zUc" group-title="Entertainment",CBS en español
 https://astatv.karaa.web.id/api/s/7009.m3u8
 
-#EXTINF:-1 tvg-id="auto.ccv4" tvg-name="CCV4" group-title="Entertainment",CCV4
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01k/index.m3u8
 
 #EXTINF:-1 tvg-id="6278" tvg-name="Celeb Reality" tvg-logo="https://astatv.karaa.web.id/api/lg?t=GZfY1wRGhrI5wYfOI3YFeosS2cnhiWzH7HnVD5nYTmBLDkgrY0gNAlrldmc5Pgaj6cupNtuTRV-TdxocGt1XHpauFDSiQBUW--DpGw1CzSGcXKkJskZcXTxSwDWMGuH2DPPgVyDmtQ3KXGawKn8Cv8fYlPrQ" group-title="Entertainment",Celeb Reality
 https://astatv.karaa.web.id/api/s/6278.m3u8
@@ -2236,9 +2171,6 @@ https://astatv.karaa.web.id/api/s/5684.m3u8
 #EXTINF:-1 tvg-id="6479" tvg-name="Cenando con Pablo" tvg-logo="https://astatv.karaa.web.id/api/lg?t=7W8PVYIF2k83f16lhecw6DKvoRR_7kTWuCBTCsTRs2Aya1S_hr8YXhbjAzi3akT7-a0gWFVRndAP0LGcvGpaIeVLBZ-1kdEKNJFjnvX-6nf0jWjQnMqe6--XdQGJXhMMRYj_MGnAdg93a0CGHMm4bQfdArkrQpeCZtVZaH7bQ67yqLE" group-title="Entertainment",Cenando con Pablo
 https://astatv.karaa.web.id/api/s/6479.m3u8
 
-#EXTINF:-1 tvg-id="auto.channel.v" tvg-name="Channel V" group-title="Entertainment",Channel V
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a014/index.m3u8
 
 #EXTINF:-1 tvg-id="6075" tvg-name="Chaos City" tvg-logo="https://astatv.karaa.web.id/api/lg?t=_bA54mQzSDo3oLmydBO4cKNKQEzX4kuQGqIzZsfN9Oq4Vjm_jfpc99_rvHuuslFexeihMRcmYkFoSvqUxzbMrj7_4hHB0_fBnOh3_dQQvoqtsg_GQyHUqcK-k1-4U8Oaqw8Qm2eenBrpEHO93tqf8qMEqG21" group-title="Entertainment",Chaos City
 https://astatv.karaa.web.id/api/s/6075.m3u8
@@ -2544,15 +2476,9 @@ https://astatv.karaa.web.id/api/s/6329.m3u8
 https://astatv.karaa.web.id/api/s/6301.m3u8
 
 #EXTINF:-1 tvg-id="dens.food.channel" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Entertainment",Dens Food Channel (DensTV)
-#EXTVLCOPT:http-referrer=https://www.dens.tv/
-#EXTVLCOPT:http-origin=https://www.dens.tv
-#EXTVLCOPT:http-user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1
 https://astatv.karaa.web.id/api/s/i10017.m3u8
 
 #EXTINF:-1 tvg-id="dens.life.style" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Entertainment",Dens Life & Style (DensTV)
-#EXTVLCOPT:http-referrer=https://www.dens.tv/
-#EXTVLCOPT:http-origin=https://www.dens.tv
-#EXTVLCOPT:http-user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1
 https://astatv.karaa.web.id/api/s/i10101.m3u8
 
 #EXTINF:-1 tvg-id="Dens ShowBiz" tvg-logo="https://e7.pngegg.com/pngimages/893/782/png-clipart-competitive-dance-competition-award-talent-show-award-love-television.png" group-title="Entertainment",Dens ShowBiz (DensTV)
@@ -5611,9 +5537,6 @@ https://astatv.karaa.web.id/api/s/6098.m3u8
 #EXTINF:-1 tvg-id="6318" tvg-name="Xena: Warrior Princess" tvg-logo="https://astatv.karaa.web.id/api/lg?t=I56Jhk0pexjCaSqsgsxdfEzoSLKQCAjOc6qrBtwIq2xzYWvqAMS1MdewI_LMLlD5kIs-p85ufUx_VXscQs3Cm6BFg1PQSDMqivnsMkJeu-hA6OPYGKyT_amyXJPJo05SV51wWl2AykqQXqweJKIUf8cG69vE" group-title="Entertainment",Xena: Warrior Princess
 https://astatv.karaa.web.id/api/s/6318.m3u8
 
-#EXTINF:-1 tvg-id="auto.xingkong" tvg-name="Xingkong" group-title="Entertainment",Xingkong
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a015/index.m3u8
 
 #EXTINF:-1 tvg-id="6940" tvg-name="XITE Classic Country" tvg-logo="https://astatv.karaa.web.id/api/lg?t=QCvjc9ucddrKMzxcTAswUKhJ1RW2lu_MxDJpv7k08ZaRSAgwADbey2IW_Qh8pUMqRl7KvS0QLugGAug72WLMwH-4OxCf93qnF6oecj60gamy_vCas451wtrhr7KoYcy5iFyj4meOvquzpYAs-nnrIpJfQUxG" group-title="Entertainment",XITE Classic Country
 https://astatv.karaa.web.id/api/s/6940.m3u8
@@ -5691,8 +5614,7 @@ https://astatv.karaa.web.id/api/s/6998.m3u8
 https://dsgtq5sngxkde.cloudfront.net/dwtv/index.m3u8
 
 #EXTINF:-1 tvg-id="auto.zee.news" tvg-name="Zee News" group-title="News",Zee News
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01h/index.m3u8
+https://dknttpxmr0dwf.cloudfront.net/index_57.m3u8
 
 #EXTINF:-1 tvg-id="atlas" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Documentary",Atlas (480p)
 https://cdn.whiplash.cc/whiplash-atlas/index.m3u8
@@ -5710,7 +5632,6 @@ https://astatv.karaa.web.id/api/s/6922.m3u8
 https://xykt-fix.github.io/Y77.m3u8
 
 #EXTINF:-1 tvg-id="chemodan.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Documentary",Chemodan TV (1080p)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
 http://stream.mcquack.net/399/index.m3u8
 
 #EXTINF:-1 tvg-id="china.travel" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Documentary",China Travel (1080p)
@@ -5827,8 +5748,7 @@ https://astatv.karaa.web.id/api/s/i10120.m3u8
 https://astatv.karaa.web.id/api/s/i10118.m3u8
 
 #EXTINF:-1 tvg-id="auto.cuba.vision" tvg-name="Cuba Vision" group-title="International",Cuba Vision
-#EXTVLCOPT:http-user-agent=VLC/3.0.20
-http://103.165.207.108:8000/play/a01q/index.m3u8
+http://90.183.52.46:4000/play/a04a/index.m3u8
 
 #EXTINF:-1 tvg-id="blues.tv" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Animation & Anime",Blues TV
 https://2-fss-2.streamhoster.com/pl_138/205510-3094608-1/playlist.m3u8
@@ -5972,7 +5892,6 @@ https://stream1.sersat.com/hls/garagetv.m3u8
 https://astatv.karaa.web.id/api/s/i10117.m3u8
 
 #EXTINF:-1 tvg-id="pershyi.avtomobilnyi" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Auto / Motor",Pershyi avtomobilnyi (1080p)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36
 http://stream.mcquack.net/404/index.m3u8
 
 #EXTINF:-1 tvg-id="powernation" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="Auto / Motor",PowerNation (1080p)
@@ -6036,7 +5955,6 @@ https://astatv.karaa.web.id/api/s/5727.m3u8
 https://astatv.karaa.web.id/api/s/5778.m3u8
 
 #EXTINF:-1 tvg-id="AWTV.br@HD" tvg-logo="https://i.imgur.com/2tdMyef.png" group-title="Brazil",AWTV (1080p) [Geo-blocked]
-#EXTVLCOPT:http-referrer=https://awtv.com.br
 #EXTHTTP:{"Referer": "https://awtv.com.br", "referrer": "https://awtv.com.br"}
 https://awtv.nuvemplay.live/hls/stream.m3u8
 
@@ -6044,7 +5962,6 @@ https://awtv.nuvemplay.live/hls/stream.m3u8
 https://cdn-5.nxplay.com.br/BAND_NEWS/index.m3u8
 
 #EXTINF:-1 tvg-id="BemMaisTV.br@HD" tvg-logo="https://bemmaistv.com.br/wp-content/uploads/2025/08/0LASAmOtt4-150x150.jpg" group-title="Brazil",Bem Mais TV (1080p)
-#EXTVLCOPT:http-referrer=https://bemmaistv.com.br/
 #EXTHTTP:{"Referer": "https://bemmaistv.com.br/", "referrer": "https://bemmaistv.com.br/"}
 https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8
 
@@ -6754,7 +6671,6 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/automoto/live.livx/playlist.m3u
 http://92.118.39.47:8081/bein1fr/index.m3u8
 
 #EXTINF:-1 tvg-id="BFMAlsace.fr@SD" tvg-logo="https://i.imgur.com/iRsbEpg.png" group-title="France",BFM Alsace (1080p)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36
 #EXTHTTP:{"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36"}
 https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?end=END&start=LIVE
 
@@ -6774,7 +6690,6 @@ https://dash2.antik.sk/live/test_one_plus_one_int_tizen/playlist.m3u8
 https://dash2.antik.sk/live/1plus1_marathon/playlist.m3u8
 
 #EXTINF:-1 tvg-id="1.1.ukraina" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="General",1+1 Ukraina (1080p)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://stream.mcquack.net/219/index.m3u8
 
 #EXTINF:-1 tvg-id="16tv.budapest" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="General",16tv Budapest (360p)
@@ -6790,7 +6705,6 @@ https://tv.cdn.xsg.ge/gpb-1tv/index.m3u8
 https://ms7.mx-cd.net/dtv-11/198-989148/1Twente_TV.smil/chunklist_w954512639_b4292608_slNLD.m3u8
 
 #EXTINF:-1 tvg-id="2.2" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="General",2+2 (1080p)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
 http://stream.mcquack.net/173/index.m3u8
 
 #EXTINF:-1 tvg-id="28.kanala" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="General",28 kanala
@@ -6806,7 +6720,6 @@ http://stream.mcquack.net/388/index.m3u8
 https://live-evg10.tv360.bitel.com.pe/bitel/36tvSRT/playlist.m3u8
 
 #EXTINF:-1 tvg-id="6.sotok" tvg-logo="https://i.imgur.com/o0DSsY1.png" group-title="General",6 sotok (1080p)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36
 http://stream.mcquack.net/405/index.m3u8
 
 #EXTINF:-1 tvg-id="90210.de@DACH" tvg-logo="https://images.pluto.tv/channels/65a67dd13af63d0008257f17/colorLogoPNG.png" group-title="Germany",90210
@@ -7072,7 +6985,6 @@ https://astatv.karaa.web.id/api/s/1084.m3u8
 https://astatv.karaa.web.id/api/s/1091.m3u8
 
 #EXTINF:-1 tvg-id="CGNTVJapan.jp@SD" tvg-logo="https://i.imgur.com/5LNZeVq.png" group-title="Japan",CGNTV Japan (1080p)
-#EXTVLCOPT:http-referrer=http://japan.cgntv.net/HD_player_jp.html
 #EXTHTTP:{"Referer": "http://japan.cgntv.net/HD_player_jp.html", "referrer": "http://japan.cgntv.net/HD_player_jp.html"}
 https://d2p4mrcwl6ly4.cloudfront.net/out/v1/8d50f69fdbbf411a8d302743e4263716/CGNWebLiveJP.m3u8
 
@@ -7217,7 +7129,6 @@ https://azt-oo.otteravision.com/out/v1/da53d7d388be437e92bf8f464018eb48/index.m3
 https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_014/Stream/playlist.m3u8
 
 #EXTINF:-1 tvg-id="ApprovalTV.ng@HD" tvg-logo="https://storage.approvaltv.com/2026/03/approvallogo.png" group-title="Nigeria",Approval TV (720p)
-#EXTVLCOPT:http-referrer=https://live.approvaltv.com/
 #EXTHTTP:{"Referer": "https://live.approvaltv.com/", "referrer": "https://live.approvaltv.com/"}
 https://live.approvaltv.com/approvaltv/index.m3u8
 
@@ -7345,7 +7256,6 @@ https://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8
 https://live.kwikmotion.com/sbrksajeddahradiolive/srpksajeddahradio/chunks.m3u8
 
 #EXTINF:-1 tvg-id="LBC.sa@SD" tvg-logo="https://s3.eu-central-1.amazonaws.com/rotana.website/channels/1688402500.webp" group-title="Saudi Arabia",LBC (1080p) [Geo-blocked]
-#EXTVLCOPT:http-referrer=https://rotana.net/
 https://rotana.hibridcdn.net/rotananet/lbc_net-7Y83PP5adWixDF93/playlist.m3u8
 
 #EXTINF:-1 tvg-id="MajidAlMohandis.sa@SD" tvg-logo="https://i.discogs.com/Fk9Bm8gTYJYeVXIJKX-EOGmYQ90sVQPtkIW5ZK4fydo/rs:fit/g:sm/q:90/h:372/w:412/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTE2OTY4/MzMtMTU2ODk0NjI5/MC01Njk2LmpwZWc.jpeg" group-title="Saudi Arabia",Majid Al Mohandis (1080p)
@@ -7505,7 +7415,6 @@ https://cdn-alanyatv.yayin.com.tr/alanyatv/alanyatv/playlist.m3u8
 https://saran-live.ercdn.net/babytv/index.m3u8
 
 #EXTINF:-1 tvg-id="BBCFirst.uk@Turkiye" tvg-logo="https://i.imgur.com/UBoBYUI.png" group-title="Turkey",BBC First Turkiye
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 #EXTHTTP:{"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
 http://88.212.7.14/live/bbc_first/index.m3u8
 

@@ -13,23 +13,38 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/), dan project in
 memakai penamaan tanggal (rolling release, bukan versi semantik) karena playlist
 diperbarui otomatis.
 
-## [2026-12-07] — QC menyeluruh: logo 404 dibersihkan, audit playability
+## [2026-12-07] — Perbaikan playback + EPG bolong (laporan pemutaran di TV)
 
 ### Fixed
+- **Kanal populer gagal diputar**: `protected_channels.json` mematok 24 kanal
+  (RCTI, SCTV, MNCTV, GTV, ANTV, Metro TV, NET., dll.) ke satu host mati
+  (`103.165.207.108:8000`, connection refused) sehingga `apply_protected`
+  mengembalikannya tiap hari dan mengalahkan prune CI. Entri diganti sumber
+  terverifikasi (astatv, medcom, dll.); 12 kanal tanpa sumber hidup dilepas
+  dari protected agar prune CI bekerja.
+- **EPG hilang di malam hari**: sumber EPG menulis judul slot sebagai nama
+  kanal (mis. 121 slot SCTV bertuliskan "SCTV") dan filter membuangnya —
+  jadwal jadi bolong sehingga pemain menampilkan "tidak ada teleguide" padahal
+  sumber punya datanya. Judul generik kini dilabeli ulang `Program <kanal>`
+  dengan jam tayang tetap: SCTV 19 → 138 programme (Des 6–13), ANTV 14 → 109,
+  Indosiar 18 → 116 (uji lokal).
+- **Auto-update sering tidak jalan** (cron 00:00 UTC di-skip GitHub saat jam
+  ramai): jadwal baru 2× sehari (00:00 & 12:00 UTC) + cron cadangan 00:40.
 - **130 referensi tvg-logo mati** di dhanytv.m3u, dhanytv-ott.m3u, dan varian
   Televizo (`astatv.karaa.web.id/logo/<id>.png` yang file-nya tidak ada di
-  server) dikosongkan — player kini menampilkan fallback rapi, bukan logo rusak.
+  server) dikosongkan — player menampilkan fallback rapi, bukan logo rusak.
 - Langkah pipeline baru `fix_astatv_logos.py` di auto-update: memvalidasi logo
-  host sendiri (HEAD, fallback GET) dan membersihkan yang 404 sebelum varian
-  OTT/Televizo dibangun, sehingga kebersihan terjaga permanen (+6 unit test,
-  total 40 OK).
+  host sendiri dan membersihkan yang 404 sebelum varian OTT/Televizo dibangun
+  (+10 unit test, total 44 OK).
 
 ### Investigasi (tanpa temuan cacat)
-- Semua kanal relay astatv hidup (probe berurutan); kegagalan probe paralel
-  hanyalah timeout upstream akibat beban uji, bukan kanal mati.
-- EPG tetap 100% (2.600/2.600 kanal, jadwal Des 4–13); struktur 4 playlist
-  bersih; auto-update tahan banting (safety gate lantai 600 kanal, batas turun
-  20%, validasi sumber & OTT bebas DASH).
+- Kanal relay astatv hidup (uji berurutan 29/30 sampel "mati" ternyata OK;
+  kegagalan sweep paralel hanyalah timeout upstream karena beban uji).
+- Kompatibilitas M3U dicek terhadap dokumentasi OTT Navigator/TiviMate/
+  UniPlayer: url-tvg, x-tvg-url, tvg-id/tvg-name/tvg-logo/group-title,
+  EXTVLCOPT/KODIPROP/EXTHTTP — semua sudah ada.
+- EPG tertutup 2.600/2.600 kanal; struktur 4 playlist bersih; safety gate
+  auto-update (lantai 600 kanal, batas turun 20%, OTT bebas DASH) aktif.
 
 ## [2026-12-06] — QC menyeluruh: tag rusak diperbaiki, EPG 100%
 

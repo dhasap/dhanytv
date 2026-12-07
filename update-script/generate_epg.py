@@ -475,20 +475,39 @@ def _parse_xmltv_file(path: Path) -> tuple[dict[str, ET.Element], dict[str, list
             channel_title_keys[cid] = _channel_title_keys(cid, names)
 
     filtered_bad_titles = 0
+    relabeled_generic = 0
+    # Nama tampilan per channel untuk pelabelan ulang judul generik.
+    channel_display: dict[str, str] = {}
+    for channel in root.findall("channel"):
+        cid = channel.get("id", "").strip()
+        if not cid or cid in channel_display:
+            continue
+        names = [dn.text or "" for dn in channel.findall("display-name")]
+        channel_display[cid] = next((n.strip() for n in names if n and n.strip()), cid)
+
     for programme in root.findall("programme"):
         cid = programme.get("channel", "").strip()
         if not cid:
             continue
-        # Skip programmes where title is empty/generic no-info/channel-name bad data.
         title_el = programme.find("title")
         title = title_el.text if title_el is not None else ""
         if _is_generic_bad_programme_title(title) or _is_bad_programme_title(title, cid, channel_title_keys):
-            filtered_bad_titles += 1
-            continue
+            # Judul "hanya nama kanal" (mis. 121 slot SCTV bertuliskan "SCTV")
+            # tidak dibuang: membuangnya membuat jadwal bolong sehingga pemain
+            # menampilkan "tidak ada teleguide" padahal sumber punya datanya.
+            # Beri label jujur dengan jam tayang tetap dari sumber.
+            label = channel_display.get(cid) or cid
+            if title_el is None:
+                title_el = ET.SubElement(programme, "title")
+                title_el.set("lang", "id")
+            title_el.text = f"Program {label}"
+            relabeled_generic += 1
         programmes[cid].append(programme)
 
     if filtered_bad_titles:
         print(f"INFO: filtered {filtered_bad_titles} bad programme titles from {path}")
+    if relabeled_generic:
+        print(f"INFO: relabeled {relabeled_generic} channel-name titles as 'Program <kanal>' ({path})")
     return channels, programmes, filtered_bad_titles
 
 

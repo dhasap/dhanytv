@@ -1,778 +1,662 @@
 [
- {
-  "name": "MetroTV",
-  "tvg_id": "MetroTV.id",
-  "group": "Indonesia Channels",
-  "url": "http://103.165.207.108:8000/play/a00a/index.m3u8",
-  "headers": {}
- },
- {
-  "name": "Kompas TV",
-  "tvg_id": "KompasTV.id",
-  "group": "Indonesia Channels",
-  "url": "https://op-flashcon-digdayahd-1.dens.tv/s/s104/index.m3u8",
-  "headers": {}
- },
- {
-  "name": "iNews",
-  "tvg_id": "iNews.id",
-  "group": "Indonesia Channels",
-  "url": "https://cdn.pishow.tv/ott/live/411/master.m3u8",
-  "headers": {}
- },
- {
-  "name": "RTV",
-  "tvg_id": "RTV.id",
-  "group": "Indonesia Channels",
-  "url": "https://rtvstream.rtv.co.id:4555/hls/rtv.m3u8",
-  "headers": {}
- },
- {
-  "name": "TVOne",
-  "tvg_id": "tvOne.id",
-  "group": "Indonesia Channels",
-  "url": "https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8",
-  "headers": {}
- },
- {
-  "name": "Indosiar",
-  "tvg_id": "Indosiar.id",
-  "group": "Indonesia Channels",
-  "url": "https://astatv.karaa.web.id/api/s/1053.m3u8",
-  "headers": {}
- },
- {
-  "name": "MDTV",
-  "tvg_id": "MDTV.id",
-  "group": "Indonesia Channels",
-  "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h223/02.m3u8",
-  "headers": {}
- },
- {
-  "name": "TransTV",
-  "tvg_id": "TransTV.id",
-  "group": "Indonesia Channels",
-  "url": "https://live.cnnindonesia.com/transtv/smil:transtv/chunklist_w2685575259_b744100_sleng.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-   "referrer": "https://www.cnnindonesia.com/"
+  {
+    "name": "MetroTV",
+    "tvg_id": "MetroTV.id",
+    "group": "Indonesia Channels",
+    "url": "https://edge.medcom.id/live-edge/smil:metro.smil/playlist.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Kompas TV",
+    "tvg_id": "KompasTV.id",
+    "group": "Indonesia Channels",
+    "url": "https://op-flashcon-digdayahd-1.dens.tv/s/s104/index.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "iNews",
+    "tvg_id": "iNews.id",
+    "group": "Indonesia Channels",
+    "url": "https://cdn.pishow.tv/ott/live/411/master.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "RTV",
+    "tvg_id": "RTV.id",
+    "group": "Indonesia Channels",
+    "url": "https://rtvstream.rtv.co.id:4555/hls/rtv.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "TVOne",
+    "tvg_id": "tvOne.id",
+    "group": "Indonesia Channels",
+    "url": "https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Indosiar",
+    "tvg_id": "Indosiar.id",
+    "group": "Indonesia Channels",
+    "url": "https://astatv.karaa.web.id/api/s/1053.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "MDTV",
+    "tvg_id": "MDTV.id",
+    "group": "Indonesia Channels",
+    "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h223/02.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "TransTV",
+    "tvg_id": "TransTV.id",
+    "group": "Indonesia Channels",
+    "url": "https://live.cnnindonesia.com/transtv/smil:transtv/chunklist_w2685575259_b744100_sleng.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+      "referrer": "https://www.cnnindonesia.com/"
+    }
+  },
+  {
+    "name": "Trans7",
+    "tvg_id": "Trans7.id",
+    "group": "Indonesia Channels",
+    "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_sleng.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+      "referrer": "https://www.cnnindonesia.com/"
+    }
+  },
+  {
+    "name": "CNBC Indonesia",
+    "tvg_id": "CNBCIndonesia.id",
+    "group": "News",
+    "url": "https://video.detik.com/livecnbc/smil:cnbctv/chunklist_w1279679883_b384000_sleng.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+      "referrer": "https://www.detik.com/"
+    }
+  },
+  {
+    "name": "CNN Indonesia",
+    "tvg_id": "CNNIndonesia.id",
+    "group": "News",
+    "url": "https://live.cnnindonesia.com/livecnn/smil:cnntv/chunklist.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+      "referrer": "https://www.cnnindonesia.com/"
+    }
+  },
+  {
+    "name": "DAAI TV",
+    "tvg_id": "DAAITV.id",
+    "group": "Indonesia Channels",
+    "url": "https://pull.daaiplus.com/live-DAAIPLUS/live-DAAIPLUS_HD.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Moji",
+    "tvg_id": "Moji.id",
+    "group": "Indonesia Channels",
+    "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/index.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "JAKTV",
+    "tvg_id": "JAKTV.id",
+    "group": "Indonesia Channels",
+    "url": "https://astatv.karaa.web.id/api/s/23.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "JTV",
+    "tvg_id": "JTV.id",
+    "group": "Local Channels",
+    "url": "http://122.248.43.242:1935/JTVSURABAYA/_definst_/myStream/playlist.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Jawa Pos TV",
+    "tvg_id": "JawaPosTV.id",
+    "group": "Local Channels",
+    "url": "http://122.248.43.242:1935/JAWAPOSTVJKT/_definst_/myStream/playlist.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Nickelodeon",
+    "tvg_id": "Nickelodeon.anixa",
+    "group": "Kids",
+    "url": "https://ma.anixa.tv/clips/stream/nickelodeon/playlist.php",
+    "headers": {}
+  },
+  {
+    "name": "RCTI",
+    "tvg_id": "RCTI.id",
+    "group": "Indonesia Channels",
+    "url": "https://astatv.karaa.web.id/api/s/6.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "SCTV",
+    "tvg_id": "SCTV.id",
+    "group": "Indonesia Channels",
+    "url": "https://astatv.karaa.web.id/api/s/871.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "NET",
+    "tvg_id": "NET.id",
+    "group": "Indonesia Channels",
+    "url": "https://astatv.karaa.web.id/api/s/5486.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "BBC World News",
+    "tvg_id": "BBCWorldNews.id",
+    "group": "News",
+    "url": "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
+  },
+  {
+    "name": "Surau TV",
+    "tvg_id": "SurauTV.id",
+    "group": "Religious",
+    "url": "https://surau-tv-rtmp-surautv.ltjafv.easypanel.host/hls/surautv.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "TV Mu",
+    "tvg_id": "TVMu.id",
+    "group": "Religious",
+    "url": "https://e.siar.us/live/tvmu.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Rodja TV",
+    "tvg_id": "RodjaTV.id",
+    "group": "Religious",
+    "url": "https://rodjatv.com/rodjatv/live.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Ahsan TV",
+    "tvg_id": "AhsanTV.id",
+    "group": "Religious",
+    "url": "https://5bf7b725107e5.streamlock.net/ahsantv/ahsantv/playlist.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Kilisuci TV",
+    "tvg_id": "KilisuciTV.id",
+    "group": "Local Channels",
+    "url": "https://5bf7b725107e5.streamlock.net/kstv/kstv/playlist.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Bandung TV",
+    "tvg_id": "BandungTV.id",
+    "group": "Local Channels",
+    "url": "https://astatv.karaa.web.id/api/s/156.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Kawanua TV",
+    "tvg_id": "KawanuaTV.id",
+    "group": "Local Channels",
+    "url": "http://122.248.43.242:1935/KAWANUATV/_definst_/myStream/playlist.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Madani TV",
+    "tvg_id": "MadaniTV.id",
+    "group": "Local Channels",
+    "url": "https://stream.asianastream.com/madani/madanitv.smil/playlist.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "TV9 Nusantara",
+    "tvg_id": "TV9.id",
+    "group": "Local Channels",
+    "url": "https://5bf7b725107e5.streamlock.net/tv9/tv9/playlist.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Animax",
+    "tvg_id": "Animax.id",
+    "group": "Entertainment",
+    "url": "http://125.227.210.55:3056/VideoInput/play.ts",
+    "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
+  },
+  {
+    "name": "HBO",
+    "tvg_id": "HBO.id",
+    "group": "HBO Group",
+    "url": "http://125.227.210.55:1003/VideoInput/play.ts",
+    "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
+  },
+  {
+    "name": "HBO Family",
+    "tvg_id": "HBOFamily.id",
+    "group": "HBO Group",
+    "url": "http://45.171.64.30:6060/play/a00k",
+    "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
+  },
+  {
+    "name": "HBO Cinemax",
+    "tvg_id": "HBOCinemax.id",
+    "group": "HBO Group",
+    "url": "http://125.227.210.55:1001/VideoInput/play.ts",
+    "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
+  },
+  {
+    "name": "ANTV",
+    "tvg_id": "ANTV.id",
+    "group": "Indonesia Channels",
+    "url": "http://103.58.160.157:8278/720-ANTV/playlist.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36"
+    }
+  },
+  {
+    "name": "beIN Sports Xtra",
+    "tvg_id": "beINSportsXtra.us",
+    "group": "Sports",
+    "url": "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
+  },
+  {
+    "name": "beIN Sports Xtra Español",
+    "tvg_id": "beINSportsXtraEspanol.us",
+    "group": "Sports",
+    "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
+  },
+  {
+    "name": "beIN Sports ENG 1",
+    "tvg_id": "beINSportsENG1.us",
+    "group": "Sports",
+    "url": "https://bein-xtra-bein.amagi.tv/playlistR720P.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
+  },
+  {
+    "name": "Fashion TV",
+    "tvg_id": "auto.fashion.tv",
+    "group": "Lifestyle",
+    "url": "http://stream.mcquack.net/287/index.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Rai Italia",
+    "tvg_id": "auto.rai.italia",
+    "group": "International",
+    "url": "https://d3k8wzt41aflvx.cloudfront.net/RAIEU/Live.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Euro News",
+    "tvg_id": "auto.euro.news",
+    "group": "News",
+    "url": "https://jmp2.uk/plu-61de96114757070008d33cae.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Zee News",
+    "tvg_id": "auto.zee.news",
+    "group": "News",
+    "url": "https://dknttpxmr0dwf.cloudfront.net/index_57.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "Cuba Vision",
+    "tvg_id": "auto.cuba.vision",
+    "group": "International",
+    "url": "http://90.183.52.46:4000/play/a04a/index.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "GTV",
+    "tvg_id": "GTV.id",
+    "group": "Indonesia Channels",
+    "url": "https://astatv.karaa.web.id/api/s/10.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "MNCTV",
+    "tvg_id": "MNCTV.id",
+    "group": "Indonesia Channels",
+    "url": "https://astatv.karaa.web.id/api/s/9.m3u8",
+    "headers": {}
+  },
+  {
+    "name": "beIN Sports XTRA CH1",
+    "tvg_id": "beINSportsXtraCH92",
+    "group": "Sports",
+    "url": "https://astatv.karaa.web.id/api/s/92.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "beIN Sports XTRA CH2",
+    "tvg_id": "beINSportsXtraCH5399",
+    "group": "Sports",
+    "url": "https://astatv.karaa.web.id/api/s/5399.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "beIN Sports XTRA CH3",
+    "tvg_id": "beINSportsXtraCH5428",
+    "group": "Sports",
+    "url": "https://astatv.karaa.web.id/api/s/5428.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI",
+    "tvg_id": "TVRI.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Nasional",
+    "tvg_id": "TVRI.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Aceh",
+    "tvg_id": "TVRI.Aceh.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Aceh/hls/Aceh.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Bali",
+    "tvg_id": "TVRI.Bali.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Bali/hls/Bali.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Lampung",
+    "tvg_id": "TVRI.Lampung.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Lampung/hls/Lampung.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Papua",
+    "tvg_id": "TVRI.Papua.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Papua/hls/Papua.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Bengkulu",
+    "tvg_id": "TVRI.Bengkulu.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Bengkulu/hls/Bengkulu.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Gorontalo",
+    "tvg_id": "TVRI.Gorontalo.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Gorontalo/hls/Gorontalo.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Jambi",
+    "tvg_id": "TVRI.Jambi.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Jambi/hls/Jambi.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Riau",
+    "tvg_id": "TVRI.Riau.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Riau/hls/Riau.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI World",
+    "tvg_id": "TVRI.TVRIWorld.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Ambon",
+    "tvg_id": "TVRI.Ambon.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Ambon/hls/Ambon.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Babel",
+    "tvg_id": "TVRI.Babel.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Babel/hls/Babel.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI DKI",
+    "tvg_id": "TVRI.DKI.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Jabar",
+    "tvg_id": "TVRI.Jabar.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Jabar/hls/Jabar.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Jateng",
+    "tvg_id": "TVRI.Jateng.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Jateng/hls/Jateng.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Jatim",
+    "tvg_id": "TVRI.Jatim.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Jatim/hls/Jatim.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Kalbar",
+    "tvg_id": "TVRI.Kalbar.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Kalbar/hls/Kalbar.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Kalsel",
+    "tvg_id": "TVRI.Kalsel.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Kalsel/hls/Kalsel.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Kalteng",
+    "tvg_id": "TVRI.Kalteng.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Kalteng/hls/Kalteng.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Kaltim",
+    "tvg_id": "TVRI.Kaltim.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Kaltim/hls/Kaltim.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI NTB",
+    "tvg_id": "TVRI.NTB.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/NTB/hls/NTB.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI NTT",
+    "tvg_id": "TVRI.NTT.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/NTT/hls/NTT.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Papua barat",
+    "tvg_id": "TVRI.Pabar.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Pabar/hls/Pabar.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Sulbar",
+    "tvg_id": "TVRI.Sulbar.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sulbar/hls/Sulbar.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Sulsel",
+    "tvg_id": "TVRI.Sulsel.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sulsel/hls/Sulsel.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Sulteng",
+    "tvg_id": "TVRI.Sulteng.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sulteng/hls/Sulteng.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Sultra",
+    "tvg_id": "TVRI.Sultra.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sultra/hls/Sultra.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Sulut",
+    "tvg_id": "TVRI.Sulut.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sulut/hls/Sulut.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Sumbar",
+    "tvg_id": "TVRI.Sumbar.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sumbar/hls/Sumbar.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Sumsel",
+    "tvg_id": "TVRI.Sumsel.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sumsel/hls/Sumsel.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
+  },
+  {
+    "name": "TVRI Sumut",
+    "tvg_id": "TVRI.Sumut.id",
+    "group": "TVRI",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/Sumut/hls/Sumut.m3u8",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    }
   }
- },
- {
-  "name": "Trans7",
-  "tvg_id": "Trans7.id",
-  "group": "Indonesia Channels",
-  "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_sleng.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-   "referrer": "https://www.cnnindonesia.com/"
-  }
- },
- {
-  "name": "CNBC Indonesia",
-  "tvg_id": "CNBCIndonesia.id",
-  "group": "News",
-  "url": "https://video.detik.com/livecnbc/smil:cnbctv/chunklist_w1279679883_b384000_sleng.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-   "referrer": "https://www.detik.com/"
-  }
- },
- {
-  "name": "CNN Indonesia",
-  "tvg_id": "CNNIndonesia.id",
-  "group": "News",
-  "url": "https://live.cnnindonesia.com/livecnn/smil:cnntv/chunklist.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-   "referrer": "https://www.cnnindonesia.com/"
-  }
- },
- {
-  "name": "DAAI TV",
-  "tvg_id": "DAAITV.id",
-  "group": "Indonesia Channels",
-  "url": "https://pull.daaiplus.com/live-DAAIPLUS/live-DAAIPLUS_HD.m3u8",
-  "headers": {}
- },
- {
-  "name": "Moji",
-  "tvg_id": "Moji.id",
-  "group": "Indonesia Channels",
-  "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/index.m3u8",
-  "headers": {}
- },
- {
-  "name": "JAKTV",
-  "tvg_id": "JAKTV.id",
-  "group": "Indonesia Channels",
-  "url": "https://astatv.karaa.web.id/api/s/23.m3u8",
-  "headers": {}
- },
- {
-  "name": "JTV",
-  "tvg_id": "JTV.id",
-  "group": "Local Channels",
-  "url": "http://122.248.43.242:1935/JTVSURABAYA/_definst_/myStream/playlist.m3u8",
-  "headers": {}
- },
- {
-  "name": "Jawa Pos TV",
-  "tvg_id": "JawaPosTV.id",
-  "group": "Local Channels",
-  "url": "http://122.248.43.242:1935/JAWAPOSTVJKT/_definst_/myStream/playlist.m3u8",
-  "headers": {}
- },
- {
-  "name": "Nickelodeon",
-  "tvg_id": "Nickelodeon.anixa",
-  "group": "Kids",
-  "url": "https://ma.anixa.tv/clips/stream/nickelodeon/playlist.php",
-  "headers": {}
- },
- {
-  "name": "RCTI",
-  "tvg_id": "RCTI.id",
-  "group": "Indonesia Channels",
-  "url": "http://103.165.207.108:8000/play/a00e/index.m3u8",
-  "headers": {}
- },
- {
-  "name": "SCTV",
-  "tvg_id": "SCTV.id",
-  "group": "Indonesia Channels",
-  "url": "http://103.165.207.108:8000/play/a00b/index.m3u8",
-  "headers": {}
- },
- {
-  "name": "Bali TV",
-  "tvg_id": "BaliTV.id",
-  "group": "Local Channels",
-  "url": "http://103.165.207.108:8000/play/a00d/index.m3u8",
-  "headers": {}
- },
- {
-  "name": "NET",
-  "tvg_id": "NET.id",
-  "group": "Indonesia Channels",
-  "url": "http://103.165.207.108:8000/play/a003/index.m3u8",
-  "headers": {}
- },
- {
-  "name": "Nick Jr",
-  "tvg_id": "NickJr.id",
-  "group": "Kids",
-  "url": "http://103.165.207.108:8000/play/a00u/index.m3u8",
-  "headers": {}
- },
- {
-  "name": "BBC World News",
-  "tvg_id": "BBCWorldNews.id",
-  "group": "News",
-  "url": "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-  }
- },
- {
-  "name": "Surau TV",
-  "tvg_id": "SurauTV.id",
-  "group": "Religious",
-  "url": "https://surau-tv-rtmp-surautv.ltjafv.easypanel.host/hls/surautv.m3u8",
-  "headers": {}
- },
- {
-  "name": "TV Mu",
-  "tvg_id": "TVMu.id",
-  "group": "Religious",
-  "url": "https://e.siar.us/live/tvmu.m3u8",
-  "headers": {}
- },
- {
-  "name": "Rodja TV",
-  "tvg_id": "RodjaTV.id",
-  "group": "Religious",
-  "url": "https://rodjatv.com/rodjatv/live.m3u8",
-  "headers": {}
- },
- {
-  "name": "Ahsan TV",
-  "tvg_id": "AhsanTV.id",
-  "group": "Religious",
-  "url": "https://5bf7b725107e5.streamlock.net/ahsantv/ahsantv/playlist.m3u8",
-  "headers": {}
- },
- {
-  "name": "Kilisuci TV",
-  "tvg_id": "KilisuciTV.id",
-  "group": "Local Channels",
-  "url": "https://5bf7b725107e5.streamlock.net/kstv/kstv/playlist.m3u8",
-  "headers": {}
- },
- {
-  "name": "Bandung TV",
-  "tvg_id": "BandungTV.id",
-  "group": "Local Channels",
-  "url": "https://astatv.karaa.web.id/api/s/156.m3u8",
-  "headers": {}
- },
- {
-  "name": "Kawanua TV",
-  "tvg_id": "KawanuaTV.id",
-  "group": "Local Channels",
-  "url": "http://122.248.43.242:1935/KAWANUATV/_definst_/myStream/playlist.m3u8",
-  "headers": {}
- },
- {
-  "name": "Madani TV",
-  "tvg_id": "MadaniTV.id",
-  "group": "Local Channels",
-  "url": "https://stream.asianastream.com/madani/madanitv.smil/playlist.m3u8",
-  "headers": {}
- },
- {
-  "name": "TV9 Nusantara",
-  "tvg_id": "TV9.id",
-  "group": "Local Channels",
-  "url": "https://5bf7b725107e5.streamlock.net/tv9/tv9/playlist.m3u8",
-  "headers": {}
- },
- {
-  "name": "Animax",
-  "tvg_id": "Animax.id",
-  "group": "Entertainment",
-  "url": "http://125.227.210.55:3056/VideoInput/play.ts",
-  "headers": {
-   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-  }
- },
- {
-  "name": "HBO",
-  "tvg_id": "HBO.id",
-  "group": "HBO Group",
-  "url": "http://125.227.210.55:1003/VideoInput/play.ts",
-  "headers": {
-   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-  }
- },
- {
-  "name": "HBO Family",
-  "tvg_id": "HBOFamily.id",
-  "group": "HBO Group",
-  "url": "http://45.171.64.30:6060/play/a00k",
-  "headers": {
-   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-  }
- },
- {
-  "name": "HBO Cinemax",
-  "tvg_id": "HBOCinemax.id",
-  "group": "HBO Group",
-  "url": "http://125.227.210.55:1001/VideoInput/play.ts",
-  "headers": {
-   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-  }
- },
- {
-  "name": "ANTV",
-  "tvg_id": "ANTV.id",
-  "group": "Indonesia Channels",
-  "url": "http://103.165.207.108:8000/play/a004/index.m3u8",
-  "headers": {}
- },
- {
-  "name": "beIN Sports Xtra",
-  "tvg_id": "beINSportsXtra.us",
-  "group": "Sports",
-  "url": "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-  }
- },
- {
-  "name": "beIN Sports Xtra Español",
-  "tvg_id": "beINSportsXtraEspanol.us",
-  "group": "Sports",
-  "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-  }
- },
- {
-  "name": "beIN Sports ENG 1",
-  "tvg_id": "beINSportsENG1.us",
-  "group": "Sports",
-  "url": "https://bein-xtra-bein.amagi.tv/playlistR720P.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-  }
- },
- {
-  "name": "Cinemachi Action",
-  "tvg_id": "auto.cinemachi.action",
-  "group": "Movies",
-  "url": "http://103.165.207.108:8000/play/a00i/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "Cinemachi Kids",
-  "tvg_id": "auto.cinemachi.kids",
-  "group": "Kids",
-  "url": "http://103.165.207.108:8000/play/a00w/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "Cinemachi Xtra",
-  "tvg_id": "auto.cinemachi.xtra",
-  "group": "Movies",
-  "url": "http://103.165.207.108:8000/play/a00j/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "Channel V",
-  "tvg_id": "auto.channel.v",
-  "group": "Entertainment",
-  "url": "http://103.165.207.108:8000/play/a014/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "CCV4",
-  "tvg_id": "auto.ccv4",
-  "group": "Entertainment",
-  "url": "http://103.165.207.108:8000/play/a01k/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "Fashion TV",
-  "tvg_id": "auto.fashion.tv",
-  "group": "Lifestyle",
-  "url": "http://103.165.207.108:8000/play/a016/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "Rai Italia",
-  "tvg_id": "auto.rai.italia",
-  "group": "International",
-  "url": "http://103.165.207.108:8000/play/a01m/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "Euro News",
-  "tvg_id": "auto.euro.news",
-  "group": "News",
-  "url": "http://103.165.207.108:8000/play/a01f/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "Dubai TV",
-  "tvg_id": "auto.dubai.tv",
-  "group": "International",
-  "url": "http://103.165.207.108:8000/play/a01r/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "Phoenix Chinese",
-  "tvg_id": "auto.phoenix.chinese",
-  "group": "International",
-  "url": "http://103.165.207.108:8000/play/a01j/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "Phoenix Info",
-  "tvg_id": "auto.phoenix.info",
-  "group": "News",
-  "url": "http://103.165.207.108:8000/play/a01i/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "Russia Today",
-  "tvg_id": "auto.russia.today",
-  "group": "News",
-  "url": "http://103.165.207.108:8000/play/a01c/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "Zee News",
-  "tvg_id": "auto.zee.news",
-  "group": "News",
-  "url": "http://103.165.207.108:8000/play/a01h/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "Xingkong",
-  "tvg_id": "auto.xingkong",
-  "group": "Entertainment",
-  "url": "http://103.165.207.108:8000/play/a015/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "Cuba Vision",
-  "tvg_id": "auto.cuba.vision",
-  "group": "International",
-  "url": "http://103.165.207.108:8000/play/a01q/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "GTV",
-  "tvg_id": "GTV.id",
-  "group": "Indonesia Channels",
-  "url": "http://103.165.207.108:8000/play/a00f/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "MNCTV",
-  "tvg_id": "MNCTV.id",
-  "group": "Indonesia Channels",
-  "url": "http://103.165.207.108:8000/play/a00g/index.m3u8",
-  "headers": {
-   "user-agent": "VLC/3.0.20"
-  }
- },
- {
-  "name": "beIN Sports XTRA CH1",
-  "tvg_id": "beINSportsXtraCH92",
-  "group": "Sports",
-  "url": "https://astatv.karaa.web.id/api/s/92.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "beIN Sports XTRA CH2",
-  "tvg_id": "beINSportsXtraCH5399",
-  "group": "Sports",
-  "url": "https://astatv.karaa.web.id/api/s/5399.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "beIN Sports XTRA CH3",
-  "tvg_id": "beINSportsXtraCH5428",
-  "group": "Sports",
-  "url": "https://astatv.karaa.web.id/api/s/5428.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI",
-  "tvg_id": "TVRI.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Nasional",
-  "tvg_id": "TVRI.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Aceh",
-  "tvg_id": "TVRI.Aceh.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Aceh/hls/Aceh.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Bali",
-  "tvg_id": "TVRI.Bali.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Bali/hls/Bali.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Lampung",
-  "tvg_id": "TVRI.Lampung.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Lampung/hls/Lampung.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Papua",
-  "tvg_id": "TVRI.Papua.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Papua/hls/Papua.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Bengkulu",
-  "tvg_id": "TVRI.Bengkulu.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Bengkulu/hls/Bengkulu.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Gorontalo",
-  "tvg_id": "TVRI.Gorontalo.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Gorontalo/hls/Gorontalo.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Jambi",
-  "tvg_id": "TVRI.Jambi.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Jambi/hls/Jambi.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Riau",
-  "tvg_id": "TVRI.Riau.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Riau/hls/Riau.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI World",
-  "tvg_id": "TVRI.TVRIWorld.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Ambon",
-  "tvg_id": "TVRI.Ambon.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Ambon/hls/Ambon.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Babel",
-  "tvg_id": "TVRI.Babel.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Babel/hls/Babel.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI DKI",
-  "tvg_id": "TVRI.DKI.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Jabar",
-  "tvg_id": "TVRI.Jabar.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Jabar/hls/Jabar.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Jateng",
-  "tvg_id": "TVRI.Jateng.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Jateng/hls/Jateng.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Jatim",
-  "tvg_id": "TVRI.Jatim.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Jatim/hls/Jatim.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Kalbar",
-  "tvg_id": "TVRI.Kalbar.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Kalbar/hls/Kalbar.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Kalsel",
-  "tvg_id": "TVRI.Kalsel.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Kalsel/hls/Kalsel.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Kalteng",
-  "tvg_id": "TVRI.Kalteng.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Kalteng/hls/Kalteng.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Kaltim",
-  "tvg_id": "TVRI.Kaltim.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Kaltim/hls/Kaltim.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI NTB",
-  "tvg_id": "TVRI.NTB.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/NTB/hls/NTB.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI NTT",
-  "tvg_id": "TVRI.NTT.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/NTT/hls/NTT.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Papua barat",
-  "tvg_id": "TVRI.Pabar.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Pabar/hls/Pabar.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Sulbar",
-  "tvg_id": "TVRI.Sulbar.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Sulbar/hls/Sulbar.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Sulsel",
-  "tvg_id": "TVRI.Sulsel.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Sulsel/hls/Sulsel.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Sulteng",
-  "tvg_id": "TVRI.Sulteng.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Sulteng/hls/Sulteng.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Sultra",
-  "tvg_id": "TVRI.Sultra.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Sultra/hls/Sultra.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Sulut",
-  "tvg_id": "TVRI.Sulut.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Sulut/hls/Sulut.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Sumbar",
-  "tvg_id": "TVRI.Sumbar.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Sumbar/hls/Sumbar.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Sumsel",
-  "tvg_id": "TVRI.Sumsel.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Sumsel/hls/Sumsel.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- },
- {
-  "name": "TVRI Sumut",
-  "tvg_id": "TVRI.Sumut.id",
-  "group": "TVRI",
-  "url": "https://ott-balancer.tvri.go.id/live/eds/Sumut/hls/Sumut.m3u8",
-  "headers": {
-   "user-agent": "Mozilla/5.0"
-  }
- }
 ]
