@@ -13,6 +13,24 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/), dan project in
 memakai penamaan tanggal (rolling release, bukan versi semantik) karena playlist
 diperbarui otomatis.
 
+## [2026-12-07] — QC menyeluruh: logo 404 dibersihkan, audit playability
+
+### Fixed
+- **130 referensi tvg-logo mati** di dhanytv.m3u, dhanytv-ott.m3u, dan varian
+  Televizo (`astatv.karaa.web.id/logo/<id>.png` yang file-nya tidak ada di
+  server) dikosongkan — player kini menampilkan fallback rapi, bukan logo rusak.
+- Langkah pipeline baru `fix_astatv_logos.py` di auto-update: memvalidasi logo
+  host sendiri (HEAD, fallback GET) dan membersihkan yang 404 sebelum varian
+  OTT/Televizo dibangun, sehingga kebersihan terjaga permanen (+6 unit test,
+  total 40 OK).
+
+### Investigasi (tanpa temuan cacat)
+- Semua kanal relay astatv hidup (probe berurutan); kegagalan probe paralel
+  hanyalah timeout upstream akibat beban uji, bukan kanal mati.
+- EPG tetap 100% (2.600/2.600 kanal, jadwal Des 4–13); struktur 4 playlist
+  bersih; auto-update tahan banting (safety gate lantai 600 kanal, batas turun
+  20%, validasi sumber & OTT bebas DASH).
+
 ## [2026-12-06] — QC menyeluruh: tag rusak diperbaiki, EPG 100%
 
 ### Fixed
