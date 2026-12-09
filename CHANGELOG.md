@@ -1,3 +1,9 @@
+## 2026-12-09 — ANTV via relay astatv
+
+- ANTV HD kini lewat relay astatv (id 8, sumber Akamai/Vision+ 720p) menggantikan sumber IP `103.58.160.157` yang bergantung token sesi basi; URL + user-agent mengikuti playlist asli.
+- 45+ kanal baru dari merge astatv (MD.tv, mOji, TV9 Nusantara, AXN, JTV, Celestial Movies, CNN, dll.).
+- EPG 100% ter-cover; 19 logo mati dibersihkan. Test suite 44/44 OK.
+
 ## 2026-11-27 — Harvest pengganti kanal mati
 
 - 10 kanal dipindah ke sumber baru yang lolos dekode ffmpeg: RTV, Indosiar, MDTV, KompasTV, MetroTV, TVOne, JTV, JAKTV, AXN

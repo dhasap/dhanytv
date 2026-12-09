@@ -1,26 +1,17 @@
 {
  "replaced": [
   {
-   "name": "SCTV HD",
-   "old": "http://103.165.207.108:8000/play/a00b/index.m3u8",
-   "new": "https://astatv.karaa.web.id/api/s/871.m3u8",
-   "astatv_id": "871",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
-  },
-  {
-   "name": "Indosiar HD",
-   "old": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/01.m3u8",
-   "new": "https://astatv.karaa.web.id/api/s/1053.m3u8",
-   "astatv_id": "1053",
+   "name": "TVOne HD",
+   "old": "https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8",
+   "new": "https://astatv.karaa.web.id/api/s/12.m3u8",
+   "astatv_id": "12",
    "type": "hls",
    "drm": "",
    "hls": ""
   },
   {
    "name": "Metro TV HD",
-   "old": "http://103.165.207.108:8000/play/a00a/index.m3u8",
+   "old": "https://edge.medcom.id/live-edge/smil:metro.smil/playlist.m3u8",
    "new": "https://astatv.karaa.web.id/api/s/14.m3u8",
    "astatv_id": "14",
    "type": "hls",
@@ -37,19 +28,10 @@
    "hls": ""
   },
   {
-   "name": "TVRI World",
-   "old": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8",
-   "new": "https://astatv.karaa.web.id/api/s/590.m3u8",
-   "astatv_id": "590",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
-  },
-  {
-   "name": "TV Mu",
-   "old": "https://e.siar.us/live/tvmu.m3u8",
-   "new": "https://astatv.karaa.web.id/api/s/i10054.m3u8",
-   "astatv_id": "i10054",
+   "name": "HBO",
+   "old": "http://125.227.210.55:1003/VideoInput/play.ts",
+   "new": "https://astatv.karaa.web.id/api/s/956.m3u8",
+   "astatv_id": "956",
    "type": "hls",
    "drm": "",
    "hls": ""
@@ -82,34 +64,16 @@
    "hls": ""
   },
   {
-   "name": "Russia Today (Vision+)",
-   "old": "http://103.165.207.108:8000/play/a01c/index.m3u8",
-   "new": "https://astatv.karaa.web.id/api/s/i10125.m3u8",
-   "astatv_id": "i10125",
+   "name": "MDTV HD",
+   "old": "https://op-flashcon-digdayahd-1.dens.tv/h/h223/02.m3u8",
+   "new": "https://astatv.karaa.web.id/api/s/2831.m3u8",
+   "astatv_id": "2831",
    "type": "hls",
    "drm": "",
    "hls": ""
   },
   {
-   "name": "DAAI TV",
-   "old": "https://pull.daaiplus.com/live-DAAIPLUS/live-DAAIPLUS_HD.m3u8",
-   "new": "https://astatv.karaa.web.id/api/s/i10016.m3u8",
-   "astatv_id": "i10016",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
-  },
-  {
-   "name": "FASHION TV",
-   "old": "http://103.165.207.108:8000/play/a016/index.m3u8",
-   "new": "https://astatv.karaa.web.id/api/s/5493.m3u8",
-   "astatv_id": "5493",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
-  },
-  {
-   "name": "mOji",
+   "name": "Moji",
    "old": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/index.m3u8",
    "new": "https://astatv.karaa.web.id/api/s/950.m3u8",
    "astatv_id": "950",
@@ -377,44 +341,29 @@
    "type": "hls",
    "drm": "",
    "hls": ""
+  },
+  {
+   "name": "Fashion TV",
+   "old": "http://stream.mcquack.net/287/index.m3u8",
+   "new": "https://astatv.karaa.web.id/api/s/5493.m3u8",
+   "astatv_id": "5493",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
   }
  ],
  "added": [
   {
-   "name": "Adesso TV",
-   "id": "298",
-   "group": "Brazil",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
+   "name": "VIVO D-Sports 1 AR",
+   "id": "4641",
+   "group": "Sports Channels",
+   "type": "dash",
+   "drm": "clearkey",
+   "hls": "https://astatv.karaa.web.id/api/h/4641.m3u8"
   },
   {
-   "name": "Canal 38",
-   "id": "304",
-   "group": "Brazil",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
-  },
-  {
-   "name": "Fala Litoral",
-   "id": "316",
-   "group": "Brazil",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
-  },
-  {
-   "name": "RecordTV",
-   "id": "331",
-   "group": "Brazil",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
-  },
-  {
-   "name": "Rede Mais",
-   "id": "333",
+   "name": "Rede UTV",
+   "id": "339",
    "group": "Brazil",
    "type": "hls",
    "drm": "",
@@ -429,24 +378,16 @@
    "hls": ""
   },
   {
-   "name": "TV Aldeia",
-   "id": "401",
+   "name": "Terra Viva",
+   "id": "431",
    "group": "Brazil",
    "type": "hls",
    "drm": "",
    "hls": ""
   },
   {
-   "name": "TV Guaraparí",
-   "id": "417",
-   "group": "Brazil",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
-  },
-  {
-   "name": "TV Passo Fundo",
-   "id": "424",
+   "name": "TV Sim Cachoeiro",
+   "id": "427",
    "group": "Brazil",
    "type": "hls",
    "drm": "",
@@ -461,24 +402,40 @@
    "hls": ""
   },
   {
-   "name": "MD.tv",
-   "id": "2831",
-   "group": "Indonesia Channels",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
-  },
-  {
-   "name": "MNCTV",
-   "id": "9",
-   "group": "Indonesia Channels",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
-  },
-  {
    "name": "TV9 Nusantara",
    "id": "155",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "AXN",
+   "id": "280",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "Celestial Movies",
+   "id": "795",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "DIRECTV",
+   "id": "5393",
+   "group": "Indonesia Channels",
+   "type": "dash",
+   "drm": "clearkey",
+   "hls": "https://astatv.karaa.web.id/api/h/5393.m3u8"
+  },
+  {
+   "name": "CNN",
+   "id": "26",
    "group": "Indonesia Channels",
    "type": "hls",
    "drm": "",
@@ -501,25 +458,17 @@
    "hls": ""
   },
   {
-   "name": "RTV",
-   "id": "21",
+   "name": "Nusantara TV",
+   "id": "30",
    "group": "Indonesia Channels",
    "type": "hls",
    "drm": "",
    "hls": ""
   },
   {
-   "name": "NBS",
-   "id": "120",
-   "group": "South Korea",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
-  },
-  {
-   "name": "JTV",
-   "id": "24",
-   "group": "Entertainment",
+   "name": "RTV",
+   "id": "21",
+   "group": "Indonesia Channels",
    "type": "hls",
    "drm": "",
    "hls": ""
@@ -533,65 +482,57 @@
    "hls": ""
   },
   {
-   "name": "Al Arabiya Al Hadath",
-   "id": "2709",
-   "group": "Saudi Arabia",
+   "name": "Arena Sports 2",
+   "id": "217",
+   "group": "Sports",
    "type": "hls",
    "drm": "",
    "hls": ""
   },
   {
-   "name": "Al Ekhbariya",
-   "id": "2710",
-   "group": "Saudi Arabia",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
-  },
-  {
-   "name": "Channel 8",
-   "id": "375",
-   "group": "Singapore",
-   "type": "hls",
-   "drm": "",
-   "hls": ""
-  },
-  {
-   "name": "beIN Sports AU 1 A+",
-   "id": "2972",
+   "name": "Premiere Brazil 4",
+   "id": "2873",
    "group": "Sports",
    "type": "dash",
    "drm": "clearkey",
-   "hls": "https://astatv.karaa.web.id/api/h/2972.m3u8"
+   "hls": "https://astatv.karaa.web.id/api/h/2873.m3u8"
   },
   {
-   "name": "beIN Sports AU 2 A+",
-   "id": "2939",
+   "name": "Premiere Brazil 5",
+   "id": "2874",
    "group": "Sports",
    "type": "dash",
    "drm": "clearkey",
-   "hls": "https://astatv.karaa.web.id/api/h/2939.m3u8"
+   "hls": "https://astatv.karaa.web.id/api/h/2874.m3u8"
   },
   {
-   "name": "beIN Sports AU 3 A+",
-   "id": "2940",
+   "name": "TUDN Cambiale 5",
+   "id": "584",
    "group": "Sports",
    "type": "dash",
    "drm": "clearkey",
-   "hls": "https://astatv.karaa.web.id/api/h/2940.m3u8"
+   "hls": "https://astatv.karaa.web.id/api/h/584.m3u8"
   },
   {
-   "name": "Bahrain Sports 1",
-   "id": "1129",
+   "name": "TUDN Deportes",
+   "id": "775",
    "group": "Sports",
+   "type": "dash",
+   "drm": "clearkey",
+   "hls": "https://astatv.karaa.web.id/api/h/775.m3u8"
+  },
+  {
+   "name": "DAAI TV",
+   "id": "i10016",
+   "group": "Indonesia Channels",
    "type": "hls",
    "drm": "",
    "hls": ""
   },
   {
-   "name": "Bahrain Sports 2",
-   "id": "1130",
-   "group": "Sports",
+   "name": "Duta TV",
+   "id": "i10020",
+   "group": "Indonesia Channels",
    "type": "hls",
    "drm": "",
    "hls": ""
@@ -621,15 +562,199 @@
    "hls": ""
   },
   {
+   "name": "Madu TV",
+   "id": "i10032",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "PKTV",
+   "id": "i10037",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "Radar Tasikmalaya TV",
+   "id": "i10039",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
    "name": "Surau TV",
    "id": "i10051",
    "group": "Indonesia Channels",
    "type": "hls",
    "drm": "",
    "hls": ""
+  },
+  {
+   "name": "TATV",
+   "id": "i10052",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "U Channel",
+   "id": "i10056",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "Gaming TV",
+   "id": "5478",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "DENS Play Channel",
+   "id": "5479",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "Xtrem Sports",
+   "id": "5484",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "DUNIA ANAK",
+   "id": "5487",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "MOVIES NEWS",
+   "id": "5488",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "INSERT",
+   "id": "5491",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "DUNIA LAIN",
+   "id": "5492",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "Euronews",
+   "id": "6131",
+   "group": "Germany",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "beIN Sports USA",
+   "id": "7111",
+   "group": "Sports Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "Canal+ Golf",
+   "id": "7120",
+   "group": "Sports Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "CDN Deportes",
+   "id": "7124",
+   "group": "Sports Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "Eurosport 1",
+   "id": "7136",
+   "group": "Sports Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "Eurosport 2",
+   "id": "7137",
+   "group": "Sports Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "Marquee Sports Network",
+   "id": "7169",
+   "group": "Sports Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "NFL Network",
+   "id": "7177",
+   "group": "Sports Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "Overtime",
+   "id": "7184",
+   "group": "Sports Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "Willow",
+   "id": "7229",
+   "group": "Sports Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
+  },
+  {
+   "name": "ANTV",
+   "id": "8",
+   "group": "Indonesia Channels",
+   "type": "hls",
+   "drm": "",
+   "hls": ""
   }
  ],
- "total": 891,
- "astatv_total": 310,
- "widevine_excluded": 54
+ "total": 2588,
+ "astatv_total": 2002,
+ "widevine_excluded": 51
 }

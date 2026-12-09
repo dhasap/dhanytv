@@ -1,29 +1,29 @@
 {
-  "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
+  "input": "/tmp/opencode/dhanytv-repo/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2539,
+  "jumlah_masuk": 2580,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
-    "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2502,
+    "file": "/tmp/opencode/dhanytv-repo/televizo/dhanytv-televizo.m3u8",
+    "jumlah_keluar": 2547,
     "dibuang_drm": 33,
     "dibuang_tanpa_tvg_id": 0,
-    "dibuang_duplikat": 4
+    "dibuang_duplikat": 0
   },
   "varian_indonesia": {
-    "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 188,
+    "file": "/tmp/opencode/dhanytv-repo/televizo/dhanytv-televizo-id.m3u8",
+    "jumlah_keluar": 215,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 191
+    "jumlah_kandidat_indonesia": 218
   },
   "drm_dibuang": [
     {
@@ -259,32 +259,7 @@
     }
   ],
   "tanpa_tvg_id_dibuang": [],
-  "duplikat_dibuang": [
-    {
-      "nama": "Moji TV (DensTV)",
-      "tvg_id": "auto.moji.tv",
-      "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/index.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "NET TV",
-      "tvg_id": "5486",
-      "url": "https://astatv.karaa.web.id/api/s/5486.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "Jawa Pos TV",
-      "tvg_id": "JawaPosTV.id",
-      "url": "http://122.248.43.242:1935/JAWAPOSTVJKT/_definst_/myStream/playlist.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "beIN Sports Xtra Español",
-      "tvg_id": "beINSportsXtraEspanol.us",
-      "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    }
-  ],
+  "duplikat_dibuang": [],
   "header_ditambal": [
     {
       "nama": "TVOne HD",
@@ -305,8 +280,6 @@
       "nama": "Kompas TV HD (Alt 2)",
       "tvg_id": "KompasTV.id",
       "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP",
-        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
@@ -359,8 +332,6 @@
       "nama": "Al Jazeera Arabic",
       "tvg_id": "AlJazeera.qa@Arabic",
       "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP",
-        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
@@ -408,8 +379,6 @@
       "nama": "BN Channel (DensTV)",
       "tvg_id": "BNChannel.id",
       "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP",
-        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
@@ -423,8 +392,6 @@
       "nama": "Garuda TV (Flashcon)",
       "tvg_id": "GarudaTV.id",
       "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP",
-        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
@@ -438,8 +405,6 @@
       "nama": "MAGNA Channel (DensTV)",
       "tvg_id": "MagnaChannel.id",
       "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP",
-        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
@@ -465,11 +430,22 @@
       ]
     },
     {
+      "nama": "Moji TV (DensTV)",
+      "tvg_id": "auto.moji.tv",
+      "alasan": [
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
+        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
+      ]
+    },
+    {
       "nama": "Nusantara TV (DensTV)",
       "tvg_id": "auto.nusantara.tv",
       "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP",
-        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
@@ -507,8 +483,6 @@
       "nama": "Dens ShowBiz (DensTV)",
       "tvg_id": "Dens ShowBiz",
       "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP",
-        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
@@ -587,10 +561,10 @@
       ]
     }
   ],
-  "jumlah_header_ditambal": 23,
+  "jumlah_header_ditambal": 24,
   "epg": {
-    "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2539,
+    "file": "/tmp/opencode/dhanytv-repo/epg.xml",
+    "jumlah_channel_epg": 2587,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
@@ -647,7 +621,9 @@
     "South Africa",
     "Spain",
     "Sports",
+    "Sports Channels",
     "Sweden",
+    "TV Lokal",
     "TVRI",
     "Thailand",
     "Trial Channel",
