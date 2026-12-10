@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2499,
+  "jumlah_masuk": 2527,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2462,
+    "jumlah_keluar": 2490,
     "dibuang_drm": 33,
     "dibuang_tanpa_tvg_id": 0,
     "dibuang_duplikat": 4
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 181,
+    "jumlah_keluar": 185,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 184
+    "jumlah_kandidat_indonesia": 188
   },
   "drm_dibuang": [
     {
@@ -311,7 +311,7 @@
       ]
     },
     {
-      "nama": "TVOne (Vision+)",
+      "nama": "TVOne HD",
       "tvg_id": "tvOne.id",
       "alasan": [
         "UA diambil dari KODIPROP/EXTHTTP",
@@ -319,7 +319,7 @@
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
         "#EXTVLCOPT:http-referer=https://www.dens.tv/",
         "#EXTVLCOPT:http-origin=https://www.dens.tv"
@@ -362,6 +362,21 @@
         "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.cnnindonesia.com/",
         "#EXTVLCOPT:http-referer=https://www.cnnindonesia.com/"
+      ]
+    },
+    {
+      "nama": "Channel Jowo (DensTV)",
+      "tvg_id": "Channel Jowo",
+      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
+        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
@@ -459,7 +474,7 @@
       ]
     },
     {
-      "nama": "MDTV (DensTV)",
+      "nama": "MDTV HD",
       "tvg_id": "MDTV.id",
       "alasan": [
         "UA diambil dari KODIPROP/EXTHTTP",
@@ -467,7 +482,7 @@
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
         "#EXTVLCOPT:http-referer=https://www.dens.tv/",
         "#EXTVLCOPT:http-origin=https://www.dens.tv"
@@ -572,10 +587,10 @@
       ]
     }
   ],
-  "jumlah_header_ditambal": 22,
+  "jumlah_header_ditambal": 23,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2499,
+    "jumlah_channel_epg": 2527,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
