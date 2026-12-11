@@ -2,14 +2,14 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2537,
+  "jumlah_masuk": 2541,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2500,
+    "jumlah_keluar": 2504,
     "dibuang_drm": 33,
     "dibuang_tanpa_tvg_id": 0,
     "dibuang_duplikat": 4
@@ -311,7 +311,7 @@
       ]
     },
     {
-      "nama": "TVOne HD",
+      "nama": "TVOne (Vision+)",
       "tvg_id": "tvOne.id",
       "alasan": [
         "UA diambil dari KODIPROP/EXTHTTP",
@@ -319,7 +319,7 @@
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
         "#EXTVLCOPT:http-referer=https://www.dens.tv/",
         "#EXTVLCOPT:http-origin=https://www.dens.tv"
@@ -590,7 +590,7 @@
   "jumlah_header_ditambal": 23,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2537,
+    "jumlah_channel_epg": 2541,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
@@ -630,6 +630,7 @@
     "Local Channels",
     "Malaysia",
     "Mexico",
+    "Moslem Channel",
     "Music",
     "News",
     "News Channel",
