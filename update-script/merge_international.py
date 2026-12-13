@@ -49,6 +49,8 @@ TARGET_COUNTRIES = [
 
 IPTV_ORG_BASE = "https://iptv-org.github.io/iptv/countries"
 RE_ATTR = re.compile(r'([A-Za-z0-9_-]+)="([^"]*)"')
+# Option lines that belong to one entry (between #EXTINF and its URL).
+PROP_PREFIXES = ("#EXTVLCOPT", "#KODIPROP", "#EXTHTTP", "#EXTGRP")
 
 
 def download_playlist(country_code: str) -> list[str]:
@@ -78,18 +80,24 @@ def parse_m3u(lines: list[str]) -> list[dict]:
         if line.startswith("#EXTINF"):
             attrs = dict(RE_ATTR.findall(line))
             name = line.rsplit(",", 1)[-1].strip() if "," in line else "Channel"
-            # Get URL (next non-comment, non-empty line)
+            # Get URL: first non-comment, non-empty line before the next
+            # #EXTINF (any scheme). Option lines in between are kept as props;
+            # no fixed look-ahead, so entries with many options are not lost
+            # and a URL-less entry never steals the next channel's URL.
             url = ""
             props = []
-            for j in range(i + 1, min(i + 5, len(lines))):
+            j = i + 1
+            while j < len(lines):
                 next_line = lines[j].strip()
-                if next_line.startswith("#EXTVLCOPT") or next_line.startswith("#KODIPROP"):
-                    props.append(next_line)
-                elif next_line.startswith("http") and not next_line.startswith("#"):
-                    url = next_line
+                if next_line.startswith("#EXTINF"):
                     break
-                elif next_line == "":
-                    continue
+                if next_line.startswith(PROP_PREFIXES):
+                    props.append(next_line)
+                elif next_line and not next_line.startswith("#"):
+                    url = next_line
+                    j += 1
+                    break
+                j += 1
             if url:
                 channels.append({
                     "extinf": line,
@@ -100,6 +108,8 @@ def parse_m3u(lines: list[str]) -> list[dict]:
                     "tvg_logo": attrs.get("tvg-logo", ""),
                     "name": name,
                 })
+            i = j
+            continue
         i += 1
     return channels
 
@@ -192,11 +202,10 @@ def format_group_entry(channel: dict, group_name: str) -> str:
     # Remove quality suffix like (1080p), (720p) from display name for cleaner look
     # Actually keep it — it's useful info
 
-    lines = []
-    # Add props
-    for prop in channel["props"]:
-        lines.append(prop)
-    lines.append(extinf)
+    # Canonical order: #EXTINF -> options -> URL (options above #EXTINF are
+    # read by some players as belonging to the previous channel).
+    lines = [extinf]
+    lines.extend(channel["props"])
     lines.append(channel["url"])
     return "\n".join(lines)
 
@@ -212,17 +221,6 @@ def merge_international(m3u_path: Path, output_path: Path | None = None) -> dict
 
     # Read existing content
     existing_content = m3u_path.read_text(encoding="utf-8", errors="replace")
-
-    # Find insertion point (before the last line or after Internet Radio)
-    lines = existing_content.rstrip().split("\n")
-
-    # Find the last section divider or end
-    insert_idx = len(lines)
-    for i in range(len(lines) - 1, -1, -1):
-        if lines[i].strip().startswith("# <") or lines[i].strip() == "":
-            insert_idx = i
-        else:
-            break
 
     new_entries = []
     stats = {}
@@ -260,16 +258,7 @@ def merge_international(m3u_path: Path, output_path: Path | None = None) -> dict
         print("No new channels to add.")
         return {"total_added": 0, "by_country": stats}
 
-    # Insert new entries
-    # Add section divider
-    divider = "\n# <============================================================== International Channels ==================================================>\n"
-    lines.insert(insert_idx, divider)
-
-    for i, entry in enumerate(new_entries):
-        for j, line in enumerate(entry.split("\n")):
-            lines.insert(insert_idx + 1 + i * 4 + j, line)  # Approximate spacing
-
-    # Actually, let's just append to the end (simpler, less error-prone)
+    # Append new entries to the end (simpler, less error-prone)
     output_lines = existing_content.rstrip().split("\n")
 
     # Add blank line + divider

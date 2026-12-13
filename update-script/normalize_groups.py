@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """normalize_groups.py — rapikan nama grup playlist dhanytv.
 
-- Gabungkan grup duplikat/sinonim (Sports Channels + Sports Indo -> Sports, dst).
+- Gabungkan grup duplikat/sinonim (Sports Channels + Sport -> Sports, dst).
 - Buang grup sampah (shortener seperti "1 bit.ly", "Sports Indo").
 - Buang entri yang URL-nya shortener (bit.ly, s.id, tinyurl, dll).
 
@@ -21,7 +21,7 @@ from collections import Counter
 GROUP_MAP = {
     # olahraga
     "Sports Channels": "Sports",
-    "Sports Indo": "Sports",
+    # "Sports Indo" sengaja TIDAK dipetakan: grup itu dibuang (DROP_GROUPS_DEFAULT).
     "Sport": "Sports",
     # berita
     "News Channels": "News",
@@ -84,31 +84,66 @@ def is_junk_group(name: str, extra_drop: set[str]) -> bool:
 
 
 def split_blocks(text: str) -> list[str]:
-    """Pisahkan playlist menjadi blok: komentar/EXTINF + URL + baris kosong."""
-    lines = text.splitlines()
+    """Pisahkan playlist menjadi blok: direktif di ATAS #EXTINF + EXTINF + URL.
+
+    Baris komentar/#EXTVLCOPT/#KODIPROP yang muncul SESUDAH URL dan sebelum
+    #EXTINF berikutnya milik entri BERIKUTNYA (format Kodi menaruh direktif di
+    atas #EXTINF) — sama seperti repair_playlist.split_blocks. Dulu baris itu
+    hilang (sebelum entri pertama) atau menempel ke blok sebelumnya dan ikut
+    terbuang bila blok itu dibuang.
+    """
     blocks: list[list[str]] = []
     cur: list[str] = []
-    for line in lines:
-        if line.startswith("#EXTINF"):
+    lead: list[str] = []
+    for line in text.splitlines():
+        s = line.rstrip()
+        if s.startswith("#EXTM3U"):
+            continue
+        if s.startswith("#EXTINF"):
             if cur:
                 blocks.append(cur)
-            cur = [line]
-        elif cur:
-            cur.append(line)
+            cur = lead + [s]
+            lead = []
+        elif not s.strip():
+            continue
+        elif not s.startswith("#") and cur:
+            # URL (termasuk URL cadangan) milik entri yang sedang dibuka
+            cur.append(s)
+        elif cur and not lead and not any(l.strip() and not l.startswith("#") for l in cur):
+            # direktif sesudah #EXTINF, sebelum URL
+            cur.append(s)
+        else:
+            lead.append(s)
     if cur:
-        blocks.append(cur)
+        # sisa baris di akhir file tetap ikut blok terakhir
+        blocks.append(cur + lead)
+    elif lead:
+        blocks.append(lead)
     return ["\n".join(b) for b in blocks]
 
 
+def _extinf_line(block: str) -> str:
+    for line in block.splitlines():
+        if line.startswith("#EXTINF"):
+            return line
+    return block.splitlines()[0] if block else ""
+
+
 def normalize(text: str, extra_drop: set[str]) -> tuple[str, Counter, Counter, list[str]]:
+    # Pertahankan header asli (url-tvg, x-tvg-url, dst), bukan "#EXTM3U" polos.
     header = "#EXTM3U"
+    for line in text.splitlines():
+        if line.startswith("#EXTM3U"):
+            header = line.rstrip()
+            break
     stat_map: Counter = Counter()
     stat_drop: Counter = Counter()
     dropped: list[str] = []
 
     out_blocks: list[str] = []
     for block in split_blocks(text):
-        m = GROUPS_RE.search(block)
+        extinf = _extinf_line(block)
+        m = GROUPS_RE.search(extinf)
         group = m.group(1) if m else ""
         url = ""
         for line in block.splitlines():
@@ -119,17 +154,18 @@ def normalize(text: str, extra_drop: set[str]) -> tuple[str, Counter, Counter, l
 
         if is_junk_group(group, extra_drop):
             stat_drop[f"grup sampah: {group}"] += 1
-            dropped.append(block.splitlines()[0][:110])
+            dropped.append(extinf[:110])
             continue
         if url and SHORTENER_RE.match(url):
             stat_drop["url shortener"] += 1
-            dropped.append(block.splitlines()[0][:110])
+            dropped.append(extinf[:110])
             continue
 
         new_group = GROUP_MAP.get(group, group)
         if new_group != group:
             stat_map[f"{group} -> {new_group}"] += 1
-            block = block.replace(f'group-title="{group}"', f'group-title="{new_group}"', 1)
+            new_extinf = extinf.replace(f'group-title="{group}"', f'group-title="{new_group}"', 1)
+            block = block.replace(extinf, new_extinf, 1)
         out_blocks.append(block.strip("\n"))
 
     body = "\n\n".join(out_blocks)

@@ -266,6 +266,9 @@ def get_epg_id(name: str) -> str | None:
     return None
 
 
+_OPTION_PREFIXES = ("#EXTVLCOPT", "#KODIPROP", "#EXTHTTP", "#EXTGRP")
+
+
 def _is_trace_url(url: str) -> bool:
     low = url.lower()
     return any(pat in low for pat in SOURCE_TRACES)
@@ -1397,6 +1400,11 @@ def merge(
 
     # Phase 1: Line-by-line sanitization
     output: list[str] = []
+    # EXTINF + option lines pulled back from output because their URL was a
+    # trace URL. Restored only if a non-trace backup URL follows directly
+    # (same channel, multi-URL block); otherwise discarded so the orphaned
+    # EXTINF/props are not attached to the NEXT channel downstream.
+    held_block: list[str] = []
     for raw_line in lines:
         raw = raw_line.rstrip("\n")
         raw = _RE_FIREFOX_UA_TYPO.sub(r"Firefox/\1", raw)
@@ -1405,10 +1413,25 @@ def merge(
         if raw.startswith("#EXTM3U"):
             continue
 
-        # Skip source trace URLs
+        # Skip source trace URLs -- together with the EXTINF/props that own them
         if raw.startswith("http") and any(pat in raw.lower() for pat in traces):
             stats["trace_removed"] += 1
+            k = len(output)
+            while k > 0 and output[k - 1].startswith(_OPTION_PREFIXES):
+                k -= 1
+            if k > 0 and output[k - 1].startswith("#EXTINF"):
+                k -= 1
+                while k > 0 and output[k - 1].startswith(_OPTION_PREFIXES):
+                    k -= 1
+                held_block = output[k:]
+                del output[k:]
             continue
+
+        if held_block and raw.strip():
+            if raw.startswith("http"):
+                # Backup URL of the same channel: keep the channel.
+                output.extend(held_block)
+            held_block = []
 
         # Fix dens.tv URLs
         if raw.startswith("http") and "dens.tv" in raw:

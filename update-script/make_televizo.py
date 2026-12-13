@@ -362,8 +362,8 @@ def render_entry(entry: Entry, extra_lines: List[str]) -> str:
             continue
         if upper.startswith(("#EXTGRP:",)) and entry.group:
             continue
-        if "catchup" in upper:
-            continue
+        if "CATCHUP" in upper.replace("-", "").replace("_", ""):
+            continue  # catchup, catch-up, catchup_source, ...
         out.append(tag)
     out.append(entry.url)
     return "\n".join(out)
@@ -479,7 +479,18 @@ def renumber_fallbacks(entries: List[Entry]) -> int:
     for items in blocks.values():
         base = sc.clean_display(items[0].name) or sc.strip_fallback(items[0].name) or items[0].name
         for n, e in enumerate(items):
-            want = base if n == 0 else f"{base} ({n + 1})"
+            if n == 0:
+                # Sumber utama asli (tanpa akhiran "(N)") tidak diganti namanya:
+                # "SCTV HD" tetap "SCTV HD" supaya favorit user aman. Hanya
+                # fallback yang naik jadi utama (berlabel "(2)") yang dirapikan.
+                if not sc._RE_FALLBACK.search(e.name):
+                    continue
+                want = base
+            else:
+                m = sc._RE_FALLBACK.search(e.name)
+                if m and int(m.group(1)) == n + 1:
+                    continue  # nomor sudah benar
+                want = f"{base} ({n + 1})"
             if e.name == want:
                 continue
             if want.lower() in used and e.name.lower() != want.lower():

@@ -46,6 +46,11 @@ def parse(playlist: Path):
                 blocks.append(cur)
                 cur = []
             continue
+        # #EXTINF baru tanpa baris kosong pemisah tetap memulai blok baru,
+        # kalau tidak entri kedua tertelan (tak dihitung / tak diuji).
+        if line.startswith("#EXTINF") and any(l.startswith("#EXTINF") for l in cur):
+            blocks.append(cur)
+            cur = []
         cur.append(line)
     if cur:
         blocks.append(cur)
@@ -296,7 +301,10 @@ def main() -> int:
             if done % 50 == 0:
                 print(f"  … {done}/{len(ents)} selesai", flush=True)
 
-    retry = [e for e, r in zip(ents, results) if r["status"] == "timeout"]
+    # `results` berurutan menurut selesai (as_completed), bukan urutan `ents`;
+    # cocokkan lewat idx, jangan zip.
+    ent_by_idx = {e["idx"]: e for e in ents}
+    retry = [ent_by_idx[r["idx"]] for r in results if r["status"] == "timeout"]
     if retry:
         print(f"mengulang {len(retry)} timeout dengan budget 15 detik…")
         with ThreadPoolExecutor(max_workers=max(1, a.workers // 2)) as ex:

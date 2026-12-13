@@ -229,6 +229,9 @@ def main():
                 continue
             dead_keys.add(str(r.get('id') or ''))
             dead_keys.add(norm(r.get('name') or ''))
+            # Kunci kosong (id/nama hilang) tidak boleh menandai semua entri
+            # tanpa tvg-id / bernama non-latin sebagai mati.
+            dead_keys.discard('')
             if r.get('url'):
                 dead_urls.add(r['url'].strip())
 
@@ -247,7 +250,8 @@ def main():
     have_key = {}
     have_url = set()
     for m in metas:
-        have_key.setdefault(norm(m['name']), m)
+        if norm(m['name']):
+            have_key.setdefault(norm(m['name']), m)
         if m['id']:
             have_key.setdefault(norm(m['id']), m)
         have_url.add(m['url'])
@@ -256,7 +260,10 @@ def main():
     used = {m['url'] for m in metas}
 
     for block, m in zip(blocks, metas):
-        cand = by_key.get(norm(m['name'])) or by_key.get(norm(m['id']))
+        # norm() bisa menghasilkan '' (nama non-latin, "4K UHD", tanpa tvg-id):
+        # kunci kosong jangan dicocokkan ke channel astatv sembarang.
+        cand = ((by_key.get(norm(m['name'])) if norm(m['name']) else None)
+                or (by_key.get(norm(m['id'])) if norm(m['id']) else None))
         is_dead = (m['url'] in dead_urls or m['id'] in dead_keys
                    or norm(m['name']) in dead_keys
                    or any(h in m['url'] for h in replace_hosts))
@@ -309,6 +316,10 @@ def main():
         for block in blocks:
             m = block_meta(block)
             k = norm(m['name'])
+            if not k:
+                # nama kosong setelah norm() bukan bukti duplikat
+                keep.append(block)
+                continue
             if k in seen_n:
                 prev_idx = seen_n[k]
                 prev_url = block_url(keep[prev_idx])

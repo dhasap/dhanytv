@@ -37,10 +37,15 @@ export default {
     if (allow.length) {
       const ref = request.headers.get('Referer') || '';
       const okOrigin = origin && allow.includes(origin);
-      const okRef = ref && allow.some((a) => ref.startsWith(a));
-      // izinkan request tanpa Origin/Referer (mis. <video> langsung) hanya jika
-      // bukan dari browser cross-site; tapi tolak Origin/Referer yang TIDAK cocok.
-      if ((origin && !okOrigin) || (!origin && ref && !okRef)) return deny(403, 'origin not allowed', cors);
+      // Cocokkan origin Referer persis; startsWith meloloskan
+      // "https://dhanytv.pages.dev.evil.com/".
+      let refOrigin = '';
+      try { refOrigin = ref ? new URL(ref).origin : ''; } catch {}
+      const okRef = !!refOrigin && allow.includes(refOrigin);
+      // Wajib ada Origin ATAU Referer yang cocok. Dulu request tanpa keduanya
+      // (curl, skrip) diloloskan, jadi proxy terbuka untuk siapa saja.
+      // <video>/hls.js/Shaka dari halaman web selalu mengirim salah satunya.
+      if (origin ? !okOrigin : !okRef) return deny(403, 'origin not allowed', cors);
     }
 
     // 2) Rate limit per-IP (opsional, butuh binding RL di wrangler.toml).
@@ -68,7 +73,7 @@ export default {
     // header kustom dari query (base64 JSON) — hanya header stream yang relevan.
     let extra = {};
     const h = reqUrl.searchParams.get('h');
-    if (h) { try { extra = JSON.parse(atob(decodeURIComponent(h))); } catch {} }
+    if (h) { try { extra = JSON.parse(atob(h)); } catch {} }
 
     const fwd = new Headers();
     const ALLOWED_FWD = ['referer', 'user-agent', 'origin'];
@@ -131,8 +136,11 @@ function isBlockedHost(hostname) {
   if (!h) return true;
   if (h === 'localhost' || h.endsWith('.local') || h.endsWith('.internal') || h.endsWith('.localhost')) return true;
   if (h === 'metadata.google.internal') return true;
-  // IPv6 loopback / link-local / unique-local
-  if (h === '::1' || h.startsWith('fe80:') || h.startsWith('fc') || h.startsWith('fd')) return true;
+  // IPv6 loopback / link-local / unique-local / IPv4-mapped. Hanya untuk literal
+  // IPv6 (mengandung ':'), supaya domain seperti fcbarcelona.com tidak ikut diblokir.
+  if (h.includes(':')) {
+    if (h === '::' || h === '::1' || /^fe[89ab]/.test(h) || /^f[cd]/.test(h) || h.startsWith('::ffff:')) return true;
+  }
   // IPv4 literal?
   const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(h);
   if (m) {
@@ -149,7 +157,9 @@ function isBlockedHost(hostname) {
 
 /* ---------- rewrite manifest ---------- */
 function absolutize(ref, baseUrl) { try { return new URL(ref, baseUrl).toString(); } catch { return ref; } }
-function wrap(absUrl, selfBase, h) { let u = `${selfBase}?url=${encodeURIComponent(absUrl)}`; if (h) u += `&h=${h}`; return u; }
+// `h` sudah di-decode oleh searchParams; encode lagi supaya "+" di base64 tidak
+// berubah jadi spasi di request berikutnya (header Referer/UA hilang di segmen).
+function wrap(absUrl, selfBase, h) { let u = `${selfBase}?url=${encodeURIComponent(absUrl)}`; if (h) u += `&h=${encodeURIComponent(h)}`; return u; }
 
 function rewriteHls(text, manifestUrl, selfBase, h) {
   return text.split(/\r?\n/).map((line) => {
@@ -185,3 +195,6 @@ function rewriteDash(text, manifestUrl, selfBase, h) {
     (_m, attr, u) => `${attr}="${wrapTpl(u)}"`);
   return text;
 }
+
+// Diekspor untuk unit test (web/test/proxy.test.mjs); tidak dipakai Worker runtime.
+export { isBlockedHost, rewriteHls, wrap };

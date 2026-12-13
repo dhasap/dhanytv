@@ -102,7 +102,14 @@ const stateMsg = (h, p) => `<div class="empty"><h2>${esc(h)}</h2><p>${esc(p)}</p
 /* ---------- routing ---------- */
 function route() {
   const h = location.hash.replace(/^#\/?/, '');
-  if (h.startsWith('channel/')) renderPlayer(decodeURIComponent(h.slice(8)));
+  // Hentikan player lama setiap pindah halaman. Tanpa ini hls.js/Shaka tetap
+  // memuat manifest & segmen di latar belakang setelah kembali ke beranda.
+  stopPlayer();
+  if (h.startsWith('channel/')) {
+    let id = h.slice(8);
+    try { id = decodeURIComponent(id); } catch { /* hash rusak: pakai apa adanya */ }
+    renderPlayer(id);
+  }
   else if (h === 'guide') renderGuide();
   else if (h === 'favorit') { state.filterGroup = '__fav'; renderHome(); }
   else {
@@ -113,6 +120,9 @@ function route() {
   }
   setActiveNav(h);
   window.scrollTo(0, 0);
+}
+function stopPlayer() {
+  if (player) { try { player.destroy(); } catch {} player = null; }
 }
 function setActiveNav(h) {
   const tab = h.startsWith('channel/') ? '' : (h === 'guide' ? 'guide' : h === 'favorit' ? 'favorit' : '');
@@ -213,6 +223,10 @@ function renderLiveRow() {
         scroller.scrollBy({ left: Number(b.dataset.dir) * Math.max(220, scroller.clientWidth * 0.8), behavior: 'smooth' });
       }));
       scroller.addEventListener('scroll', sync, { passive: true });
+      // Satu listener resize saja; dulu tiap render beranda menambah listener
+      // baru yang memegang DOM lama (bocor memori).
+      if (window._liveRowResize) window.removeEventListener('resize', window._liveRowResize);
+      window._liveRowResize = sync;
       window.addEventListener('resize', sync);
       sync();
     }
@@ -396,7 +410,10 @@ function renderPlayer(id) {
 
   const video = $('#video'), overlay = $('#overlay'), ovMsg = $('#ov-msg');
   let triedTwin = false;
-  player = new Player(video, {
+  // Pakai instance lokal `p` di callback async. Variabel global `player` bisa
+  // sudah diganti channel lain saat getAstatvTwin selesai, sehingga channel
+  // lama malah diputar di player channel baru.
+  const p = new Player(video, {
     onState(st, msg) {
       const sp = overlay.querySelector('.spinner');
       if (st === 'playing') { overlay.classList.add('hidden'); buildQuality(); }
@@ -415,7 +432,7 @@ function renderPlayer(id) {
             if (!a) return;
             if (a.dataset.a === 'retry') location.reload();
             else if (a.dataset.a === 'copy') {
-              const url = (player && player.current && player.current.url) || '';
+              const url = (p.current && p.current.url) || '';
               navigator.clipboard?.writeText(url).then(() => { a.textContent = 'Tersalin ✓'; setTimeout(() => (a.textContent = 'Salin link'), 1500); }).catch(() => {});
             }
           });
@@ -425,27 +442,30 @@ function renderPlayer(id) {
         triedTwin = true;
         ovMsg.textContent = 'Mencoba sumber alternatif…';
         getAstatvTwin(c).then((twin) => {
+          if (player !== p) return; // user sudah pindah channel
           if (!twin) { ovMsg.textContent = msg || 'Stream tidak bisa diputar.'; return; }
           const sh = document.getElementById('src-host');
           if (sh) sh.textContent = 'sumber: ' + hostOf(twin.url) + ' (alternatif)';
-          player.play({ ...c, ...twin, url: twin.url, headers: null, cookie: null, drm: null, type: twin.type });
+          p.play({ ...c, ...twin, url: twin.url, headers: null, cookie: null, drm: null, type: twin.type });
         });
       }
     },
   });
+  player = p;
   // Kalau channel butuh header dan proxy belum aktif, coba sumber astatv (CORS terbuka).
   (async () => {
     if (needsProxy(c) && !hasProxy()) {
       ovMsg.textContent = 'Mencari sumber alternatif…';
       const twin = await getAstatvTwin(c);
+      if (player !== p) return; // user sudah pindah channel
       if (twin) {
         ovMsg.textContent = 'Memuat dari sumber alternatif…';
         const sh = document.getElementById('src-host'); if (sh) sh.textContent = 'sumber: ' + hostOf(twin.url) + ' (alternatif)';
-        player.play({ ...c, ...twin, url: twin.url, headers: null, cookie: null, drm: null, type: twin.type });
+        p.play({ ...c, ...twin, url: twin.url, headers: null, cookie: null, drm: null, type: twin.type });
         return;
       }
     }
-    player.play(c);
+    p.play(c);
   })();
   bindPlayerControls(video);
   refreshEpgOnScreen();

@@ -13,11 +13,17 @@ export class Player {
     this.onState = onState || (() => {});
     this.current = null;
     this.levels = [];
+    // Naik setiap play()/destroy(). Pemanggilan async lama (fetch probe, Shaka
+    // attach) yang selesai belakangan memeriksa token ini dan berhenti, supaya
+    // channel lama tidak menempel ke <video> setelah user pindah channel.
+    this._gen = 0;
   }
 
   _set(state, msg) { this.onState(state, msg); }
+  _stale(gen) { return gen !== this._gen; }
 
   destroy() {
+    this._gen++;
     if (this.hls) { try { this.hls.destroy(); } catch {} this.hls = null; }
     if (this.shaka) { try { this.shaka.destroy(); } catch {} this.shaka = null; }
     try { this.video.removeAttribute('src'); this.video.load(); } catch {}
@@ -25,6 +31,7 @@ export class Player {
 
   async play(channel) {
     this.destroy();
+    const gen = this._gen;
     this.current = channel;
     this.levels = [];
     this._set('loading');
@@ -40,17 +47,18 @@ export class Player {
 
     try {
       if (channel.type === 'dash' || channel.drm) {
-        await this._playShaka(channel, useProxy);
+        await this._playShaka(channel, useProxy, gen);
       } else {
-        await this._playHls(channel, useProxy);
+        await this._playHls(channel, useProxy, gen);
       }
     } catch (e) {
+      if (this._stale(gen)) return;
       this._set('error', friendlyError(channel, 'fatal'));
     }
   }
 
   /* ---------------- HLS (hls.js) ---------------- */
-  async _playHls(channel, useProxy) {
+  async _playHls(channel, useProxy, gen = this._gen) {
     const url = useProxy && !isCorsOpen(channel.url) ? proxify(channel.url, channel.headers) : channel.url;
 
     // Sebagian sumber menyajikan DASH di balik path .m3u8 (mis. proxy astatv) — deteksi dulu.
@@ -58,9 +66,11 @@ export class Player {
       const probe = await fetch(url, { cache: 'no-store' });
       if (probe.ok) {
         const head = (await probe.text()).slice(0, 600);
-        if (/<MPD[\s>]/i.test(head)) return this._playShaka({ ...channel, type: 'dash' }, useProxy);
+        if (this._stale(gen)) return;
+        if (/<MPD[\s>]/i.test(head)) return this._playShaka({ ...channel, type: 'dash' }, useProxy, gen);
       }
     } catch {}
+    if (this._stale(gen)) return;
     const canNative = this.video.canPlayType('application/vnd.apple.mpegurl');
 
     if (canNative && !window.Hls) { this._attachNative(url); return; }
@@ -99,7 +109,7 @@ export class Player {
   }
 
   /* ---------------- DASH + DRM (Shaka) ---------------- */
-  async _playShaka(channel, useProxy) {
+  async _playShaka(channel, useProxy, gen = this._gen) {
     if (!window.shaka) { this._set('error', 'Pemutar DASH (Shaka) belum termuat. Muat ulang halaman.'); return; }
     if (!window.shaka.Player.isBrowserSupported()) { this._set('error', 'Browser ini tidak mendukung pemutaran DASH/DRM (EME). Coba Chrome/Edge di Android atau desktop.'); return; }
 
@@ -107,6 +117,7 @@ export class Player {
     const player = new window.shaka.Player();
     this.shaka = player;
     await player.attach(this.video);
+    if (this._stale(gen)) { try { player.destroy(); } catch {} return; }
 
     // Konfigurasi DRM
     const drm = channel.drm;
@@ -131,15 +142,18 @@ export class Player {
     }
 
     player.addEventListener('error', (ev) => {
+      if (this._stale(gen)) return;
       const code = ev && ev.detail ? ev.detail.code : '';
       this._set('error', friendlyError(channel, 'shaka') + (code ? ` (kode ${code})` : ''));
     });
 
     try {
       await player.load(channel.url);
+      if (this._stale(gen)) return;
       this._set('playing');
       this.video.play().catch(() => {});
     } catch (err) {
+      if (this._stale(gen)) return;
       const code = err && err.code ? ` (kode ${err.code})` : '';
       this._set('error', friendlyError(channel, 'shaka') + code);
     }

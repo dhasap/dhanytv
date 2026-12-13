@@ -1,11 +1,13 @@
 /* sw.js — service worker dhanytv Web (PWA: offline shell + cache).
    Strategi:
-   - App shell (HTML/CSS/JS/ikon) → cache-first, di-precache saat install.
+   - App shell (HTML/CSS/JS/ikon) → network-first, fallback cache (offline).
+     Dulu cache-first dengan VERSION yang tidak pernah dinaikkan, sehingga
+     pengunjung lama tidak pernah menerima main.js/CSS versi baru.
    - Library CDN (hls.js/Shaka) → stale-while-revalidate.
    - Playlist/EPG (raw.githubusercontent) → network-first (data harus fresh), fallback cache.
    - Stream (.ts/.m4s/.m3u8/.mpd) & proxy → JANGAN di-cache (live, besar).
 */
-const VERSION = 'dhany-v1';
+const VERSION = 'dhany-v2';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-rt`;
 
@@ -58,7 +60,9 @@ self.addEventListener('fetch', (e) => {
     e.respondWith((async () => {
       try {
         const fresh = await fetch(req);
-        const c = await caches.open(RUNTIME); c.put(req, fresh.clone()); return fresh;
+        // Jangan simpan respons error (404/5xx) menimpa playlist/EPG yang bagus.
+        if (fresh.ok) { const c = await caches.open(RUNTIME); c.put(req, fresh.clone()); }
+        return fresh;
       } catch { return (await caches.match(req)) || Response.error(); }
     })());
     return;
@@ -74,16 +78,16 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Same-origin app shell → cache-first, fallback network, lalu index.html (SPA).
+  // Same-origin app shell → network-first (selalu versi terbaru saat online),
+  // fallback cache, lalu index.html (SPA) saat offline.
   if (url.origin === location.origin) {
     e.respondWith((async () => {
-      const cached = await caches.match(req);
-      if (cached) return cached;
       try {
         const fresh = await fetch(req);
-        const c = await caches.open(SHELL); c.put(req, fresh.clone()); return fresh;
+        if (fresh.ok) { const c = await caches.open(SHELL); c.put(req, fresh.clone()); }
+        return fresh;
       } catch {
-        return (await caches.match('./index.html')) || Response.error();
+        return (await caches.match(req)) || (await caches.match('./index.html')) || Response.error();
       }
     })());
   }

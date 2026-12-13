@@ -16,6 +16,13 @@ on:
 permissions:
   contents: write
 
+# Cron 00:00 dan cadangan 00:40 UTC bisa tumpang tindih kalau run pertama lama
+# (prune 45 menit). Tanpa grup ini dua run berjalan bersamaan dan push yang
+# kedua ditolak (non-fast-forward). Run berikutnya menunggu, tidak dibatalkan.
+concurrency:
+  group: auto-update-playlist
+  cancel-in-progress: false
+
 jobs:
   update-playlist:
     runs-on: ubuntu-latest
@@ -35,7 +42,7 @@ jobs:
           echo "=== Unit test pengurutan & generator Televizo ==="
           python3 -m unittest discover -s update-script/tests -v
           echo "=== Unit test parser M3U web player ==="
-          node --test web/test/m3u.test.mjs
+          node --test web/test/m3u.test.mjs web/test/proxy.test.mjs
 
       - name: Download Latest Source
         env:
@@ -488,6 +495,9 @@ jobs:
           OTT_CHANNEL_COUNT=$(grep -c '#EXTINF' dhanytv-ott.m3u 2>/dev/null || echo "0")
           EPG_CHANNELS=$(grep -c '<channel ' epg.xml 2>/dev/null || echo "0")
           git commit -m "auto-update: Playlist + OTT + EPG ($CHANNEL_COUNT ch, $OTT_CHANNEL_COUNT OTT, $EPG_CHANNELS EPG) - $COMMIT_DATE"
+          # main bisa maju selama run (push manual saat pipeline berjalan);
+          # rebase dulu supaya push tidak ditolak non-fast-forward.
+          git pull --rebase origin "${GITHUB_REF_NAME:-main}"
           git push
 
       - name: Summary

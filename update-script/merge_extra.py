@@ -7,8 +7,10 @@ event channels, anything hand-added — would silently disappear every Monday.
 
 This script re-injects the channels listed in update-script/extra_channels.m3u
 right after the #EXTM3U header, so they always survive the weekly run. It is:
-  - idempotent: an extra channel already present (same stream URL) is skipped,
-    so running it twice will not duplicate entries;
+  - idempotent: an extra channel already present verbatim (same #EXTINF and
+    stream URL) is skipped, so running it twice will not duplicate entries.
+    A source channel that merely shares the URL does NOT cause a skip: the
+    curated copy is injected first, so cleanup_playlist.py keeps it;
   - non-destructive: it never removes existing channels;
   - safe in CI: with --ci it always exits 0 even if the extras file is missing.
 """
@@ -82,6 +84,21 @@ def existing_urls(text: str) -> set[str]:
     return urls
 
 
+def existing_pairs(text: str) -> set[tuple[str, str]]:
+    """Pasangan (#EXTINF, URL) yang sudah ada di target (untuk idempotensi)."""
+    pairs: set[tuple[str, str]] = set()
+    extinf = ""
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("#EXTINF"):
+            extinf = s
+        elif _is_url(s):
+            if extinf:
+                pairs.add((extinf, s))
+            extinf = ""
+    return pairs
+
+
 def _replace_keyless_entry(target: Path, url: str) -> None:
     """Replace a keyless duplicate entry (same base URL) with a keyed version."""
     lines = target.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -110,8 +127,8 @@ def inject(target: Path, extras: Path) -> dict:
     # do NOT skip channels that also exist in the source: cleanup_playlist.py
     # dedupes by (tvg-id, url) keeping the FIRST occurrence, so a curated copy
     # placed here wins and the channel is relocated into its curated group.
-    existing = existing_urls(target_text)
-    seen_urls: set[str] = set(existing)
+    existing = existing_pairs(target_text)
+    seen_pairs: set[tuple[str, str]] = set(existing)
 
     block: list[str] = []
     for div in dividers:
@@ -125,17 +142,22 @@ def inject(target: Path, extras: Path) -> dict:
     _ck_re = _re.compile(r"license_type=.*clearkey", _re.IGNORECASE)
     for entry in entries:
         url = entry["url"]
+        pair = (entry["extinf"].strip(), url)
         has_ck_props = any(_ck_re.search(p) for p in entry.get("props", []))
-        if url in seen_urls and not has_ck_props:
+        # Only skip a curated entry that is already present verbatim (re-run);
+        # a source copy with the same URL must not suppress the curated one.
+        if pair in seen_pairs and not has_ck_props:
             skipped += 1
             continue
         # Clearkey entries always get injected even if URL already exists —
         # they carry the working decryption key.
+        # Canonical order: #EXTINF -> options -> URL (options above #EXTINF are
+        # read by some players as belonging to the previous channel).
         block.append("")
-        block.extend(entry["props"])
         block.append(entry["extinf"])
+        block.extend(entry["props"])
         block.append(entry["url"])
-        seen_urls.add(entry["url"])
+        seen_pairs.add(pair)
         added += 1
 
     if added == 0:

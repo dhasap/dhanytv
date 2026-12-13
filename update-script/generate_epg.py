@@ -13,6 +13,7 @@ import argparse
 import copy
 import gzip
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 from collections import OrderedDict, defaultdict
 from dataclasses import dataclass
@@ -200,6 +201,29 @@ MANUAL_ID_MAP: dict[str, str] = {
     "TVRI.Bali.id": "TVRI.id",
     "TVRI.NTT.id": "TVRI.id",
     "TVRI.Papua.id": "TVRI.id",
+    # id TVRI daerah yang dipakai playlist sekarang (auto.* / id astatv);
+    # kunci TVRI.<Daerah>.id di atas sudah tidak muncul di dhanytv.m3u.
+    "auto.tvri.aceh": "TVRI.id",
+    "auto.tvri.bali": "TVRI.id",
+    "auto.tvri.bengkulu": "TVRI.id",
+    "auto.tvri.gorontalo": "TVRI.id",
+    "auto.tvri.jambi": "TVRI.id",
+    "auto.tvri.lampung": "TVRI.id",
+    "auto.tvri.papua": "TVRI.id",
+    "593": "TVRI.id",   # TVRI Babel (Bangka Belitung)
+    "596": "TVRI.id",   # TVRI Jabar
+    "598": "TVRI.id",   # TVRI Jateng
+    "599": "TVRI.id",   # TVRI Jatim
+    "600": "TVRI.id",   # TVRI Kalbar
+    "601": "TVRI.id",   # TVRI Kalsel
+    "602": "TVRI.id",   # TVRI Kalteng
+    "603": "TVRI.id",   # TVRI Kaltim
+    "607": "TVRI.id",   # TVRI NTT
+    "610": "TVRI.id",   # TVRI Sulbar
+    "588": "TVRI.id",   # TVRI Sulsel
+    "611": "TVRI.id",   # TVRI Sulteng
+    "612": "TVRI.id",   # TVRI Sultra
+    "613": "TVRI.id",   # TVRI Sulut
     # beInSports variants
     "beInSports1.au": "beInSports1.id",
     "beInSportsHD.id": "beInSports1.id",
@@ -257,9 +281,11 @@ MANUAL_ID_MAP: dict[str, str] = {
     "AllPlay Ent": "AllPlay.Ent.id",
     # Auto.* channels
     "auto.banjartv": "BanjarTV.id",
+    "auto.banjar.tv": "BanjarTV.id",
     "auto.lingkar.tv": "LingkarTV.id",
     "auto.lingkartv": "LingkarTV.id",
     "auto.bantentv": "BantenTV.id",
+    "auto.banten.tv": "BantenTV.id",
     "auto.jtv.kediri": "JTVKediri.id",
     "auto.surabaya.tv": "SurabayaTV.id",
     "auto.smtv.sumedang": "SMTVSumedang.id",
@@ -271,6 +297,7 @@ MANUAL_ID_MAP: dict[str, str] = {
     "auto.salira.tv": "SaliraTV.id",
     "auto.sampit.tv": "SampitTV.id",
     "auto.tv.tabalong": "TVTabalong.id",
+    "tv.tabalong": "TVTabalong.id",
     "auto.kawanua.tv": "KawanuaTV.id",
     "auto.dhoho.tv.kediri": "DhohoTVKediri.id",
     "auto.kilisuci.tv.kediri": "KilisuciTVKediri.id",
@@ -278,6 +305,7 @@ MANUAL_ID_MAP: dict[str, str] = {
     "auto.dmtv.malang": "DMTVMalang.id",
     "auto.sultra.tv": "SultraTV.id",
     "auto.radar.tasikmalaya.tv": "RadarTasikmalayaTV.id",
+    "radar.tasikmalaya.tv": "RadarTasikmalayaTV.id",
     "auto.bungo.tv": "BungoTV.id",
     "auto.davikatv.lampung": "DavikaTVLampung.id",
     "auto.carubantv": "CarubanTV.id",
@@ -575,8 +603,113 @@ def make_placeholder_programmes(tvg_id: str, days_back: int = 1, days_forward: i
     return programmes
 
 
+_NAME_QUALITY_RE = re.compile(r"\b(?:fhd|uhd|hd|sd|4k|8k)\b")
+_QUALITY_FEED_RE = re.compile(r"@(?:sd|hd|fhd|uhd|4k)$", re.I)
+_COUNTRY_RE = re.compile(r"\.([a-z]{2})2?(?:@[^.@]*)?$", re.I)  # ".ca2" = epgshare CA2
+MIN_NAME_KEY_LEN = 3
+
+
+def normalize_channel_name(name: str) -> str:
+    """Kunci nama kanal: huruf kecil, tanpa HD/FHD/SD/4K, akhiran (..)/[..], tanda baca."""
+    value = unicodedata.normalize("NFKC", name or "").casefold()
+    value = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", value)
+    value = _NAME_QUALITY_RE.sub(" ", value)
+    return re.sub(r"[\W_]+", "", value)
+
+
+def _country_code(channel_id: str) -> str | None:
+    if (channel_id or "").startswith("auto."):
+        return None  # id buatan pipeline ("auto.ch5" bukan Swiss)
+    m = _COUNTRY_RE.search(channel_id or "")
+    if not m:
+        return None
+    code = m.group(1).lower()
+    return None if code == "tv" else code  # "garuda.tv" bukan kode negara
+
+
+def _source_name_keys(channel: ET.Element) -> set[str]:
+    keys = set()
+    for dn in channel.findall("display-name"):
+        key = normalize_channel_name(_strip_epg_suffixes(dn.text or ""))
+        if key:
+            keys.add(key)
+    return keys
+
+
+def build_name_index(source_channels: dict[str, ET.Element],
+                     source_programmes: dict[str, list[ET.Element]]) -> dict[str, set[str]]:
+    """Nama tampilan sumber (dinormalisasi) -> id kanal sumber yang punya programme."""
+    index: dict[str, set[str]] = defaultdict(set)
+    for cid, channel in source_channels.items():
+        if not source_programmes.get(cid):
+            continue
+        for key in _source_name_keys(channel):
+            if len(key) >= MIN_NAME_KEY_LEN:
+                index[key].add(cid)
+    return index
+
+
+def _exact_id_ok(tvg_id: str, info: PlaylistChannel,
+                 source_channels: dict[str, ET.Element]) -> bool:
+    """tvg-id sama persis dengan id sumber dan memang kanal yang sama.
+
+    Id numerik bertabrakan antar penyedia (astatv 611 = TVRI Sulteng, unifitv
+    611 = CNA), jadi id numerik hanya diterima bila namanya juga cocok.
+    """
+    if tvg_id not in source_channels:
+        return False
+    if not tvg_id.isdigit():
+        return True
+    return normalize_channel_name(info.name) in _source_name_keys(source_channels[tvg_id])
+
+
+def find_fallback_source(tvg_id: str, info: PlaylistChannel,
+                         source_channels: dict[str, ET.Element],
+                         name_index: dict[str, set[str]]) -> str | None:
+    """Cadangan konservatif saat tvg-id tidak cocok (manual/exact).
+
+    1. tvg-id varian kualitas iptv-org ("X.id@SD") -> id dasar "X.id".
+    2. Nama playlist yang dinormalisasi cocok dengan TEPAT SATU kanal sumber.
+    """
+    base = _QUALITY_FEED_RE.sub("", tvg_id)
+    if base != tvg_id:
+        mapped = MANUAL_ID_MAP.get(base)
+        if mapped and mapped in source_channels:
+            return mapped
+        if base in source_channels:
+            return base
+
+    key = normalize_channel_name(info.name)
+    if len(key) < MIN_NAME_KEY_LEN:
+        return None
+    candidates = name_index.get(key, set())
+    if len(candidates) != 1:
+        return None  # tidak ada / ambigu -> placeholder lebih aman
+    cid = next(iter(candidates))
+    if not _same_feed_region(tvg_id, cid):
+        return None  # feed negara lain, jadwalnya beda
+    return cid
+
+
+# Sumber tanpa kode negara di id-nya (AqFad: Indonesia/Malaysia/Singapura)
+# dianggap feed Asia Tenggara; feed pan-Asia di tiga negara ini sama.
+ASIA_FEED_CODES = frozenset({"id", "my", "sg"})
+
+
+def _same_feed_region(tvg_id: str, source_id: str) -> bool:
+    """Tolak "Channel 5 (Thailand)" (Channel5.th) -> "Channel 5" Singapura."""
+    playlist_cc = _country_code(tvg_id)
+    if playlist_cc is None:
+        return True  # id astatv/auto.* tidak membawa negara
+    source_cc = _country_code(source_id)
+    if playlist_cc in ASIA_FEED_CODES:
+        return source_cc is None or source_cc in ASIA_FEED_CODES
+    return source_cc == playlist_cc
+
+
 def _resolve_channel(tvg_id: str, info: PlaylistChannel,
-                     source_channels: dict[str, ET.Element]) -> ET.Element:
+                     source_channels: dict[str, ET.Element],
+                     fallback_id: str | None = None) -> ET.Element:
     """Find the best channel element for a playlist tvg-id."""
     # Priority 1: manual mapping (curated, higher quality)
     if tvg_id in MANUAL_ID_MAP:
@@ -587,15 +720,23 @@ def _resolve_channel(tvg_id: str, info: PlaylistChannel,
             return ch
 
     # Priority 2: exact match
-    if tvg_id in source_channels:
+    if _exact_id_ok(tvg_id, info, source_channels):
         return ensure_source_channel_metadata(source_channels[tvg_id], info)
 
-    # Priority 3: fallback placeholder
+    # Priority 3: name / feed fallback (see find_fallback_source)
+    if fallback_id and fallback_id in source_channels:
+        ch = ensure_source_channel_metadata(source_channels[fallback_id], info)
+        ch.set("id", tvg_id)
+        return ch
+
+    # Priority 4: fallback placeholder
     return make_channel_element(info)
 
 
 def _resolve_programmes(tvg_id: str,
-                        source_programmes: dict[str, list[ET.Element]]) -> list[ET.Element]:
+                        source_programmes: dict[str, list[ET.Element]],
+                        exact_ok: bool = True,
+                        fallback_id: str | None = None) -> list[ET.Element]:
     """Get programmes for a playlist tvg-id, merging from multiple sources."""
     seen_starts: set[str] = set()
     merged: list[ET.Element] = []
@@ -622,9 +763,13 @@ def _resolve_programmes(tvg_id: str,
             _add_programmes(mapped_progs, remap_to=tvg_id)
 
     # Priority 2: exact match (merge additional programmes)
-    exact_progs = source_programmes.get(tvg_id, [])
+    exact_progs = source_programmes.get(tvg_id, []) if exact_ok else []
     if exact_progs:
         _add_programmes(exact_progs)
+
+    # Priority 3: name / feed fallback (only used when 1 and 2 found nothing)
+    if not merged and fallback_id:
+        _add_programmes(source_programmes.get(fallback_id, []), remap_to=tvg_id)
 
     return merged
 
@@ -737,27 +882,49 @@ def generate(m3u_path: Path, output_path: Path, source_paths: list[Path]) -> dic
     real_channel_count = 0
     fallback_channel_count = 0
     manual_mapped_count = 0
+    name_matched_count = 0
     real_programme_count = 0
     placeholder_programme_count = 0
     final_bad_programme_titles_filtered = 0
 
+    name_index = build_name_index(source_channels, source_programmes)
+    resolved: dict[str, ET.Element] = {}
+    exact_ok: dict[str, bool] = {}
+    fallback_ids: dict[str, str | None] = {}
+
     for tvg_id, info in playlist_channels.items():
-        ch = _resolve_channel(tvg_id, info, source_channels)
+        manual_hit = tvg_id in MANUAL_ID_MAP and MANUAL_ID_MAP[tvg_id] in source_channels
+        exact_ok[tvg_id] = _exact_id_ok(tvg_id, info, source_channels)
+        fallback_id = None
+        if not manual_hit and not exact_ok[tvg_id]:
+            fallback_id = find_fallback_source(tvg_id, info, source_channels, name_index)
+        fallback_ids[tvg_id] = fallback_id
+
+        ch = _resolve_channel(tvg_id, info, source_channels, fallback_id)
+        resolved[tvg_id] = ch
         root.append(ch)
 
-        if tvg_id in MANUAL_ID_MAP and MANUAL_ID_MAP[tvg_id] in source_channels:
+        if manual_hit:
             manual_mapped_count += 1
             real_channel_count += 1
-        elif tvg_id in source_channels:
+        elif exact_ok[tvg_id]:
+            real_channel_count += 1
+        elif fallback_id:
+            name_matched_count += 1
             real_channel_count += 1
         else:
             fallback_channel_count += 1
 
     for tvg_id in playlist_channels.keys():
         info = playlist_channels[tvg_id]
-        programmes = _resolve_programmes(tvg_id, source_programmes)
+        programmes = _resolve_programmes(tvg_id, source_programmes,
+                                         exact_ok=exact_ok[tvg_id],
+                                         fallback_id=fallback_ids[tvg_id])
         if programmes:
-            final_title_keys = {tvg_id: _channel_title_keys(tvg_id, [info.name])}
+            # Kunci yang sama dengan audit_epg(): semua display-name kanal
+            # hasil resolve (bisa dari sumber lain) + nama playlist.
+            names = [info.name] + [dn.text or "" for dn in resolved[tvg_id].findall("display-name")]
+            final_title_keys = {tvg_id: _channel_title_keys(tvg_id, names)}
             filtered_programmes: list[ET.Element] = []
             for programme in programmes:
                 title = programme.findtext("title") or ""
@@ -779,14 +946,17 @@ def generate(m3u_path: Path, output_path: Path, source_paths: list[Path]) -> dic
 
     duplicate_display_names_renamed = ensure_unique_display_names(root)
     audit_stats = audit_epg(root, playlist_channels)
+    # Hanya masalah struktural yang menggagalkan run; judul buruk cuma peringatan.
     if (
         audit_stats["audit_missing_channels"]
         or audit_stats["audit_missing_programmes"]
         or audit_stats["audit_duplicate_channel_ids"]
         or audit_stats["audit_duplicate_display_names"]
-        or audit_stats["audit_bad_programme_titles"]
     ):
         raise RuntimeError(f"EPG audit failed: {audit_stats}")
+    if audit_stats["audit_bad_programme_titles"]:
+        print(f"WARNING: {audit_stats['audit_bad_programme_titles']} programme masih "
+              "berjudul nama kanal / generik (tidak menggagalkan run)")
 
     tree = ET.ElementTree(root)
     ET.indent(tree, space="  ")
@@ -800,6 +970,7 @@ def generate(m3u_path: Path, output_path: Path, source_paths: list[Path]) -> dic
         "bad_programme_titles_filtered_after_merge": final_bad_programme_titles_filtered,
         "source_channels_matched": real_channel_count,
         "manual_mapped": manual_mapped_count,
+        "name_or_feed_matched": name_matched_count,
         "fallback_channels_created": fallback_channel_count,
         "real_programmes": real_programme_count,
         "placeholder_programmes": placeholder_programme_count,

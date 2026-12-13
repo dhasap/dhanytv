@@ -7,7 +7,8 @@ Aturan:
   * status mati (404, dns, timeout, empty, 414, 5xx, 4xx lain)
       - kalau ada kembaran astatv di playlist yang statusnya `ok` -> URL diganti
       - kalau tidak ada -> entri dibuang
-  * header #EXTVLCOPT/#KODIPROP dibuang saat URL diganti ke astatv (CORS terbuka)
+  * header #EXTVLCOPT dan #KODIPROP manifest_type/stream_headers milik URL lama
+    dibuang saat URL diganti ke astatv (CORS terbuka)
 
 Pakai:
     python3 update-script/repair_playlist.py dhanytv.m3u /tmp/full2.json --write --report /tmp/repair.json
@@ -109,6 +110,19 @@ def block_attrs(block: str) -> dict:
     return dict(ATTR_RE.findall(block.splitlines()[0]))
 
 
+# Header yang khusus untuk URL lama dan dibuang saat URL diganti ke astatv.
+# Baris lain (mis. KODIPROP lisensi) dibiarkan apa adanya.
+STALE_KODIPROP = (
+    "#KODIPROP:inputstream.adaptive.manifest_type",
+    "#KODIPROP:inputstream.adaptive.stream_headers",
+)
+
+
+def is_stale_header(line: str) -> bool:
+    s = line.strip()
+    return s.startswith("#EXTVLCOPT") or s.startswith(STALE_KODIPROP)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("playlist")
@@ -117,8 +131,8 @@ def main() -> int:
     ap.add_argument("--out", default=None)
     ap.add_argument("--report", default=None, help="ringkasan aksi ke JSON")
     ap.add_argument("--safe-only", action="store_true",
-                    help="hanya buang status yang pasti mati (404/empty/4xx/5xx); "
-                         "timeout & DNS dibiarkan (bisa transient)")
+                    help="hanya buang status yang pasti mati (404/empty/4xx/5xx/DNS/"
+                         "dead-source); timeout/error/429 dibiarkan (bisa transient)")
     ap.add_argument("--max-drop-pct", type=int, default=60,
                     help="batalkan (exit 2) kalau entri yang dibuang > N%% dari yang diuji; 0 = mati")
     args = ap.parse_args()
@@ -143,6 +157,7 @@ def main() -> int:
 
     kept, dropped, replaced = [], [], []
     drop_stat: Counter = Counter()
+    tested = 0                          # blok yang URL-nya ada di JSON hasil uji
 
     for block in split_blocks(text):
         url = block_url(block)
@@ -150,6 +165,7 @@ def main() -> int:
         if not res:
             kept.append(block)          # entri baru / tidak teruji
             continue
+        tested += 1
         st = res["status"]
         if st in KEEP_OK:
             kept.append(block)
@@ -168,6 +184,8 @@ def main() -> int:
             new_lines = []
             swapped = False
             for ln in lines:
+                if is_stale_header(ln):
+                    continue            # header milik URL lama, lihat docstring
                 if not swapped and ln.strip() and not ln.startswith("#"):
                     new_lines.append(twin)
                     swapped = True
@@ -193,7 +211,8 @@ def main() -> int:
 
     # Guard: kalau hampir semua yang diuji mati, kemungkinan besar checker-nya
     # yang gagal (DNS/network), bukan channel-nya. Jangan tulis apa pun.
-    tested = len(kept) + len(replaced) + len(dropped)
+    # Pembagi = hanya blok yang benar-benar diuji (ada di JSON); entri yang
+    # tidak teruji (mis. non-astatv saat --only) tidak boleh mengencerkan %.
     if args.max_drop_pct > 0 and tested:
         pct = (len(dropped) * 100) // tested
         if pct > args.max_drop_pct:

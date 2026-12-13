@@ -36,6 +36,10 @@ function streamType(url) {
   return 'hls';
 }
 
+// decodeURIComponent melempar URIError pada "%" yang bukan escape (mis. UA
+// berisi "100%"), dan itu menggagalkan parse SELURUH playlist.
+function safeDecode(s) { try { return decodeURIComponent(s); } catch { return s; } }
+
 // Pisahkan sufiks pipe header: url|Referer=...&User-Agent=...
 function splitPipeHeaders(rawUrl) {
   const parts = rawUrl.split('|');
@@ -44,7 +48,7 @@ function splitPipeHeaders(rawUrl) {
   if (parts[1]) {
     parts[1].split('&').forEach((kv) => {
       const eq = kv.indexOf('=');
-      if (eq > 0) headers[kv.slice(0, eq).trim()] = decodeURIComponent(kv.slice(eq + 1).trim());
+      if (eq > 0) headers[kv.slice(0, eq).trim()] = safeDecode(kv.slice(eq + 1).trim());
     });
   }
   return { url, headers };

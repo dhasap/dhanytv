@@ -625,6 +625,9 @@ def extract_items(lines: list[str]) -> tuple[str, list[str | Entry], dict[str, i
     pending_props: list[str] = []
     used_tvg_ids: set[str] = set()
     current: Entry | None = None
+    # Jumlah props `current` yang muncul SEBELUM #EXTINF-nya (sisanya muncul
+    # sesudah #EXTINF, sebelum URL).
+    current_pre_props = 0
 
     def finish_current() -> None:
         nonlocal current
@@ -655,13 +658,26 @@ def extract_items(lines: list[str]) -> tuple[str, list[str | Entry], dict[str, i
             # props+EXTINF+URL block). Carry its props forward instead of letting
             # them die with the discarded orphan -- otherwise DRM license keys /
             # headers placed before the real EXTINF are lost.
+            #
+            # Props yang muncul SESUDAH #EXTINF yatim adalah milik channel yatim
+            # itu (mis. blok yang URL-nya dibuang sanitasi); jangan ditempel ke
+            # channel BERIKUTNYA yang berbeda. Hanya untuk EXTINF duplikat nyasar
+            # (nama channel sama) semua props tetap dibawa.
             if current is not None and not current.urls:
-                pending_props = dedupe_keep_order([*current.props, *pending_props])
+                carried = current.props
+                pre = current.props[:current_pre_props]
+                post = current.props[current_pre_props:]
+                next_name = normalized.rsplit(",", 1)[1].strip().lower() if "," in normalized else ""
+                if post and current.name.lower() != next_name:
+                    stats["orphan_props"] += len(post)
+                    carried = pre
+                pending_props = dedupe_keep_order([*carried, *pending_props])
                 current = None
             else:
                 finish_current()
             normalized = ensure_tvg_id(normalized, used_tvg_ids)
             current = Entry(props=pending_props, extinf=normalized, line_no=line_no)
+            current_pre_props = len(pending_props)
             pending_props = []
             continue
 
@@ -832,8 +848,12 @@ def clean_items(
         if len(expanded) > 1:
             stats["fallback_entries_created"] += len(expanded) - 1
             for idx, fallback in enumerate(expanded[1:], start=2):
-                base, name = fallback.extinf.rsplit(",", 1)
-                fallback.extinf = f"{base},{name.strip()} (Alt {idx})"
+                if "," in fallback.extinf:
+                    base, name = fallback.extinf.rsplit(",", 1)
+                    fallback.extinf = f"{base},{name.strip()} (Alt {idx})"
+                else:
+                    # EXTINF tanpa koma (tanpa nama) — tambahkan label saja.
+                    fallback.extinf = f"{fallback.extinf},(Alt {idx})"
 
         for candidate in expanded:
             # dens.tv h217 SCTV redirects to the browser instead of playing, and the
@@ -985,16 +1005,18 @@ def clean_items(
         "WorldCup 2026",
         "Local Channels",
     ]
-    priority_set = {g.lower() for g in PRIORITY_GROUPS}
-    prioritized: list[str | Entry] = []
+    # Kelompokkan per nama grup lowercase supaya "SPORTS"/"sports" tetap ikut
+    # grup prioritas (dulu dipilih case-insensitive tapi dibangun ulang
+    # dengan perbandingan exact-case -> entri hilang diam-diam).
+    prioritized: dict[str, list[str | Entry]] = {g.lower(): [] for g in PRIORITY_GROUPS}
     remaining: list[str | Entry] = []
     # Track which items go where based on their group
     for item in cleaned:
         if isinstance(item, Entry):
             gm = _RE_GROUP_TITLE.search(item.extinf)
             group = gm.group(1) if gm else ""
-            if group.lower() in priority_set:
-                prioritized.append(item)
+            if group.lower() in prioritized:
+                prioritized[group.lower()].append(item)
                 continue
         # Keep comments/dividers attached to the group that follows them.
         # If a comment is immediately before a priority entry, move it too.
@@ -1006,11 +1028,7 @@ def clean_items(
     # "crypto key not available" errors in the player.
     reordered: list[str | Entry] = []
     for target in PRIORITY_GROUPS:
-        group_items = [item for item in prioritized
-                       if isinstance(item, Entry) and
-                       _RE_GROUP_TITLE.search(item.extinf) and
-                       _RE_GROUP_TITLE.search(item.extinf).group(1) == target]
-        reordered.extend(group_items)
+        reordered.extend(prioritized[target.lower()])
     reordered.extend(remaining)
 
     cleaned = reordered

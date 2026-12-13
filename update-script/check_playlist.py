@@ -16,7 +16,9 @@ from __future__ import annotations
 import argparse
 import concurrent.futures as futures
 import json
+import os
 import re
+import signal
 import socket
 import ssl
 import sys
@@ -361,6 +363,22 @@ def probe(entry: Entry) -> dict:
     return res
 
 
+RETRY_STATUSES = ("timeout", "timeout/refused", "error")
+
+
+def _raise_interrupt(signum, frame):  # noqa: ARG001
+    raise KeyboardInterrupt
+
+
+def write_results(path: str, results: list[dict]) -> None:
+    """Tulis JSON secara atomik (dipakai berkala & saat dihentikan)."""
+    ordered = sorted(results, key=lambda x: (x["status"] != "ok", x["group"], x["name"].lower()))
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(ordered, fh, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("playlist")
@@ -378,25 +396,44 @@ def main() -> int:
     results: list[dict] = []
     done = 0
     t0 = time.time()
-    with futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futs = {pool.submit(probe, e): e for e in entries}
-        for fut in futures.as_completed(futs):
-            r = fut.result()
-            if r["status"] in ("timeout", "timeout/refused", "error") and args.retries:
-                for _ in range(args.retries):
-                    r2 = probe(futs[fut])
-                    if r2["status"] not in ("timeout", "timeout/refused", "error"):
-                        r = r2
-                        break
-            results.append(r)
-            done += 1
-            if done % 100 == 0:
-                ok = sum(1 for x in results if x["status"] == "ok")
-                print(f"  ... {done}/{len(entries)} ok {ok}  ({time.time()-t0:.0f}s)", flush=True)
-
-    results.sort(key=lambda x: (x["status"] != "ok", x["group"], x["name"].lower()))
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(results, fh, ensure_ascii=False, indent=1)
+    # probe() sudah menguji ulang status transient sekali. --retries di sini
+    # hanya mengantre ulang ke pool (paralel), bukan serial di thread utama
+    # yang dulu bisa melewati timeout step 45 menit.
+    pool = futures.ThreadPoolExecutor(max_workers=args.workers)
+    pending: dict = {pool.submit(probe, e): (e, 0, None) for e in entries}
+    prev_term = signal.getsignal(signal.SIGTERM)
+    signal.signal(signal.SIGTERM, _raise_interrupt)
+    interrupted = False
+    try:
+        while pending:
+            finished, _ = futures.wait(pending, timeout=30,
+                                       return_when=futures.FIRST_COMPLETED)
+            for fut in finished:
+                entry, attempt, first = pending.pop(fut)
+                r = fut.result()
+                if r["status"] in RETRY_STATUSES and attempt < args.retries:
+                    pending[pool.submit(probe, entry)] = (entry, attempt + 1, first or r)
+                    continue
+                if first is not None and r["status"] in RETRY_STATUSES:
+                    r = first          # ulangan tetap gagal: pakai hasil pertama
+                results.append(r)
+                done += 1
+                if done % 100 == 0:
+                    ok = sum(1 for x in results if x["status"] == "ok")
+                    print(f"  ... {done}/{len(entries)} ok {ok}  ({time.time()-t0:.0f}s)", flush=True)
+                    write_results(args.out, results)
+    except KeyboardInterrupt:
+        interrupted = True
+        print(f"\nDIHENTIKAN: {len(results)}/{len(entries)} entri sudah diuji, "
+              "hasil parsial ditulis.", flush=True)
+    finally:
+        pool.shutdown(wait=not interrupted, cancel_futures=True)
+        signal.signal(signal.SIGTERM, prev_term)
+        # Selalu tulis hasil (juga parsial): entri yang belum diuji tidak ada
+        # di JSON sehingga repair_playlist.py membiarkannya.
+        write_results(args.out, results)
+    if interrupted:
+        return 130
 
     ok = sum(1 for r in results if r["status"] == "ok")
     print(f"\nSELESAI {len(results)} entri, OK {ok} ({ok/max(1,len(results))*100:.1f}%)  waktu {time.time()-t0:.0f}s")

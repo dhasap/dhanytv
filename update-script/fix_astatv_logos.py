@@ -4,7 +4,8 @@
 Latar: playlist sumber kadang memuat tvg-logo menunjuk ``astatv.karaa.web.id/logo/<id>.png``
 padahal file logonya tidak ada di server (404). Player lalu menampilkan logo rusak/blank
 meriah. Skrip ini memeriksa tiap URL logo unik milik host yang ditentukan (HEAD dulu,
-fallback GET range) dan mengosongkan atribut tvg-logo entri yang 404.
+fallback GET range) dan mengosongkan atribut tvg-logo entri yang 404/410.
+Timeout/5xx/429/galat jaringan tidak dianggap mati.
 
 Dipakai pipeline auto-update sebelum varian OTT/Televizo dibangun, supaya semua
 turunan playlist bersih sekali jalan. Non-astatv / host lain tidak disentuh.
@@ -41,24 +42,31 @@ def find_logos(lines: list[str], host: str) -> dict[str, str]:
     return found
 
 
+# Hanya jawaban ini yang membuktikan file logo memang tidak ada. Timeout,
+# 5xx, 429, galat jaringan dll. bisa sesaat — logo dibiarkan.
+DEAD_CODES = (404, 410)
+
+
 def check_url(url: str) -> tuple[str, bool]:
-    """True bila logo bisa diambil (2xx/3xx), False bila mati (4xx/5xx/timeout)."""
+    """False hanya bila server menjawab 404/410; selain itu logo dipertahankan."""
     try:
         req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            return url, 200 <= r.status < 400
+        with urllib.request.urlopen(req, timeout=TIMEOUT):
+            return url, True
     except urllib.error.HTTPError as e:
         if e.code in (405, 501):
             # beberapa host menolak HEAD — coba GET kecil
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": "bytes=0-99"})
-                with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                    return url, 200 <= r.status < 400
+                with urllib.request.urlopen(req, timeout=TIMEOUT):
+                    return url, True
+            except urllib.error.HTTPError as e2:
+                return url, e2.code not in DEAD_CODES
             except Exception:
-                return url, False
-        return url, False
+                return url, True
+        return url, e.code not in DEAD_CODES
     except Exception:
-        return url, False
+        return url, True
 
 
 def blank_bad_logos(lines: list[str], bad: set[str]) -> tuple[list[str], int]:

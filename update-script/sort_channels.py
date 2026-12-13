@@ -284,11 +284,30 @@ def compare(before: dict, after: dict) -> list[str]:
     return problems
 
 
-def check_sorted(blocks: list[list[Entry]], rank: dict[str, tuple[int, int]]) -> list[str]:
+def split_keys(entries: list[Entry]) -> list[str]:
+    """Kunci kanal yang muncul lagi setelah diselingi kanal lain (urutan file)."""
+    seen: set[str] = set()
+    split: list[str] = []
+    prev = None
+    for e in entries:
+        if e.key != prev:
+            if e.key in seen and e.key not in split:
+                split.append(e.key)
+            seen.add(e.key)
+            prev = e.key
+    return split
+
+
+def check_sorted(blocks: list[list[Entry]], rank: dict[str, tuple[int, int]],
+                 entries: list[Entry] | None = None) -> list[str]:
     problems: list[str] = []
     keys = [b[0].key for b in blocks]
-    if len(set(keys)) != len(keys):
-        problems.append("blok kanal tidak bersebelahan (fallback terpisah)")
+    # build_blocks() mengelompokkan per kunci di seluruh file, jadi
+    # keterpisahan harus diperiksa dari urutan entri asli.
+    split = split_keys(entries if entries is not None else [e for b in blocks for e in b])
+    if split:
+        problems.append("blok kanal tidak bersebelahan (fallback terpisah): "
+                        + ", ".join(split[:10]))
     expected = sort_blocks(blocks, rank)
     if [b[0].key for b in expected] != keys:
         problems.append("urutan blok tidak sesuai peringkat popularitas")
@@ -336,7 +355,7 @@ def main() -> int:
 
     if args.check:
         # Periksa urutan file MASUKAN, bukan hasil yang baru diurutkan.
-        problems += check_sorted(raw_blocks, rank)
+        problems += check_sorted(raw_blocks, rank, entries)
 
     stacks = [b for b in blocks if len(b) > 1]
     report = {
