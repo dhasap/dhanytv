@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2545,
+  "jumlah_masuk": 2541,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2508,
+    "jumlah_keluar": 2505,
     "dibuang_drm": 33,
     "dibuang_tanpa_tvg_id": 0,
-    "dibuang_duplikat": 4
+    "dibuang_duplikat": 3
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 194,
+    "jumlah_keluar": 190,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 197
+    "jumlah_kandidat_indonesia": 193
   },
   "drm_dibuang": [
     {
@@ -50,9 +50,9 @@
     {
       "nama": "Disney Channel",
       "group": "Kids",
-      "tvg_id": "disneychannel",
+      "tvg_id": "auto.disney.channel",
       "url": "https://a77aivottepl-a.akamaihd.net/pdx-nitro/live/clients/dash/enc/zuf794yutz/out/v1/ca3534bfe4f148298b36719204d108e0/cenc.mpd",
-      "alasan": "KODIPROP ber-DRM (ClearKey)"
+      "alasan": "penanda DRM pada URL (cenc)"
     },
     {
       "nama": "TNT Sports 1",
@@ -261,12 +261,6 @@
   "tanpa_tvg_id_dibuang": [],
   "duplikat_dibuang": [
     {
-      "nama": "Moji TV (DensTV)",
-      "tvg_id": "auto.moji.tv",
-      "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/index.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
       "nama": "NET TV",
       "tvg_id": "5486",
       "url": "https://astatv.karaa.web.id/api/s/5486.m3u8",
@@ -319,21 +313,6 @@
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-origin=https://www.dens.tv"
-      ]
-    },
-    {
-      "nama": "Kompas TV HD (Alt 2)",
-      "tvg_id": "KompasTV.id",
-      "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP",
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
         "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
         "#EXTVLCOPT:http-referer=https://www.dens.tv/",
@@ -362,6 +341,21 @@
         "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.cnnindonesia.com/",
         "#EXTVLCOPT:http-referer=https://www.cnnindonesia.com/"
+      ]
+    },
+    {
+      "nama": "MOJI TV HD",
+      "tvg_id": "Moji.id",
+      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
+        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
@@ -459,7 +453,22 @@
       ]
     },
     {
-      "nama": "MAGNA Channel (DensTV)",
+      "nama": "Kompas TV HD",
+      "tvg_id": "KompasTV.id",
+      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
+        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
+      ]
+    },
+    {
+      "nama": "MAGNA Channel (Flashcon)",
       "tvg_id": "MagnaChannel.id",
       "alasan": [
         "UA diambil dari KODIPROP/EXTHTTP",
@@ -482,7 +491,7 @@
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
         "#EXTVLCOPT:http-referer=https://www.dens.tv/",
         "#EXTVLCOPT:http-origin=https://www.dens.tv"
@@ -490,7 +499,7 @@
     },
     {
       "nama": "Nusantara TV (DensTV)",
-      "tvg_id": "auto.nusantara.tv",
+      "tvg_id": "NusantaraTV.id",
       "alasan": [
         "UA diambil dari KODIPROP/EXTHTTP",
         "referer diambil dari KODIPROP/EXTHTTP",
@@ -543,16 +552,6 @@
       ]
     },
     {
-      "nama": "BFM Alsace (1080p)",
-      "tvg_id": "BFMAlsace.fr@SD",
-      "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36"
-      ]
-    },
-    {
       "nama": "CGNTV Japan (1080p)",
       "tvg_id": "CGNTVJapan.jp@SD",
       "alasan": [
@@ -580,7 +579,7 @@
   "jumlah_header_ditambal": 22,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2545,
+    "jumlah_channel_epg": 2541,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
@@ -623,7 +622,6 @@
     "Moslem Channel",
     "Music",
     "News",
-    "News Channel",
     "Nigeria",
     "Norway",
     "Pakistan",
