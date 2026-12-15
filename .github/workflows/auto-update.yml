@@ -496,8 +496,9 @@ jobs:
           EPG_CHANNELS=$(grep -c '<channel ' epg.xml 2>/dev/null || echo "0")
           git commit -m "auto-update: Playlist + OTT + EPG ($CHANNEL_COUNT ch, $OTT_CHANNEL_COUNT OTT, $EPG_CHANNELS EPG) - $COMMIT_DATE"
           # main bisa maju selama run (push manual saat pipeline berjalan);
-          # rebase dulu supaya push tidak ditolak non-fast-forward.
-          git pull --rebase origin "${GITHUB_REF_NAME:-main}"
+          # rebase dulu supaya push tidak ditolak non-fast-forward. --autostash
+          # menyimpan sementara file hasil generate yang tidak di-commit.
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
           git push
 
       - name: Summary
