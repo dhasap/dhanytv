@@ -46,7 +46,7 @@ Channel berheader/DRM otomatis lewat proxy; channel HLS biasa tetap langsung.
   `unsafe-inline` di script → injeksi script diblokir. (Logo gagal-load di-fallback via
   event listener, bukan `onerror` inline.)
 - `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`,
-  `Referrer-Policy: no-referrer`, `Permissions-Policy` mematikan kamera/mic/geo, `object-src 'none'`.
+  `Referrer-Policy: strict-origin-when-cross-origin` (hanya origin situs yang terkirim; proxy butuh ini untuk player native Safari), `Permissions-Policy` mematikan kamera/mic/geo, `object-src 'none'`.
 - Logo `http://` otomatis ditolak (anti mixed-content) → fallback ke inisial.
 - Atribut M3U/EPG di-escape sebelum render (anti-XSS dari nama/logo channel).
 

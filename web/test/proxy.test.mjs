@@ -41,3 +41,14 @@ test('parser M3U tidak crash pada "%" yang bukan escape di pipe header', () => {
   assert.equal(list.length, 2);
   assert.equal(list[0].headers['User-Agent'], 'Agent 100%');
 });
+
+test('player native Safari (hanya Referer origin situs, tanpa Origin) diterima proxy', async () => {
+  const env = { ALLOWED_ORIGINS: 'https://dhanytv.pages.dev' };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response('#EXTM3U\nseg.ts\n', { headers: { 'Content-Type': 'application/vnd.apple.mpegurl' } });
+  try {
+    const r = await worker.fetch(new Request('https://px.example/?url=https://cdn.example/a.m3u8', {
+      headers: { Referer: 'https://dhanytv.pages.dev/' } }), env);
+    assert.equal(r.status, 200);
+  } finally { globalThis.fetch = realFetch; }
+});

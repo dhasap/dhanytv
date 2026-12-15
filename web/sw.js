@@ -7,7 +7,7 @@
    - Playlist/EPG (raw.githubusercontent) → network-first (data harus fresh), fallback cache.
    - Stream (.ts/.m4s/.m3u8/.mpd) & proxy → JANGAN di-cache (live, besar).
 */
-const VERSION = 'dhany-v2';
+const VERSION = 'dhany-v3';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-rt`;
 
@@ -21,6 +21,7 @@ const SHELL_ASSETS = [
   './src/lib/epgWorker.js',
   './src/lib/player.js',
   './src/lib/proxy.js',
+  './src/lib/nav.js',
   './manifest.webmanifest',
   './public/icon-192.png',
   './public/icon-512.png',

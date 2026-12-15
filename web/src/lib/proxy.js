@@ -44,11 +44,23 @@ export function isCorsOpen(url) {
   try { return CORS_OK.test(new URL(url).host); } catch { return false; }
 }
 
-// Channel butuh proxy bila punya header khusus — kecuali URL-nya sudah CORS-terbuka.
+// Stream http:// di halaman https diblokir browser (mixed content). Lewat
+// proxy (https) stream itu tetap bisa diputar.
+export function isMixedContent(url) {
+  const pageProto = (typeof location !== 'undefined' && location && location.protocol) || '';
+  return pageProto === 'https:' && /^http:\/\//i.test(String(url || ''));
+}
+
+// Channel butuh header khusus — kecuali URL-nya sudah CORS-terbuka.
+export function needsHeaders(channel) {
+  if (!channel || isCorsOpen(channel.url)) return false;
+  return !!channel.headers && Object.keys(channel.headers).length > 0;
+}
+
+// Channel butuh proxy bila butuh header khusus ATAU memakai http:// di situs https.
 export function needsProxy(channel) {
   if (!channel) return false;
-  if (isCorsOpen(channel.url)) return false;
-  return !!channel.headers && Object.keys(channel.headers).length > 0;
+  return needsHeaders(channel) || isMixedContent(channel.url);
 }
 
 /**

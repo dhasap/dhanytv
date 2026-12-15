@@ -3,6 +3,7 @@ import { parseM3U, groupSummary } from './lib/m3u.js';
 import { EpgStore, fmtTime } from './lib/epg.js';
 import { Player } from './lib/player.js';
 import { getProxyBase, setProxyBase, needsProxy, hasProxy } from './lib/proxy.js';
+import { groupClickAction, nextTheme } from './lib/nav.js';
 
 const REPO = 'https://raw.githubusercontent.com/dhasap/dhanytv/main';
 const SOURCES = {
@@ -170,7 +171,13 @@ function renderHome() {
       </main>
     </div>`;
 
-  $$('[data-group]').forEach((b) => b.addEventListener('click', () => { state.filterGroup = b.dataset.group; location.hash = ''; renderHome(); }));
+  $$('[data-group]').forEach((b) => b.addEventListener('click', () => {
+    const g = b.dataset.group;
+    const act = groupClickAction(g, location.hash);
+    state.filterGroup = g;
+    if (act.hash) location.hash = act.hash; // route() yang merender
+    else { renderHome(); setActiveNav(g === '__fav' ? 'favorit' : ''); }
+  }));
   if (showRows) renderLiveRow();
   bindRowClicks();
   paintGrid();
@@ -590,10 +597,11 @@ function initTheme() {
   document.documentElement.classList.toggle('light', !dark);
 }
 function toggleTheme() {
-  const light = document.documentElement.classList.contains('light');
-  const dark = !light;
-  document.documentElement.classList.toggle('light', !dark);
-  localStorage.setItem('dhany_theme', dark ? 'dark' : 'light');
+  // Dulu `dark = !light` lalu toggle('light', !dark) memasang tema yang sama
+  // lagi, jadi tombol tema tidak pernah mengganti apa pun.
+  const theme = nextTheme(document.documentElement.classList.contains('light'));
+  document.documentElement.classList.toggle('light', theme === 'light');
+  try { localStorage.setItem('dhany_theme', theme); } catch {}
 }
 function registerSW() {
   if ('serviceWorker' in navigator) {

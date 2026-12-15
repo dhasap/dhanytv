@@ -42,7 +42,7 @@ jobs:
           echo "=== Unit test pengurutan & generator Televizo ==="
           python3 -m unittest discover -s update-script/tests -v
           echo "=== Unit test parser M3U web player ==="
-          node --test web/test/m3u.test.mjs web/test/proxy.test.mjs
+          node --test web/test/m3u.test.mjs web/test/proxy.test.mjs web/test/web.test.mjs
 
       - name: Download Latest Source
         env:
@@ -60,15 +60,26 @@ jobs:
           # Appended to the combined source so merge_source.py ingests both.
           if [ -n "$SRC2" ]; then
             echo "Mengunduh sumber sekunder..."
-            # Unduh ke file sementara dulu: curl exit 0 juga pada HTTP 404/500,
-            # jadi validasi isi sebelum ditempel ke source_latest.m3u.
-            if curl -sSfL "$SRC2" -o src2.tmp && grep -q '^#EXTM3U' src2.tmp; then
-              printf '\n' >> source_latest.m3u
-              cat src2.tmp >> source_latest.m3u
-              echo "Sumber sekunder ditambahkan ($(grep -c '#EXTINF' src2.tmp || true) entri)."
-            else
-              echo "WARNING: sumber sekunder gagal/tidak valid (dilewati)."
-            fi
+            # Unduh ke file sementara, lalu validasi isi sebelum ditempel ke
+            # source_latest.m3u. Kode HTTP dicatat supaya penyebab gagal terlihat.
+            SRC2_CODE=$(curl -sSL "$SRC2" -o src2.tmp -w '%{http_code}' || echo "000")
+            [ -f src2.tmp ] || : > src2.tmp
+            # Sejak 27 Nov sumber ini selalu "tidak valid" karena cek lama
+            # (grep '^#EXTM3U') gagal bila file diawali BOM UTF-8, CR atau baris
+            # kosong, padahal sumber utama sudah toleran. Bersihkan dulu.
+            sed -i '1s/^\xEF\xBB\xBF//; s/\r$//' src2.tmp
+            SRC2_FIRST=$(grep -m1 -v '^[[:space:]]*$' src2.tmp | sed 's/^[[:space:]]*//' || true)
+            case "$SRC2_CODE:$SRC2_FIRST" in
+              2??:'#EXTM3U'*)
+                printf '\n' >> source_latest.m3u
+                cat src2.tmp >> source_latest.m3u
+                echo "Sumber sekunder ditambahkan ($(grep -c '#EXTINF' src2.tmp || true) entri)."
+                ;;
+              *)
+                echo "WARNING: sumber sekunder gagal/tidak valid (dilewati)."
+                echo "  HTTP $SRC2_CODE, $(wc -c < src2.tmp) byte, tipe: $(file -b --mime-type src2.tmp)"
+                ;;
+            esac
             rm -f src2.tmp
           fi
           echo "Download selesai. Ukuran file: $(wc -c < source_latest.m3u) bytes"
