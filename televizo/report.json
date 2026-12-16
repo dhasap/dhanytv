@@ -2,17 +2,17 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2608,
+  "jumlah_masuk": 2603,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2549,
+    "jumlah_keluar": 2545,
     "dibuang_drm": 55,
     "dibuang_tanpa_tvg_id": 0,
-    "dibuang_duplikat": 4
+    "dibuang_duplikat": 3
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
@@ -45,13 +45,6 @@
       "group": "Sports",
       "tvg_id": "beInSports3.id",
       "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/q4u5nwaogz/out/v1/18de6d3e65934f3a8de4358e69eab86c/cenc.mpd",
-      "alasan": "KODIPROP ber-DRM (ClearKey)"
-    },
-    {
-      "nama": "NBA TV",
-      "group": "Sports",
-      "tvg_id": "auto.nba.tv",
-      "url": "https://otte.live.fly.ww.aiv-cdn.net/dub-nitro/live/clients/dash/enc/2jbycgm3g3/out/v1/066dd9325648468c9ecdc8b272370931/cenc.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
@@ -321,6 +314,13 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
+      "nama": "TENNIS 2 FHD",
+      "group": "Sports",
+      "tvg_id": "auto.tennis.2.fhd",
+      "url": "https://otte.live.fly.ww.aiv-cdn.net/dub-nitro/live/clients/dash/enc/2jbycgm3g3/out/v1/066dd9325648468c9ecdc8b272370931/cenc.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
       "nama": "TSN 1",
       "group": "Sports",
       "tvg_id": "TSN 1",
@@ -414,12 +414,6 @@
   ],
   "tanpa_tvg_id_dibuang": [],
   "duplikat_dibuang": [
-    {
-      "nama": "NET TV",
-      "tvg_id": "5486",
-      "url": "https://astatv.karaa.web.id/api/s/5486.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
     {
       "nama": "Jawa Pos TV",
       "tvg_id": "JawaPosTV.id",
@@ -763,7 +757,7 @@
   "jumlah_header_ditambal": 24,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2608,
+    "jumlah_channel_epg": 2603,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
