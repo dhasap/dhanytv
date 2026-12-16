@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2597,
+  "jumlah_masuk": 2608,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2538,
+    "jumlah_keluar": 2549,
     "dibuang_drm": 55,
     "dibuang_tanpa_tvg_id": 0,
     "dibuang_duplikat": 4
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 182,
+    "jumlah_keluar": 186,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 186
+    "jumlah_kandidat_indonesia": 190
   },
   "drm_dibuang": [
     {
@@ -561,6 +561,18 @@
       ]
     },
     {
+      "nama": "TV Tokyo",
+      "tvg_id": "TVTokyo.jp@JOTXDTV",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://mov3.co/",
+        "#EXTVLCOPT:http-referer=https://mov3.co/"
+      ]
+    },
+    {
       "nama": "America TV (720p)",
       "tvg_id": "AmericaTV.ar@SD",
       "alasan": [
@@ -724,18 +736,6 @@
       ]
     },
     {
-      "nama": "Bem Mais TV (1080p)",
-      "tvg_id": "BemMaisTV.br@HD",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://bemmaistv.com.br/",
-        "#EXTVLCOPT:http-referer=https://bemmaistv.com.br/"
-      ]
-    },
-    {
       "nama": "CGNTV Japan (1080p)",
       "tvg_id": "CGNTVJapan.jp@SD",
       "alasan": [
@@ -763,7 +763,7 @@
   "jumlah_header_ditambal": 24,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2597,
+    "jumlah_channel_epg": 2608,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
