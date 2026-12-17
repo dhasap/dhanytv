@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2642,
+  "jumlah_masuk": 2605,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2583,
+    "jumlah_keluar": 2547,
     "dibuang_drm": 55,
     "dibuang_tanpa_tvg_id": 0,
-    "dibuang_duplikat": 4
+    "dibuang_duplikat": 3
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 188,
+    "jumlah_keluar": 181,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 192
+    "jumlah_kandidat_indonesia": 185
   },
   "drm_dibuang": [
     {
@@ -52,13 +52,6 @@
       "group": "Sports",
       "tvg_id": "auto.nba.tv",
       "url": "https://otte.live.fly.ww.aiv-cdn.net/dub-nitro/live/clients/dash/enc/2jbycgm3g3/out/v1/066dd9325648468c9ecdc8b272370931/cenc.mpd",
-      "alasan": "KODIPROP ber-DRM (ClearKey)"
-    },
-    {
-      "nama": "HANACARAKA TV",
-      "group": "Local Channels",
-      "tvg_id": "auto.hanacaraka.tv",
-      "url": "https://d1vckova5fh9mt.cloudfront.net/out/v1/17c724036c5f4615bd0b8093126b5c44/index.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
@@ -132,13 +125,6 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "Miramax Film",
-      "group": "Premium Movies",
-      "tvg_id": "auto.miramax.film",
-      "url": "https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/jkep4tcfuk/out/v1/13282695f8bb45ae9912e9321bba21b8/cenc.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
-    },
-    {
       "nama": "Movies Now HD",
       "group": "Premium Movies",
       "tvg_id": "auto.movies.now",
@@ -157,13 +143,6 @@
       "group": "Documentary",
       "tvg_id": "NAT_GEO_SHARKS",
       "url": "https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/c9sshqw4lf/out/v1/6173f88d0c4e440bb3071a1e89d3a541/cenc.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
-    },
-    {
-      "nama": "Travel and Adventure",
-      "group": "Entertainment",
-      "tvg_id": "TRAVEL_AND_ADVENTURE",
-      "url": "https://a76aivottlinear-a.akamaihd.net/OTTB/pdx-nitro/live/clients/dash/enc/wrc2mmbfhf/out/v1/6b5f96b0ac5c4e6f9306f9606432ae87/cenc.mpd?encoding=segmentBase",
       "alasan": "penanda DRM pada URL (cenc)"
     },
     {
@@ -202,6 +181,20 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
+      "nama": "Sangaji TV (720p) [Not 24/7]",
+      "group": "Local Channels",
+      "tvg_id": "SangajiTV.id@SD",
+      "url": "https://d1vckova5fh9mt.cloudfront.net/out/v1/17c724036c5f4615bd0b8093126b5c44/index.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
+      "nama": "ESPN 4",
+      "group": "Sports",
+      "tvg_id": "auto.espn.4",
+      "url": "https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/3b7qwiqzk3/out/v1/9f14895badca43e6a716db021dcd0c31/cenc.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
       "nama": "F1 TV",
       "group": "Sports",
       "tvg_id": "plex.tv.F1.Channel.plex",
@@ -220,13 +213,6 @@
       "group": "Sports",
       "tvg_id": "auto.fancode.tv.2",
       "url": "https://a166aivottlinear-a.akamaihd.net/OTTB/sin-nitro/live/clients/dash/enc/inpyms8ezu/out/v1/1084d5c9a97a4c5b9f9554c88f486646/cenc.mpd",
-      "alasan": "KODIPROP ber-DRM (ClearKey)"
-    },
-    {
-      "nama": "FUBO SPORTS 1",
-      "group": "Sports",
-      "tvg_id": "auto.fubo.sports.1",
-      "url": "https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/3b7qwiqzk3/out/v1/9f14895badca43e6a716db021dcd0c31/cenc.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
@@ -370,6 +356,13 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
+      "nama": "Cineedge (2)",
+      "group": "Premium Movies",
+      "tvg_id": "CinemachiAction.uk@SD",
+      "url": "https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/jkep4tcfuk/out/v1/13282695f8bb45ae9912e9321bba21b8/cenc.mpd",
+      "alasan": "penanda DRM pada URL (cenc)"
+    },
+    {
       "nama": "MN+ HD",
       "group": "Premium Movies",
       "tvg_id": "auto.mn",
@@ -384,11 +377,18 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "ABC Kids Play Music",
+      "nama": "ABC Cartoons",
       "group": "Kids",
-      "tvg_id": "auto.abc.kids.play.music",
+      "tvg_id": "auto.abc.cartoons",
       "url": "https://a77aivottepl-a.akamaihd.net/pdx-nitro/live/clients/dash/enc/zuf794yutz/out/v1/ca3534bfe4f148298b36719204d108e0/cenc.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
+      "nama": "BBC LIFESTYLE",
+      "group": "Entertainment",
+      "tvg_id": "auto.bbc.lifestyle",
+      "url": "https://a76aivottlinear-a.akamaihd.net/OTTB/pdx-nitro/live/clients/dash/enc/wrc2mmbfhf/out/v1/6b5f96b0ac5c4e6f9306f9606432ae87/cenc.mpd?encoding=segmentBase",
+      "alasan": "penanda DRM pada URL (cenc)"
     },
     {
       "nama": "Home Crasher",
@@ -398,28 +398,22 @@
       "alasan": "penanda DRM pada URL (cenc)"
     },
     {
+      "nama": "TLC HD",
+      "group": "Entertainment",
+      "tvg_id": "TLCSoutheastAsia.sg@SD",
+      "url": "https://cdnjktbpid26.cubmu.com/epyctx01-aaf7e583a80211de0b2b2f9dcbed0bf9/dash/330-aW5zZXJ0LWNoLXNjdGUzNQ/live.mpd?signature=MzM1NmY5NzkyZDc3MGI5YmNkNmIzZmYwZmM4OWVhYjc=&time=77777777777&device_id=oTUsDpAKOAeq_K-iY9vGfhiqWorUVlGQ4rLTsogqNAVNXXz3Qw",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
       "nama": "BIOSKOP INDONESIA",
       "group": "Indonesian Entertainment & Movies",
       "tvg_id": "BioskopIndonesia.id@SD",
       "url": "https://cdnjktbpid26.cubmu.com/epyctx01-aaf7e583a80211de0b2b2f9dcbed0bf9/dash/230-Ymlvc2tvcC1pbmRvbmVzaWEtc2N0ZTM1/bioskop-indonesia/live.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
-    },
-    {
-      "nama": "Indonesia Movie Channel (Vision+)",
-      "group": "Indonesian Entertainment & Movies",
-      "tvg_id": "IMC.id@SD",
-      "url": "https://cdnjktbpid26.cubmu.com/epyctx01-aaf7e583a80211de0b2b2f9dcbed0bf9/dash/330-aW5zZXJ0LWNoLXNjdGUzNQ/live.mpd?signature=MzM1NmY5NzkyZDc3MGI5YmNkNmIzZmYwZmM4OWVhYjc=&time=77777777777&device_id=oTUsDpAKOAeq_K-iY9vGfhiqWorUVlGQ4rLTsogqNAVNXXz3Qw",
-      "alasan": "KODIPROP ber-DRM (Widevine)"
     }
   ],
   "tanpa_tvg_id_dibuang": [],
   "duplikat_dibuang": [
-    {
-      "nama": "NET TV",
-      "tvg_id": "5486",
-      "url": "https://astatv.karaa.web.id/api/s/5486.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
     {
       "nama": "Jawa Pos TV",
       "tvg_id": "JawaPosTV.id",
@@ -561,18 +555,6 @@
       ]
     },
     {
-      "nama": "Nippon TV",
-      "tvg_id": "NipponTV.jp@JOAXDTV",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://mov3.co/",
-        "#EXTVLCOPT:http-referer=https://mov3.co/"
-      ]
-    },
-    {
       "nama": "TV Tokyo",
       "tvg_id": "TVTokyo.jp@JOTXDTV",
       "alasan": [
@@ -709,21 +691,6 @@
       ]
     },
     {
-      "nama": "Cineedge (2)",
-      "tvg_id": "CinemachiAction.uk@SD",
-      "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP",
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 6.1; rv:109.0) Gecko/20100101 Firefox/115.0",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-origin=https://www.dens.tv"
-      ]
-    },
-    {
       "nama": "Dens ShowBiz (DensTV)",
       "tvg_id": "Dens ShowBiz",
       "alasan": [
@@ -739,6 +706,18 @@
       ]
     },
     {
+      "nama": "Music Information Channel (720p)",
+      "tvg_id": "MusicInformationChannel.id@SD",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://mic-indo.com/live",
+        "#EXTVLCOPT:http-referer=https://mic-indo.com/live"
+      ]
+    },
+    {
       "nama": "Stara TV Cianjur (720p)",
       "tvg_id": "StaraTV.id@Cianjur",
       "alasan": [
@@ -751,45 +730,6 @@
       ]
     },
     {
-      "nama": "Stara TV Malang (1080p)",
-      "tvg_id": "pop/dangdut",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://malang.staratv.id/",
-        "#EXTVLCOPT:http-referer=https://malang.staratv.id/"
-      ]
-    },
-    {
-      "nama": "Dens Learning & Knowledge (DensTV)",
-      "tvg_id": "auto.dens.learning.knowledge",
-      "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP",
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-origin=https://www.dens.tv"
-      ]
-    },
-    {
-      "nama": "AWTV (1080p) [Geo-blocked]",
-      "tvg_id": "AWTV.br@HD",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://awtv.com.br",
-        "#EXTVLCOPT:http-referer=https://awtv.com.br"
-      ]
-    },
-    {
       "nama": "CGNTV Japan (1080p)",
       "tvg_id": "CGNTVJapan.jp@SD",
       "alasan": [
@@ -799,16 +739,6 @@
       "ditambahkan": [
         "#EXTVLCOPT:http-referrer=http://japan.cgntv.net/HD_player_jp.html",
         "#EXTVLCOPT:http-referer=http://japan.cgntv.net/HD_player_jp.html"
-      ]
-    },
-    {
-      "nama": "MNB World (1080p)",
-      "tvg_id": "MNBWorld.mn@SD",
-      "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
       ]
     },
     {
@@ -834,10 +764,10 @@
       ]
     }
   ],
-  "jumlah_header_ditambal": 30,
+  "jumlah_header_ditambal": 25,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2642,
+    "jumlah_channel_epg": 2605,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
