@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2605,
+  "jumlah_masuk": 2613,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2547,
+    "jumlah_keluar": 2554,
     "dibuang_drm": 55,
     "dibuang_tanpa_tvg_id": 0,
-    "dibuang_duplikat": 3
+    "dibuang_duplikat": 4
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 181,
+    "jumlah_keluar": 185,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 185
+    "jumlah_kandidat_indonesia": 189
   },
   "drm_dibuang": [
     {
@@ -183,7 +183,7 @@
     {
       "nama": "Sangaji TV (720p) [Not 24/7]",
       "group": "Local Channels",
-      "tvg_id": "SangajiTV.id@SD",
+      "tvg_id": "auto.sangaji.tv.720p.not.24.7",
       "url": "https://d1vckova5fh9mt.cloudfront.net/out/v1/17c724036c5f4615bd0b8093126b5c44/index.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
@@ -415,6 +415,12 @@
   "tanpa_tvg_id_dibuang": [],
   "duplikat_dibuang": [
     {
+      "nama": "NET TV",
+      "tvg_id": "5486",
+      "url": "https://astatv.karaa.web.id/api/s/5486.m3u8",
+      "alasan": "URL sudah dipakai entri lain"
+    },
+    {
       "nama": "Jawa Pos TV",
       "tvg_id": "JawaPosTV.id",
       "url": "http://122.248.43.242:1935/JAWAPOSTVJKT/_definst_/myStream/playlist.m3u8",
@@ -567,16 +573,6 @@
       ]
     },
     {
-      "nama": "America TV (720p)",
-      "tvg_id": "AmericaTV.ar@SD",
-      "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/112.0.0.0 Mobile Safari/537.36"
-      ]
-    },
-    {
       "nama": "BN Channel (DensTV)",
       "tvg_id": "BNChannel.id",
       "alasan": [
@@ -706,18 +702,6 @@
       ]
     },
     {
-      "nama": "Music Information Channel (720p)",
-      "tvg_id": "MusicInformationChannel.id@SD",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://mic-indo.com/live",
-        "#EXTVLCOPT:http-referer=https://mic-indo.com/live"
-      ]
-    },
-    {
       "nama": "Stara TV Cianjur (720p)",
       "tvg_id": "StaraTV.id@Cianjur",
       "alasan": [
@@ -727,6 +711,18 @@
       "ditambahkan": [
         "#EXTVLCOPT:http-referrer=https://cianjur.staratv.id/",
         "#EXTVLCOPT:http-referer=https://cianjur.staratv.id/"
+      ]
+    },
+    {
+      "nama": "Stara TV Malang (1080p)",
+      "tvg_id": "pop/dangdut",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://malang.staratv.id/",
+        "#EXTVLCOPT:http-referer=https://malang.staratv.id/"
       ]
     },
     {
@@ -764,10 +760,10 @@
       ]
     }
   ],
-  "jumlah_header_ditambal": 25,
+  "jumlah_header_ditambal": 24,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2605,
+    "jumlah_channel_epg": 2613,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
