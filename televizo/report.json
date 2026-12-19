@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2607,
+  "jumlah_masuk": 2619,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2548,
+    "jumlah_keluar": 2559,
     "dibuang_drm": 55,
     "dibuang_tanpa_tvg_id": 0,
-    "dibuang_duplikat": 4
+    "dibuang_duplikat": 5
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 182,
+    "jumlah_keluar": 186,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 186
+    "jumlah_kandidat_indonesia": 190
   },
   "drm_dibuang": [
     {
@@ -437,6 +437,12 @@
       "tvg_id": "beINSportsXtraEspanol.us",
       "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
       "alasan": "URL sudah dipakai entri lain"
+    },
+    {
+      "nama": "Avatar (Germany)",
+      "tvg_id": "Avatar.de@GB",
+      "url": "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8",
+      "alasan": "URL sudah dipakai entri lain"
     }
   ],
   "header_ditambal": [
@@ -773,7 +779,7 @@
   "jumlah_header_ditambal": 25,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2607,
+    "jumlah_channel_epg": 2619,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
