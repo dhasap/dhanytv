@@ -2,14 +2,14 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2619,
+  "jumlah_masuk": 2616,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2559,
+    "jumlah_keluar": 2556,
     "dibuang_drm": 55,
     "dibuang_tanpa_tvg_id": 0,
     "dibuang_duplikat": 5
@@ -579,16 +579,6 @@
       ]
     },
     {
-      "nama": "America TV (720p)",
-      "tvg_id": "AmericaTV.ar@SD",
-      "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/112.0.0.0 Mobile Safari/537.36"
-      ]
-    },
-    {
       "nama": "BN Channel (DensTV)",
       "tvg_id": "BNChannel.id",
       "alasan": [
@@ -776,10 +766,10 @@
       ]
     }
   ],
-  "jumlah_header_ditambal": 25,
+  "jumlah_header_ditambal": 24,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2619,
+    "jumlah_channel_epg": 2616,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
