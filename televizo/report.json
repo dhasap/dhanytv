@@ -16,14 +16,14 @@
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 186,
+    "jumlah_keluar": 180,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 190
+    "jumlah_kandidat_indonesia": 184
   },
   "drm_dibuang": [
     {
@@ -742,6 +742,20 @@
       ]
     },
     {
+      "nama": "A24 (720p)",
+      "tvg_id": "A24.ar@SD",
+      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0 Win64 x64) AppleWebKit/537.36 (KHTML like Gecko) Chrome/109.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-referrer=https://vmf.edge-apps.net/",
+        "#EXTVLCOPT:http-referer=https://vmf.edge-apps.net/"
+      ]
+    },
+    {
       "nama": "CGNTV Japan (1080p)",
       "tvg_id": "CGNTVJapan.jp@SD",
       "alasan": [
@@ -776,7 +790,7 @@
       ]
     }
   ],
-  "jumlah_header_ditambal": 25,
+  "jumlah_header_ditambal": 26,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
     "jumlah_channel_epg": 2614,
