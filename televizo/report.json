@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2605,
+  "jumlah_masuk": 2608,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2545,
-    "dibuang_drm": 55,
+    "jumlah_keluar": 2549,
+    "dibuang_drm": 54,
     "dibuang_tanpa_tvg_id": 0,
     "dibuang_duplikat": 5
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 177,
+    "jumlah_keluar": 182,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 181
+    "jumlah_kandidat_indonesia": 186
   },
   "drm_dibuang": [
     {
@@ -183,7 +183,7 @@
     {
       "nama": "Sangaji TV (720p) [Not 24/7]",
       "group": "Local Channels",
-      "tvg_id": "SangajiTV.id@SD",
+      "tvg_id": "auto.sangaji.tv.720p.not.24.7",
       "url": "https://d1vckova5fh9mt.cloudfront.net/out/v1/17c724036c5f4615bd0b8093126b5c44/index.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
@@ -402,13 +402,6 @@
       "group": "Entertainment",
       "tvg_id": "TLCSoutheastAsia.sg@SD",
       "url": "https://cdnjktbpid26.cubmu.com/epyctx01-aaf7e583a80211de0b2b2f9dcbed0bf9/dash/330-aW5zZXJ0LWNoLXNjdGUzNQ/live.mpd?signature=MzM1NmY5NzkyZDc3MGI5YmNkNmIzZmYwZmM4OWVhYjc=&time=77777777777&device_id=oTUsDpAKOAeq_K-iY9vGfhiqWorUVlGQ4rLTsogqNAVNXXz3Qw",
-      "alasan": "KODIPROP ber-DRM (ClearKey)"
-    },
-    {
-      "nama": "BIOSKOP INDONESIA",
-      "group": "Indonesian Entertainment & Movies",
-      "tvg_id": "BioskopIndonesia.id@SD",
-      "url": "https://cdnjktbpid26.cubmu.com/epyctx01-aaf7e583a80211de0b2b2f9dcbed0bf9/dash/230-Ymlvc2tvcC1pbmRvbmVzaWEtc2N0ZTM1/bioskop-indonesia/live.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     }
   ],
@@ -718,18 +711,6 @@
       ]
     },
     {
-      "nama": "Music Information Channel (720p)",
-      "tvg_id": "MusicInformationChannel.id@SD",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://mic-indo.com/live",
-        "#EXTVLCOPT:http-referer=https://mic-indo.com/live"
-      ]
-    },
-    {
       "nama": "Stara TV Cianjur (720p)",
       "tvg_id": "StaraTV.id@Cianjur",
       "alasan": [
@@ -739,6 +720,18 @@
       "ditambahkan": [
         "#EXTVLCOPT:http-referrer=https://cianjur.staratv.id/",
         "#EXTVLCOPT:http-referer=https://cianjur.staratv.id/"
+      ]
+    },
+    {
+      "nama": "Stara TV Malang (1080p)",
+      "tvg_id": "pop/dangdut",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://malang.staratv.id/",
+        "#EXTVLCOPT:http-referer=https://malang.staratv.id/"
       ]
     },
     {
@@ -793,7 +786,7 @@
   "jumlah_header_ditambal": 26,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2605,
+    "jumlah_channel_epg": 2608,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
