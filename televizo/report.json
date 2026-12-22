@@ -2,14 +2,14 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2608,
+  "jumlah_masuk": 2606,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2549,
+    "jumlah_keluar": 2547,
     "dibuang_drm": 54,
     "dibuang_tanpa_tvg_id": 0,
     "dibuang_duplikat": 5
@@ -377,9 +377,9 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "VTV",
+      "nama": "ABC Cartoons",
       "group": "Kids",
-      "tvg_id": "auto.vtv",
+      "tvg_id": "auto.abc.cartoons",
       "url": "https://a77aivottepl-a.akamaihd.net/pdx-nitro/live/clients/dash/enc/zuf794yutz/out/v1/ca3534bfe4f148298b36719204d108e0/cenc.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
@@ -711,6 +711,18 @@
       ]
     },
     {
+      "nama": "Music Information Channel (720p)",
+      "tvg_id": "MusicInformationChannel.id@SD",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://mic-indo.com/live",
+        "#EXTVLCOPT:http-referer=https://mic-indo.com/live"
+      ]
+    },
+    {
       "nama": "Stara TV Cianjur (720p)",
       "tvg_id": "StaraTV.id@Cianjur",
       "alasan": [
@@ -720,18 +732,6 @@
       "ditambahkan": [
         "#EXTVLCOPT:http-referrer=https://cianjur.staratv.id/",
         "#EXTVLCOPT:http-referer=https://cianjur.staratv.id/"
-      ]
-    },
-    {
-      "nama": "Stara TV Malang (1080p)",
-      "tvg_id": "pop/dangdut",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://malang.staratv.id/",
-        "#EXTVLCOPT:http-referer=https://malang.staratv.id/"
       ]
     },
     {
@@ -786,7 +786,7 @@
   "jumlah_header_ditambal": 26,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2608,
+    "jumlah_channel_epg": 2606,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
