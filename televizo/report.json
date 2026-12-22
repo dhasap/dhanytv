@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2606,
+  "jumlah_masuk": 2646,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2547,
+    "jumlah_keluar": 2588,
     "dibuang_drm": 54,
     "dibuang_tanpa_tvg_id": 0,
-    "dibuang_duplikat": 5
+    "dibuang_duplikat": 4
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 182,
+    "jumlah_keluar": 178,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 186
+    "jumlah_kandidat_indonesia": 182
   },
   "drm_dibuang": [
     {
@@ -377,9 +377,9 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "ABC Cartoons",
+      "nama": "VTV",
       "group": "Kids",
-      "tvg_id": "auto.abc.cartoons",
+      "tvg_id": "auto.vtv",
       "url": "https://a77aivottepl-a.akamaihd.net/pdx-nitro/live/clients/dash/enc/zuf794yutz/out/v1/ca3534bfe4f148298b36719204d108e0/cenc.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
@@ -429,12 +429,6 @@
       "nama": "beIN Sports Xtra Español",
       "tvg_id": "beINSportsXtraEspanol.us",
       "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "Avatar (Germany)",
-      "tvg_id": "Avatar.de@GB",
-      "url": "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8",
       "alasan": "URL sudah dipakai entri lain"
     }
   ],
@@ -560,8 +554,8 @@
       ]
     },
     {
-      "nama": "TV Tokyo",
-      "tvg_id": "TVTokyo.jp@JOTXDTV",
+      "nama": "Nippon TV",
+      "tvg_id": "NipponTV.jp@JOAXDTV",
       "alasan": [
         "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
@@ -572,13 +566,15 @@
       ]
     },
     {
-      "nama": "America TV (720p)",
-      "tvg_id": "AmericaTV.ar@SD",
+      "nama": "TV Tokyo",
+      "tvg_id": "TVTokyo.jp@JOTXDTV",
       "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP"
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/112.0.0.0 Mobile Safari/537.36"
+        "#EXTVLCOPT:http-referrer=https://mov3.co/",
+        "#EXTVLCOPT:http-referer=https://mov3.co/"
       ]
     },
     {
@@ -735,17 +731,41 @@
       ]
     },
     {
-      "nama": "A24 (720p)",
-      "tvg_id": "A24.ar@SD",
+      "nama": "Canal 3 Arroyito (1080p)",
+      "tvg_id": "Canal3Arroyito.ar@SD",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://canal3.cespalarroyito.coop/",
+        "#EXTVLCOPT:http-referer=https://canal3.cespalarroyito.coop/"
+      ]
+    },
+    {
+      "nama": "Bem Mais TV (1080p)",
+      "tvg_id": "BemMaisTV.br@HD",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://bemmaistv.com.br/",
+        "#EXTVLCOPT:http-referer=https://bemmaistv.com.br/"
+      ]
+    },
+    {
+      "nama": "Trace Brazuca (1090p)",
+      "tvg_id": "TraceBrazuca.fr@SD",
       "alasan": [
         "UA diambil dari KODIPROP/EXTHTTP",
         "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0 Win64 x64) AppleWebKit/537.36 (KHTML like Gecko) Chrome/109.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://vmf.edge-apps.net/",
-        "#EXTVLCOPT:http-referer=https://vmf.edge-apps.net/"
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-referrer=https://trace.plus",
+        "#EXTVLCOPT:http-referer=https://trace.plus"
       ]
     },
     {
@@ -761,6 +781,16 @@
       ]
     },
     {
+      "nama": "MNB World (1080p)",
+      "tvg_id": "MNBWorld.mn@SD",
+      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
+      ]
+    },
+    {
       "nama": "Approval TV (720p)",
       "tvg_id": "ApprovalTV.ng@HD",
       "alasan": [
@@ -773,20 +803,48 @@
       ]
     },
     {
-      "nama": "BBC First Turkiye",
-      "tvg_id": "BBCFirst.uk@Turkiye",
+      "nama": "12tv Alicante (1080p)",
+      "tvg_id": "12tvAlicante.es@SD",
       "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP"
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        "#EXTVLCOPT:http-referrer=https://www.12tv.es/",
+        "#EXTVLCOPT:http-referer=https://www.12tv.es/"
+      ]
+    },
+    {
+      "nama": "Trace UK (1080p)",
+      "tvg_id": "TraceUK.uk@HD",
+      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-referrer=https://trace.plus",
+        "#EXTVLCOPT:http-referer=https://trace.plus"
+      ]
+    },
+    {
+      "nama": "Univision WGBO-DT (2160p)",
+      "tvg_id": "Univision.us@WGBODT",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=http://tv.univision.com/player/channel/univision-chicago",
+        "#EXTVLCOPT:http-referer=http://tv.univision.com/player/channel/univision-chicago"
       ]
     }
   ],
-  "jumlah_header_ditambal": 26,
+  "jumlah_header_ditambal": 31,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2606,
+    "jumlah_channel_epg": 2646,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
@@ -822,7 +880,6 @@
     "Kenya",
     "Kids",
     "Korea",
-    "Lifestyle",
     "Local Channels",
     "Malaysia",
     "Mexico",
