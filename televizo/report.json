@@ -1,29 +1,29 @@
 {
-  "input": "/tmp/opencode/dhanytv-repo/dhanytv.m3u",
+  "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2702,
+  "jumlah_masuk": 2559,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
-    "file": "/tmp/opencode/dhanytv-repo/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2615,
-    "dibuang_drm": 60,
-    "dibuang_tanpa_tvg_id": 1,
-    "dibuang_duplikat": 26
+    "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
+    "jumlah_keluar": 2488,
+    "dibuang_drm": 65,
+    "dibuang_tanpa_tvg_id": 0,
+    "dibuang_duplikat": 6
   },
   "varian_indonesia": {
-    "file": "/tmp/opencode/dhanytv-repo/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 188,
+    "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
+    "jumlah_keluar": 170,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 193
+    "jumlah_kandidat_indonesia": 175
   },
   "drm_dibuang": [
     {
@@ -55,60 +55,81 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
+      "nama": "EUROSPORT 2",
+      "group": "Sports",
+      "tvg_id": "auto.eurosport.2",
+      "url": "https://dash2.antik.sk/stream/nvidia_eurosport2/playlist_cenc.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
+      "nama": "Channel News Asia (2)",
+      "group": "Singapore",
+      "tvg_id": "auto.channel.news.asia",
+      "url": "https://tglmp03.akamaized.net/out/v1/43856347987b4da3890360b0d18b5dc5/manifest.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
       "nama": "TNT Sports 1",
       "group": "Sports",
       "tvg_id": "TNT Sports",
       "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/rhf2dwosdt/out/v1/ee550d2a68d846c797e6ce4de2e8b76d/cenc.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
       "nama": "TNT Sports 2",
       "group": "Sports",
       "tvg_id": "auto.tnt.sports.2",
       "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
       "nama": "TNT Sports 3",
       "group": "Sports",
       "tvg_id": "auto.tnt.sports.3",
       "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/dev1hjwzh9/out/v1/a5f0ee7ad7b24906b14f43bebbbe4678/cenc.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
       "nama": "TSN SPORTS 1",
       "group": "Sports",
       "tvg_id": "auto.tsn.sports.1",
       "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/w0rehjjrwe/out/v1/69a2a7041395406b970598f61680e7cf/cenc.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
       "nama": "TSN SPORTS 2",
       "group": "Sports",
       "tvg_id": "auto.tsn.sports.2",
       "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cjglydxghe/out/v1/8977baf175da4b94873194613dd3fe55/cenc.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
       "nama": "TSN SPORTS 3",
       "group": "Sports",
       "tvg_id": "auto.tsn.sports.3",
       "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/lsibpqruq1/out/v1/748887d614a84913ba8bcdf3c82823e6/cenc.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
       "nama": "TSN SPORTS 4",
       "group": "Sports",
       "tvg_id": "auto.tsn.sports.4",
       "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/ihys8nw4wv/out/v1/fde190f369484bc6b6117cc16cd82a9f/cenc.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
+      "nama": "TSN SPORTS 5",
+      "group": "Sports",
+      "tvg_id": "auto.tsn.sports.5",
+      "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
       "nama": "FOX Sports 1",
       "group": "Sports",
       "tvg_id": "auto.fox.sports.1",
       "url": "https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/clients/dash/enc/oboxe53wyo/out/v1/f7892a9d706d419a846d738fa22ea33e/cenc.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
       "nama": "FOX Sports 2",
@@ -143,13 +164,20 @@
       "group": "Documentary",
       "tvg_id": "NAT_GEO_SHARKS",
       "url": "https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/c9sshqw4lf/out/v1/6173f88d0c4e440bb3071a1e89d3a541/cenc.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
       "nama": "Suria",
       "group": "Singapore",
       "tvg_id": "Suria",
       "url": "https://tglmp02.akamaized.net/out/v1/0fa7dd7d7b6447478f26db79ea7c5779/manifest.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
+      "nama": "Channel 5",
+      "group": "Singapore",
+      "tvg_id": "Ch 5",
+      "url": "https://tglmp02.akamaized.net/out/v1/a32e566460eb41ce9295b9c45fe25825/manifest.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
@@ -178,6 +206,27 @@
       "group": "Premium Movies",
       "tvg_id": "auto.bbc.first",
       "url": "https://otte.live.fly.ww.aiv-cdn.net/sin-nitro/live/clients/dash/enc/dxhd2i96mn/out/v1/c622abb40a8143d08135f5d8a5fccdc9/cenc.mpd?encoding=segmentBase",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
+      "nama": "Premiere Brazil 4",
+      "group": "Sports",
+      "tvg_id": "2873",
+      "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/tirjor64kh/out/v1/fd2ed9916d994f09a3bd62b64141b9cb/cenc.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
+      "nama": "Premiere Brazil 5",
+      "group": "Sports",
+      "tvg_id": "2874",
+      "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/1obktrybht/out/v1/08265453c8f64d9fbeb3cf43764403a8/cenc.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
+      "nama": "DIRECTV",
+      "group": "Indonesia Channels",
+      "tvg_id": "5393",
+      "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash-sd/enc/hubonmgf5k/out/v1/10560d92577e4917973aa4624124ecd6/cenc-sd.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
@@ -233,7 +282,7 @@
       "nama": "MOTORVISION+ (DensTV)",
       "group": "Sports",
       "tvg_id": "Motorvision",
-      "url": "https://dash2.antik.sk/stream/nvidia_eurosport2/playlist_cenc.mpd",
+      "url": "https://dash2.antik.sk/stream/nvidia_eurosport1/playlist_cenc.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
@@ -244,17 +293,17 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "ONE SPORTS HD",
-      "group": "Sports",
-      "tvg_id": "auto.one.sports",
-      "url": "https://qp-pldt-live-bpk-02-prod.akamaized.net/bpk-tv/cg_onesports_hd/default/index.mpd",
-      "alasan": "KODIPROP ber-DRM (ClearKey)"
-    },
-    {
       "nama": "PREMIER SPORTS",
       "group": "Sports",
       "tvg_id": "auto.premier.sports",
       "url": "https://qp-pldt-live-bpk-02-prod.akamaized.net/bpk-tv/cg_ps_hd1/default/index.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
+      "nama": "Sky Sport F1",
+      "group": "Sports",
+      "tvg_id": "sky.sports.f1.gb",
+      "url": "https://qp-pldt-live-bpk-02-prod.akamaized.net/bpk-tv/cg_onesports_hd/default/index.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
@@ -321,6 +370,13 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
+      "nama": "TENNIS 2 FHD",
+      "group": "Sports",
+      "tvg_id": "auto.tennis.2.fhd",
+      "url": "https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/bfigtl960n/out/v1/5ba5484550e84681bff2e8ca994266c1/cenc.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
       "nama": "TSN 1",
       "group": "Sports",
       "tvg_id": "TSN 1",
@@ -356,11 +412,25 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
+      "nama": "TUDN Cambiale 5",
+      "group": "Sports",
+      "tvg_id": "584",
+      "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/ntkdl68eob/out/v1/bd5dfb7676994383881bc6e71877d29d/cenc.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
+      "nama": "TUDN Deportes",
+      "group": "Sports",
+      "tvg_id": "775",
+      "url": "https://otte.cache.aiv-cdn.net/gru-nitro/live/clients/dash/enc/o2vy4aahsh/out/v1/e293c932745a44dcaf897573dfc53532/cenc.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
       "nama": "Cineedge (2)",
       "group": "Premium Movies",
       "tvg_id": "CinemachiAction.uk@SD",
       "url": "https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/jkep4tcfuk/out/v1/13282695f8bb45ae9912e9321bba21b8/cenc.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
       "nama": "MN+ HD",
@@ -384,18 +454,18 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "BBC LIFESTYLE",
-      "group": "Entertainment",
-      "tvg_id": "auto.bbc.lifestyle",
-      "url": "https://a76aivottlinear-a.akamaihd.net/OTTB/pdx-nitro/live/clients/dash/enc/wrc2mmbfhf/out/v1/6b5f96b0ac5c4e6f9306f9606432ae87/cenc.mpd?encoding=segmentBase",
-      "alasan": "penanda DRM pada URL (cenc)"
-    },
-    {
       "nama": "Home Crasher",
       "group": "Entertainment",
       "tvg_id": "auto.home.crasher",
       "url": "https://a82aivottlinear-a.akamaihd.net/OTTB/PDX/clients/dash-sd/enc/djm9xxvfud/out/v1/745da049932d4db4b5148638ed3c08f0/cenc-sd.mpd",
-      "alasan": "penanda DRM pada URL (cenc)"
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
+      "nama": "NEW KFOOD",
+      "group": "Entertainment",
+      "tvg_id": "auto.new.kfood",
+      "url": "https://a76aivottlinear-a.akamaihd.net/OTTB/pdx-nitro/live/clients/dash/enc/wrc2mmbfhf/out/v1/6b5f96b0ac5c4e6f9306f9606432ae87/cenc.mpd?encoding=segmentBase",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
       "nama": "TLC HD",
@@ -405,97 +475,19 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "VIVO D-Sports 1 AR",
-      "group": "Sports Channels",
-      "tvg_id": "4641",
+      "nama": "Afontovo",
+      "group": "Russia",
+      "tvg_id": "Afontovo.ru@SD",
       "url": "https://otte.cache.aiv-cdn.net/gru-nitro/live/clients/dash-sd/enc/gvy1a4vy7l/out/v1/f2b9732c6f04452492e03f1f849093e7/cenc-sd.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
-    },
-    {
-      "nama": "DIRECTV",
-      "group": "Indonesia Channels",
-      "tvg_id": "5393",
-      "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash-sd/enc/hubonmgf5k/out/v1/10560d92577e4917973aa4624124ecd6/cenc-sd.mpd",
-      "alasan": "KODIPROP ber-DRM (ClearKey)"
-    },
-    {
-      "nama": "Premiere Brazil 4",
-      "group": "Sports",
-      "tvg_id": "2873",
-      "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/tirjor64kh/out/v1/fd2ed9916d994f09a3bd62b64141b9cb/cenc.mpd",
-      "alasan": "KODIPROP ber-DRM (ClearKey)"
-    },
-    {
-      "nama": "Premiere Brazil 5",
-      "group": "Sports",
-      "tvg_id": "2874",
-      "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/1obktrybht/out/v1/08265453c8f64d9fbeb3cf43764403a8/cenc.mpd",
-      "alasan": "KODIPROP ber-DRM (ClearKey)"
-    },
-    {
-      "nama": "TUDN Cambiale 5",
-      "group": "Sports",
-      "tvg_id": "584",
-      "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/ntkdl68eob/out/v1/bd5dfb7676994383881bc6e71877d29d/cenc.mpd",
-      "alasan": "KODIPROP ber-DRM (ClearKey)"
-    },
-    {
-      "nama": "TUDN Deportes",
-      "group": "Sports",
-      "tvg_id": "775",
-      "url": "https://otte.cache.aiv-cdn.net/gru-nitro/live/clients/dash/enc/o2vy4aahsh/out/v1/e293c932745a44dcaf897573dfc53532/cenc.mpd",
-      "alasan": "KODIPROP ber-DRM (ClearKey)"
     }
   ],
-  "tanpa_tvg_id_dibuang": [
-    {
-      "nama": "CNN",
-      "group": "Indonesia Channels",
-      "url": "https://tvsen6.aynaott.com/cnn/index.m3u8",
-      "alasan": "tanpa tvg-id, EPG tidak bisa match"
-    }
-  ],
+  "tanpa_tvg_id_dibuang": [],
   "duplikat_dibuang": [
-    {
-      "nama": "BTV",
-      "tvg_id": "auto.btv",
-      "url": "https://nusantaratv.siar.us/nusantaratv/live/playlist.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "Caruban TV (2)",
-      "tvg_id": "CarubanTV.id@HD",
-      "url": "https://stream.carubantv.id/hls/0/stream.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "PKTV (2)",
-      "tvg_id": "i10037",
-      "url": "https://streaming.id18.tunnel.my.id/hls/stream.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "Salam TV (2)",
-      "tvg_id": "i10042",
-      "url": "https://live.salamtelevisi.com/hls/0/stream.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "Al Ekhbariya (2)",
-      "tvg_id": "2710",
-      "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
     {
       "nama": "Global TV (RCTI+)",
       "tvg_id": "GTV.id@SD",
       "url": "https://linier-gtv.rctiplus.id/gtv-sdi-avc1_1000000=7-mp4a_96000=1.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "I Am Channel (2)",
-      "tvg_id": "i10023",
-      "url": "https://61146e7ab7a66.streamlock.net:8089/tes/1/chunklist.m3u8",
       "alasan": "URL sudah dipakai entri lain"
     },
     {
@@ -505,27 +497,9 @@
       "alasan": "URL sudah dipakai entri lain"
     },
     {
-      "nama": "Stara TV Bojonegoro (720p)",
-      "tvg_id": "StaraTV.id@Bojonegoro",
-      "url": "https://bojonegoro.staratv.id/hls/stream.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
       "nama": "Jawa Pos TV",
       "tvg_id": "JawaPosTV.id",
       "url": "http://122.248.43.242:1935/JAWAPOSTVJKT/_definst_/myStream/playlist.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "ACCDN (1080p)",
-      "tvg_id": "accdn",
-      "url": "https://raycom-accdn-firetv.amagi.tv/playlist.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "ACI Sport TV (2)",
-      "tvg_id": "ACISportTV.it@SD",
-      "url": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8",
       "alasan": "URL sudah dipakai entri lain"
     },
     {
@@ -535,131 +509,32 @@
       "alasan": "URL sudah dipakai entri lain"
     },
     {
-      "nama": "beIN Sports XTRA en Espanol (2)",
-      "tvg_id": "beINSPORTSXTRAenEspanol.us@SD",
-      "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
       "nama": "beIN Sports Xtra Español",
       "tvg_id": "beINSportsXtraEspanol.us",
       "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
       "alasan": "URL sudah dipakai entri lain"
     },
     {
-      "nama": "HTSpor TV (2)",
-      "tvg_id": "HTSporTV.tr@SD",
-      "url": "https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "Inter TV (2)",
-      "tvg_id": "InterTV.it@SD",
-      "url": "https://d3k8wzt41aflvx.cloudfront.net/INTERTV/Live.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "SportsOne",
-      "tvg_id": "auto.sportsone",
-      "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "Trace Sport Stars",
-      "tvg_id": "7220",
-      "url": "https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "Dens ShowBiz (DensTV)",
-      "tvg_id": "Dens ShowBiz",
-      "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h222/02.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "24 Канал (1080p)",
-      "tvg_id": "24",
-      "url": "https://5bf7b725107e5.streamlock.net/kstv/kstv/playlist.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "Hard Rock FM Bali",
-      "tvg_id": "auto.hard.rock.fm.bali",
-      "url": "https://tvstreamcast.com/tawaftv.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "CG Entertainment",
-      "tvg_id": "CGEntertainment.it@SD",
-      "url": "https://cgentertainment-cgtv-1-it.samsung.wurl.tv/playlist.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "BS TV Tokyo",
-      "tvg_id": "auto.bs.tv.tokyo",
-      "url": "https://tvtokyo.mov3.co/hls/tvtokyo.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "CGNTV Japan (2)",
-      "tvg_id": "2705",
-      "url": "https://d2p4mrcwl6ly4.cloudfront.net/out/v1/8d50f69fdbbf411a8d302743e4263716/CGNWebLiveJP.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "360 TV HD",
-      "tvg_id": "619",
-      "url": "https://cdn-evacoder-tv.facecast.io/evacoder_hls_hi/CkxfR1xNUAJwTgtXTBZTAJli/index.m3u8",
+      "nama": "BBC News UK HD (720p)",
+      "tvg_id": "BBCNews.uk@UKHD",
+      "url": "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8",
       "alasan": "URL sudah dipakai entri lain"
     }
   ],
   "header_ditambal": [
     {
-      "nama": "SCTV HD",
-      "tvg_id": "SCTV.id",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
       "nama": "Indosiar HD",
       "tvg_id": "Indosiar.id",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "GTV",
-      "tvg_id": "GTV.id",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.rctiplus.com/",
-        "#EXTVLCOPT:http-referer=https://www.rctiplus.com/"
-      ]
-    },
-    {
-      "nama": "ANTV HD",
-      "tvg_id": "ANTV.id",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.visionplus.id",
-        "#EXTVLCOPT:http-referer=https://www.visionplus.id"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
@@ -741,39 +616,18 @@
       ]
     },
     {
-      "nama": "Hanacaraka TV (Vision+)",
-      "tvg_id": "HanacarakaTV.id",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "Ficom Channel",
-      "tvg_id": "auto.ficom.channel",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://v3.siar.us/",
-        "#EXTVLCOPT:http-referer=https://v3.siar.us/"
-      ]
-    },
-    {
       "nama": "Quran TV",
       "tvg_id": "i10112",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
@@ -792,266 +646,30 @@
       ]
     },
     {
-      "nama": "Banjar TV",
-      "tvg_id": "auto.banjar.tv",
+      "nama": "Caruban TV (1080p)",
+      "tvg_id": "CarubanTV.id@HD",
       "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://banjartv.siar.us/",
-        "#EXTVLCOPT:http-referer=https://banjartv.siar.us/"
+        "#EXTVLCOPT:http-referrer=https://stream.carubantv.id",
+        "#EXTVLCOPT:http-referer=https://stream.carubantv.id"
       ]
     },
     {
-      "nama": "Jambi TV",
-      "tvg_id": "auto.jambi.tv",
+      "nama": "Al Jazeera Arabic",
+      "tvg_id": "AlJazeera.qa@Arabic",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://jambitv.globaldigitalcore.com/",
-        "#EXTVLCOPT:http-referer=https://jambitv.globaldigitalcore.com/"
-      ]
-    },
-    {
-      "nama": "Dhoho TV",
-      "tvg_id": "auto.dhoho.tv",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://dhohotv.siar.us/",
-        "#EXTVLCOPT:http-referer=https://dhohotv.siar.us/"
-      ]
-    },
-    {
-      "nama": "Duta TV",
-      "tvg_id": "i10020",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://dutatv.siar.us/",
-        "#EXTVLCOPT:http-referer=https://dutatv.siar.us/"
-      ]
-    },
-    {
-      "nama": "Caruban TV",
-      "tvg_id": "i10013",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://stream.carubantv.id/",
-        "#EXTVLCOPT:http-referer=https://stream.carubantv.id/"
-      ]
-    },
-    {
-      "nama": "ISTV",
-      "tvg_id": "317",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Madu TV",
-      "tvg_id": "i10032",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://re1.siar.us/",
-        "#EXTVLCOPT:http-referer=https://re1.siar.us/"
-      ]
-    },
-    {
-      "nama": "Efarina TV",
-      "tvg_id": "i10021",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://live.efarinatv.com/",
-        "#EXTVLCOPT:http-referer=https://live.efarinatv.com/"
-      ]
-    },
-    {
-      "nama": "Radar Tasikmalaya TV",
-      "tvg_id": "radar.tasikmalaya.tv",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://v2.siar.us/",
-        "#EXTVLCOPT:http-referer=https://v2.siar.us/"
-      ]
-    },
-    {
-      "nama": "Al Jazeera English (2)",
-      "tvg_id": "i10106",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "Channel News Asia (2)",
-      "tvg_id": "auto.channel.news.asia",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://rtm-player.glueapi.io/",
-        "#EXTVLCOPT:http-referer=https://rtm-player.glueapi.io/"
-      ]
-    },
-    {
-      "nama": "Sky News Extra 1",
-      "tvg_id": "3016",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:138.0) Gecko/20100101 Firefox/138.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Russia Today (Vision+)",
-      "tvg_id": "Russia Today",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "CNBC",
-      "tvg_id": "auto.cnbc",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:148.0) Gecko/20100101 Firefox/148.0",
-        "#EXTVLCOPT:http-referrer=https://www.cnnindonesia.com/",
-        "#EXTVLCOPT:http-referer=https://www.cnnindonesia.com/"
-      ]
-    },
-    {
-      "nama": "Sky News Extra 2",
-      "tvg_id": "3017",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:138.0) Gecko/20100101 Firefox/138.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "TSN SPORTS 5",
-      "tvg_id": "auto.tsn.sports.5",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "DAZN RINGSIDE",
-      "tvg_id": "auto.dazn.ringside",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) Gecko/20100101 Firefox/120.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "beIN Sports XTRA [CH1]",
-      "tvg_id": "92",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "beIN Sports XTRA [CH2]",
-      "tvg_id": "5399",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "beIN Sports XTRA [CH3]",
-      "tvg_id": "5428",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "FOX Deportes",
-      "tvg_id": "3489",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:122.0) Gecko/20100101 Firefox/122.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "HOLLYWOOD MOVIES",
-      "tvg_id": "5431",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:142.0) Gecko/20100101 Firefox/142.0",
-        "#EXTVLCOPT:http-referrer=https://cricrex.live/",
-        "#EXTVLCOPT:http-referer=https://cricrex.live/"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
@@ -1070,42 +688,6 @@
       ]
     },
     {
-      "nama": "NHK World Premium (Vision+)",
-      "tvg_id": "NHKWorldPremium.id",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "MBC",
-      "tvg_id": "119",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=none",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Nippon TV",
-      "tvg_id": "NipponTV.jp@JOAXDTV",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://mov3.co/",
-        "#EXTVLCOPT:http-referer=https://mov3.co/"
-      ]
-    },
-    {
       "nama": "TV Tokyo",
       "tvg_id": "TVTokyo.jp@JOTXDTV",
       "alasan": [
@@ -1118,158 +700,28 @@
       ]
     },
     {
-      "nama": "Sky News Arabia",
-      "tvg_id": "620",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Al Khalij",
-      "tvg_id": "2711",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Oman Sports",
-      "tvg_id": "653",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
       "nama": "TV5 Monde",
       "tvg_id": "5476",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
-      "nama": "Rede SPTV",
-      "tvg_id": "337",
+      "nama": "America TV (720p)",
+      "tvg_id": "AmericaTV.ar@SD",
       "alasan": [
-        "pasangan ejaan referer dilengkapi"
+        "UA diambil dari KODIPROP/EXTHTTP"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "COM Brasil",
-      "tvg_id": "302",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Telemundo",
-      "tvg_id": "3288",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Al Wafa Tarim",
-      "tvg_id": "i10003",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://ammedia.siar.us/",
-        "#EXTVLCOPT:http-referer=https://ammedia.siar.us/"
-      ]
-    },
-    {
-      "nama": "Ashiil TV (480p)",
-      "tvg_id": "AshiilTV.id@SD",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://5bf7b725107e5.streamlock.net/",
-        "#EXTVLCOPT:http-referer=https://5bf7b725107e5.streamlock.net/"
-      ]
-    },
-    {
-      "nama": "Astro Blitar TV",
-      "tvg_id": "i10005",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://abtelevisi.com/",
-        "#EXTVLCOPT:http-referer=https://abtelevisi.com/"
-      ]
-    },
-    {
-      "nama": "Berita Satu (DensTV)",
-      "tvg_id": "berita.satu",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:160.0) Gecko/20100101 Firefox/160.0",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "BMS TV",
-      "tvg_id": "i10010",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://5bf7b725107e5.streamlock.net/",
-        "#EXTVLCOPT:http-referer=https://5bf7b725107e5.streamlock.net/"
-      ]
-    },
-    {
-      "nama": "BN Channel (2)",
-      "tvg_id": "auto.bn.channel",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/112.0.0.0 Mobile Safari/537.36"
       ]
     },
     {
@@ -1291,36 +743,30 @@
       "nama": "Crema TV",
       "tvg_id": "i10102",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
       "nama": "DENS Show Bizz",
       "tvg_id": "5481",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "DIM TV",
-      "tvg_id": "i10103",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
@@ -1339,15 +785,18 @@
       ]
     },
     {
-      "nama": "Indonesiana TV (ChannelFeed)",
-      "tvg_id": "Indonesiana TV",
+      "nama": "Knowledge+",
+      "tvg_id": "5485",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://tvstreamcast.com/",
-        "#EXTVLCOPT:http-referer=https://tvstreamcast.com/"
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
+        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
@@ -1396,30 +845,6 @@
       ]
     },
     {
-      "nama": "MNC TV (RCTI+)",
-      "tvg_id": "MNCTV.id",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.rctiplus.com",
-        "#EXTVLCOPT:http-referer=https://www.rctiplus.com"
-      ]
-    },
-    {
-      "nama": "MQTV",
-      "tvg_id": "i10035",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://5bf7b725107e5.streamlock.net/",
-        "#EXTVLCOPT:http-referer=https://5bf7b725107e5.streamlock.net/"
-      ]
-    },
-    {
       "nama": "Nusantara TV (DensTV)",
       "tvg_id": "auto.nusantara.tv",
       "alasan": [
@@ -1435,162 +860,6 @@
       ]
     },
     {
-      "nama": "RCTI (RCTI+)",
-      "tvg_id": "RCTI.id",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.rctiplus.com/",
-        "#EXTVLCOPT:http-referer=https://www.rctiplus.com/"
-      ]
-    },
-    {
-      "nama": "RCTV",
-      "tvg_id": "i10040",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://v10.siar.us/",
-        "#EXTVLCOPT:http-referer=https://v10.siar.us/"
-      ]
-    },
-    {
-      "nama": "Salira TV",
-      "tvg_id": "i10043",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://live.salira.tv/",
-        "#EXTVLCOPT:http-referer=https://live.salira.tv/"
-      ]
-    },
-    {
-      "nama": "Stara TV",
-      "tvg_id": "i10049",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://bandung.staratv.id/",
-        "#EXTVLCOPT:http-referer=https://bandung.staratv.id/"
-      ]
-    },
-    {
-      "nama": "Stara TV (2)",
-      "tvg_id": "StaraTV.id@SumedangMajalengka",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://stream.staratv.id/",
-        "#EXTVLCOPT:http-referer=https://stream.staratv.id/"
-      ]
-    },
-    {
-      "nama": "TATV",
-      "tvg_id": "i10052",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://v2.siar.us/",
-        "#EXTVLCOPT:http-referer=https://v2.siar.us/"
-      ]
-    },
-    {
-      "nama": "The Indonesia Channel (2)",
-      "tvg_id": "i10053",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://restreamer.indonusa.id:8443/",
-        "#EXTVLCOPT:http-referer=https://restreamer.indonusa.id:8443/"
-      ]
-    },
-    {
-      "nama": "USM TV",
-      "tvg_id": "i10057",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://play.fsa-stream.my.id/",
-        "#EXTVLCOPT:http-referer=https://play.fsa-stream.my.id/"
-      ]
-    },
-    {
-      "nama": "YOY International",
-      "tvg_id": "i10059",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://vodcdn.bamboo-cloud.com/",
-        "#EXTVLCOPT:http-referer=https://vodcdn.bamboo-cloud.com/"
-      ]
-    },
-    {
-      "nama": "Jowo Channel",
-      "tvg_id": "2669",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/119.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Kilisuci TV Kediri",
-      "tvg_id": "2642",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "RCTV (Radar Cirebon)",
-      "tvg_id": "158",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:139.0) Gecko/20100101 Firefox/139.0",
-        "#EXTVLCOPT:http-referrer=https://cdn.siar.us/",
-        "#EXTVLCOPT:http-referer=https://cdn.siar.us/"
-      ]
-    },
-    {
-      "nama": "Stara TV Bandung",
-      "tvg_id": "5470",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0",
-        "#EXTVLCOPT:http-referrer=https://bandung.staratv.id/",
-        "#EXTVLCOPT:http-referer=https://bandung.staratv.id/"
-      ]
-    },
-    {
       "nama": "Stara TV Bandung (2)",
       "tvg_id": "StaraTV.id@Bandung",
       "alasan": [
@@ -1603,218 +872,48 @@
       ]
     },
     {
-      "nama": "Stara TV Banyumas",
-      "tvg_id": "5471",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0",
-        "#EXTVLCOPT:http-referrer=https://banyumas.staratv.id/",
-        "#EXTVLCOPT:http-referer=https://banyumas.staratv.id/"
-      ]
-    },
-    {
-      "nama": "TV Tabalong",
-      "tvg_id": "tv.tabalong",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://5bf7b725107e5.streamlock.net/",
-        "#EXTVLCOPT:http-referer=https://5bf7b725107e5.streamlock.net/"
-      ]
-    },
-    {
-      "nama": "TVRI Jogja",
-      "tvg_id": "617",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0",
-        "#EXTVLCOPT:http-referrer=https://klik.tvri.go.id/",
-        "#EXTVLCOPT:http-referer=https://klik.tvri.go.id/"
-      ]
-    },
-    {
-      "nama": "Bahrain Sports 1",
-      "tvg_id": "1129",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:131.0) Gecko/20100101 Firefox/131.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Bahrain Sports 2",
-      "tvg_id": "1130",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:131.0) Gecko/20100101 Firefox/131.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Barca TV",
-      "tvg_id": "5429",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=none",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Claro Sports",
-      "tvg_id": "7125",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://www.clarosports.com/",
-        "#EXTVLCOPT:http-referer=https://www.clarosports.com/"
-      ]
-    },
-    {
-      "nama": "FIFA Plus [CH1]",
-      "tvg_id": "548",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "FIFA Plus [CH2]",
-      "tvg_id": "5398",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Monomax Sports",
-      "tvg_id": "5197",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) Gecko/20100101 Firefox/120.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "T-Sports 7",
-      "tvg_id": "5207",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) Gecko/20100101 Firefox/120.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Thairath Sports",
-      "tvg_id": "652",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "TV Real Madrid EN",
-      "tvg_id": "5400",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=none",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
       "nama": "wedoSports",
       "tvg_id": "i10123",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
-      "nama": "My Cinema Europe (DensTV)",
-      "tvg_id": "my.cinema.europe",
+      "nama": "Dens ShowBiz (DensTV)",
+      "tvg_id": "Dens ShowBiz",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "Dens Food Channel (DensTV)",
-      "tvg_id": "dens.food.channel",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://op-flashcon-digdayahd-1.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://op-flashcon-digdayahd-1.dens.tv/"
-      ]
-    },
-    {
-      "nama": "Dens Life & Style (DensTV)",
-      "tvg_id": "dens.life.style",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
       "nama": "Dragon TV",
       "tvg_id": "i10115",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
@@ -1830,6 +929,18 @@
       ]
     },
     {
+      "nama": "Stara TV (720p)",
+      "tvg_id": "StaraTV.id@SumedangMajalengka",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://stream.staratv.id/",
+        "#EXTVLCOPT:http-referer=https://stream.staratv.id/"
+      ]
+    },
+    {
       "nama": "Stara TV Cianjur (720p)",
       "tvg_id": "StaraTV.id@Cianjur",
       "alasan": [
@@ -1842,87 +953,17 @@
       ]
     },
     {
-      "nama": "TBN",
-      "tvg_id": "i10109",
+      "nama": "A24 (720p)",
+      "tvg_id": "A24.ar@SD",
       "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "Dance TV",
-      "tvg_id": "i10119",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "Qwest TV",
-      "tvg_id": "i10120",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "Stingray Classica",
-      "tvg_id": "i10118",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "Canal 3 Arroyito (1080p)",
-      "tvg_id": "Canal3Arroyito.ar@SD",
-      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
         "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://canal3.cespalarroyito.coop/",
-        "#EXTVLCOPT:http-referer=https://canal3.cespalarroyito.coop/"
-      ]
-    },
-    {
-      "nama": "10 Bold Adelaide",
-      "tvg_id": "3008",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:138.0) Gecko/20100101 Firefox/138.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Sky News Extra 3",
-      "tvg_id": "3018",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:138.0) Gecko/20100101 Firefox/138.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0 Win64 x64) AppleWebKit/537.36 (KHTML like Gecko) Chrome/109.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-referrer=https://vmf.edge-apps.net/",
+        "#EXTVLCOPT:http-referer=https://vmf.edge-apps.net/"
       ]
     },
     {
@@ -1938,244 +979,48 @@
       ]
     },
     {
-      "nama": "Canal Educação",
-      "tvg_id": "305",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Chroma TV",
-      "tvg_id": "auto.chroma.tv",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Demais TV",
-      "tvg_id": "314",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "ElyTV",
-      "tvg_id": "315",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Nova Era TV",
-      "tvg_id": "323",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "SIC TV",
-      "tvg_id": "341",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "TV Boqueirão",
-      "tvg_id": "402",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "TV Cidade Verde",
-      "tvg_id": "407",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://www.tvcidadeverde.com.br",
-        "#EXTVLCOPT:http-referer=https://www.tvcidadeverde.com.br"
-      ]
-    },
-    {
-      "nama": "TV Clube",
-      "tvg_id": "422",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "TV Guaraparí",
-      "tvg_id": "417",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "TV Mais Maricá",
-      "tvg_id": "414",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "TV Marajoara",
-      "tvg_id": "413",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "TV Rio Preto",
-      "tvg_id": "425",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "TVNBN",
-      "tvg_id": "429",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "TVídeoNews",
-      "tvg_id": "430",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
       "nama": "CCTV-4",
       "tvg_id": "i10114",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "Trace Brazuca (1090p)",
-      "tvg_id": "TraceBrazuca.fr@SD",
       "alasan": [
         "UA diambil dari KODIPROP/EXTHTTP",
         "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://trace.plus",
-        "#EXTVLCOPT:http-referer=https://trace.plus"
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
+        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
       "nama": "DW-TV",
       "tvg_id": "i10111",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
       "nama": "Phoenix InfoNews",
       "tvg_id": "i10108",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "WION",
-      "tvg_id": "i10110",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
@@ -2191,100 +1036,6 @@
       ]
     },
     {
-      "nama": "MNB World (1080p)",
-      "tvg_id": "MNBWorld.mn@SD",
-      "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
-      ]
-    },
-    {
-      "nama": "Arirang Radio",
-      "tvg_id": "451",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "EBS+ 1",
-      "tvg_id": "116",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=none",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "EBS+ 2",
-      "tvg_id": "117",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=none",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "JR.",
-      "tvg_id": "auto.jr",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=none",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Maah TV",
-      "tvg_id": "3020",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=none",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "JOWO",
-      "tvg_id": "auto.jowo",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "Magna Channel",
-      "tvg_id": "auto.magna.channel.2",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://lnd0t3b922.tenbytecdn.com/",
-        "#EXTVLCOPT:http-referer=https://lnd0t3b922.tenbytecdn.com/"
-      ]
-    },
-    {
       "nama": "Approval TV (720p)",
       "tvg_id": "ApprovalTV.ng@HD",
       "alasan": [
@@ -2297,312 +1048,95 @@
       ]
     },
     {
-      "nama": "Al Arabiya Al Hadath",
-      "tvg_id": "2709",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Asharq Discovery (2)",
-      "tvg_id": "2715",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Asharq Documentary (2)",
-      "tvg_id": "2716",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Atfal &amp; Mawaheb TV",
-      "tvg_id": "2719",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
       "nama": "Sunna TV",
       "tvg_id": "i10113",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "CNA",
-      "tvg_id": "i10107",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "M-Live 1",
-      "tvg_id": "3446",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "12tv Alicante (1080p)",
-      "tvg_id": "12tvAlicante.es@SD",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://www.12tv.es/",
-        "#EXTVLCOPT:http-referer=https://www.12tv.es/"
-      ]
-    },
-    {
-      "nama": "iLol Funny",
-      "tvg_id": "625",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Trace UK (1080p)",
-      "tvg_id": "TraceUK.uk@HD",
       "alasan": [
         "UA diambil dari KODIPROP/EXTHTTP",
         "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://trace.plus",
-        "#EXTVLCOPT:http-referer=https://trace.plus"
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
+        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
+      ]
+    },
+    {
+      "nama": "CNA",
+      "tvg_id": "i10107",
+      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
+        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
+      ]
+    },
+    {
+      "nama": "BBC First Turkiye",
+      "tvg_id": "BBCFirst.uk@Turkiye",
+      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
       ]
     },
     {
       "nama": "wedotvAmor",
       "tvg_id": "i10124",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
       "nama": "wedotvBig Stories",
       "tvg_id": "i10122",
       "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     },
     {
       "nama": "wedotvMovies",
       "tvg_id": "i10121",
       "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "FREEDOM",
-      "tvg_id": "i10126",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
-      ]
-    },
-    {
-      "nama": "Univision WGBO-DT (2160p)",
-      "tvg_id": "Univision.us@WGBODT",
-      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
         "referer diambil dari KODIPROP/EXTHTTP",
         "pasangan ejaan referer dilengkapi"
       ],
       "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=http://tv.univision.com/player/channel/univision-chicago",
-        "#EXTVLCOPT:http-referer=http://tv.univision.com/player/channel/univision-chicago"
-      ]
-    },
-    {
-      "nama": "Rede Meio Norte",
-      "tvg_id": "334",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "STZ TV",
-      "tvg_id": "342",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "TV Caravelas",
-      "tvg_id": "406",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Garuda TV",
-      "tvg_id": "65",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=VLC/3.0.9 LibVLC/3.0.9 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "tv9",
-      "tvg_id": "152",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/119.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "Asharq Radio",
-      "tvg_id": "2718",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "RedBull",
-      "tvg_id": "39",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=none",
-        "#EXTVLCOPT:http-referrer=none",
-        "#EXTVLCOPT:http-referer=none"
-      ]
-    },
-    {
-      "nama": "SMTV",
-      "tvg_id": "i10047",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://e.siar.us/",
-        "#EXTVLCOPT:http-referer=https://e.siar.us/"
-      ]
-    },
-    {
-      "nama": "U Channel",
-      "tvg_id": "i10056",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://srs.u-channel.tv/",
-        "#EXTVLCOPT:http-referer=https://srs.u-channel.tv/"
-      ]
-    },
-    {
-      "nama": "DENS Play Channel",
-      "tvg_id": "5479",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
-        "#EXTVLCOPT:http-referer=https://www.dens.tv/"
+        "#EXTVLCOPT:http-referer=https://www.dens.tv/",
+        "#EXTVLCOPT:http-origin=https://www.dens.tv"
       ]
     }
   ],
-  "jumlah_header_ditambal": 163,
+  "jumlah_header_ditambal": 44,
   "epg": {
-    "file": "/tmp/opencode/dhanytv-repo/epg.xml",
-    "jumlah_channel_epg": 2701,
+    "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
+    "jumlah_channel_epg": 2559,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
@@ -2659,7 +1193,6 @@
     "South Africa",
     "Spain",
     "Sports",
-    "Sports Channels",
     "Sweden",
     "TVRI",
     "Thailand",
