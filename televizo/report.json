@@ -1,5 +1,5 @@
 {
-  "input": "/tmp/opencode/dhanytv-repo/dhanytv.m3u",
+  "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
   "jumlah_masuk": 2557,
@@ -8,14 +8,14 @@
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
-    "file": "/tmp/opencode/dhanytv-repo/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2487,
+    "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
+    "jumlah_keluar": 2486,
     "dibuang_drm": 65,
     "dibuang_tanpa_tvg_id": 0,
-    "dibuang_duplikat": 5
+    "dibuang_duplikat": 6
   },
   "varian_indonesia": {
-    "file": "/tmp/opencode/dhanytv-repo/televizo/dhanytv-televizo-id.m3u8",
+    "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
     "jumlah_keluar": 170,
     "filter_grup": [
       "Indonesia Channels",
@@ -157,6 +157,13 @@
       "group": "Premium Movies",
       "tvg_id": "auto.romedy.now",
       "url": "https://times-ott-live.akamaized.net/romedynow_wv_drm/index.mpd",
+      "alasan": "KODIPROP ber-DRM (ClearKey)"
+    },
+    {
+      "nama": "Duck tv",
+      "group": "Kids",
+      "tvg_id": "5f4fb4cf605ddf000748e16f",
+      "url": "https://a77aivottepl-a.akamaihd.net/pdx-nitro/live/clients/dash/enc/zuf794yutz/out/v1/ca3534bfe4f148298b36719204d108e0/cenc.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
@@ -447,13 +454,6 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "VTV",
-      "group": "Kids",
-      "tvg_id": "auto.vtv",
-      "url": "https://a77aivottepl-a.akamaihd.net/pdx-nitro/live/clients/dash/enc/zuf794yutz/out/v1/ca3534bfe4f148298b36719204d108e0/cenc.mpd",
-      "alasan": "KODIPROP ber-DRM (ClearKey)"
-    },
-    {
       "nama": "Home Crasher",
       "group": "Entertainment",
       "tvg_id": "auto.home.crasher",
@@ -488,6 +488,12 @@
       "nama": "Global TV (RCTI+)",
       "tvg_id": "GTV.id@SD",
       "url": "https://linier-gtv.rctiplus.id/gtv-sdi-avc1_1000000=7-mp4a_96000=1.m3u8",
+      "alasan": "URL sudah dipakai entri lain"
+    },
+    {
+      "nama": "NET TV",
+      "tvg_id": "5486",
+      "url": "http://45.226.205.96:48000/play/a09p/index.m3u8",
       "alasan": "URL sudah dipakai entri lain"
     },
     {
@@ -568,18 +574,6 @@
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
         "#EXTVLCOPT:http-referer=https://www.dens.tv/",
         "#EXTVLCOPT:http-origin=https://www.dens.tv"
-      ]
-    },
-    {
-      "nama": "iNews HD",
-      "tvg_id": "iNews.id",
-      "alasan": [
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "#EXTVLCOPT:http-referrer=https://www.rctiplus.com/",
-        "#EXTVLCOPT:http-referer=https://www.rctiplus.com/"
       ]
     },
     {
@@ -1139,9 +1133,9 @@
       ]
     }
   ],
-  "jumlah_header_ditambal": 45,
+  "jumlah_header_ditambal": 44,
   "epg": {
-    "file": "/tmp/opencode/dhanytv-repo/epg.xml",
+    "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
     "jumlah_channel_epg": 2557,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
