@@ -32,6 +32,7 @@ import json
 import re
 import sys
 import urllib.request
+from pathlib import Path
 
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/122.0 Safari/537.36')
@@ -169,6 +170,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('playlist')
     ap.add_argument('--base', default=AST_DEFAULT_BASE)
+    ap.add_argument('--snapshot',
+                    help='JSON lokal berisi channel astatv (update-script/astatv_sources.json). '
+                         'Dipakai BILA ADA, tanpa jaringan ke domain astatv yang diblokir.')
     ap.add_argument('--dead-json', help='hasil tes: [{id,name,st,url}] — ganti yang mati')
     ap.add_argument('--replace-hosts', default='mncmedia.malingtv.workers.dev,proxy-v.rctiplus.id')
     ap.add_argument('--report', help='tulis ringkasan ke file json')
@@ -191,17 +195,38 @@ def main():
     text = open(a.playlist, encoding='utf-8', errors='replace').read()
     header_text, blocks = split_blocks(text)
 
-    try:
-        payload = json.loads(fetch(a.base + '/api/channels?all=1'))
-        chans = payload['channels'] if isinstance(payload, dict) else payload
-    except Exception as e:
-        print(f'WARN: astatv tidak bisa dihubungi ({e}) — lewati merge', file=sys.stderr)
-        return 0
+    if a.snapshot:
+        raw = json.loads(Path(a.snapshot).read_text(encoding='utf-8'))
+        chans = raw['channels'] if isinstance(raw, dict) and 'channels' in raw else raw
+        for c in chans:
+            c.setdefault('name', str(c.get('id') or ''))
+            c.setdefault('category', c.get('cat') or '')
+            c.setdefault('region_name', c.get('region_name') or '')
+            c.setdefault('logo', c.get('logo') or '')
+            c.setdefault('stream', c.get('url') or '')
+            if not c.get('type'):
+                c['type'] = 'dash' if str(c.get('url') or '').lower().endswith('.mpd') else 'hls'
+            c.setdefault('stream', c.get('url') or '')
+            # Widevine hanya bisa diputar bila ada kunci ClearKey penggantinya.
+            if (c.get('drmType') or '').lower() == 'widevine' and not (c.get('kid') and c.get('key')):
+                c['drm'] = 'widevine'
+            elif c.get('kid') and c.get('key'):
+                c['drm'] = 'clearkey'
+            else:
+                c['drm'] = ''
+        print(f'sumber: snapshot lokal {a.snapshot} ({len(chans)} channel) — tanpa jaringan astatv')
+    else:
+        try:
+            payload = json.loads(fetch(a.base + '/api/channels?all=1'))
+            chans = payload['channels'] if isinstance(payload, dict) else payload
+        except Exception as e:
+            print(f'WARN: astatv tidak bisa dihubungi ({e}) — lewati merge', file=sys.stderr)
+            return 0
 
     wide_ids = {str(c['id']) for c in chans if (c.get('drm') or '').lower() == 'widevine'}
 
     for c in chans:
-        if not c.get('stream'):
+        if not c.get('stream') and not a.snapshot:
             c['stream'] = f"{a.base}/api/s/{c['id']}.m3u8"
         if not c.get('hls') and (c.get('type') or '').lower() == 'dash':
             c['hls'] = f"{a.base}/api/h/{c['id']}.m3u8"
@@ -277,6 +302,16 @@ def main():
         if (cand.get('type') or '').lower() == 'dash' and not has_prop(block, 'manifest_type'):
             idx = next((i for i, l in enumerate(block) if l.strip() and not l.startswith('#')), len(block))
             block.insert(idx, DASH_PROP)
+            if cand.get('kid') and cand.get('key'):
+                block.insert(idx + 1, '#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey')
+                block.insert(idx + 2,
+                             f"#KODIPROP:inputstream.adaptive.license_key={cand['kid']}:{cand['key']}")
+        if cand.get('ua') and not any('http-user-agent=' in l for l in block):
+            idx = next((i for i, l in enumerate(block) if l.strip() and not l.startswith('#')), len(block))
+            block.insert(idx, f"#EXTVLCOPT:http-user-agent={cand['ua']}")
+        if cand.get('ref') and not any('http-referrer=' in l for l in block):
+            idx = next((i for i, l in enumerate(block) if l.strip() and not l.startswith('#')), len(block))
+            block.insert(idx, f"#EXTVLCOPT:http-referrer={cand['ref']}")
         set_block_url(block, cand['stream'])
         m['url'] = cand['stream']
         replaced += 1
@@ -302,7 +337,15 @@ def main():
                 f'tvg-logo="{esc(c.get("logo") or "")}" group-title="{esc(grp)}",{esc(c["name"])}')
         block = [attr]
         if (c.get('type') or '').lower() == 'dash':
+            block.append('#KODIPROP:inputstreamaddon=inputstream.adaptive')
             block.append(DASH_PROP)
+            if c.get('kid') and c.get('key'):
+                block.append('#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey')
+                block.append(f"#KODIPROP:inputstream.adaptive.license_key={c['kid']}:{c['key']}")
+        if c.get('ua'):
+            block.append(f"#EXTVLCOPT:http-user-agent={c['ua']}")
+        if c.get('ref'):
+            block.append(f"#EXTVLCOPT:http-referrer={c['ref']}")
         block.append(c['stream'])
         blocks.append(block)
         used.add(c['stream'])

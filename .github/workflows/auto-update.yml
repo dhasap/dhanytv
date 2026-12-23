@@ -151,13 +151,12 @@ jobs:
           ADDED=$((AFTER - BEFORE))
           echo "International channels: $ADDED added (total: $AFTER)"
 
-      - name: Merge astatv Channels (extra source)
+      - name: Merge astatv Channels (snapshot lokal, tanpa jaringan)
         run: |
-          echo "=== Merging channels from astatv API (astatv.karaa.web.id) ==="
+          echo "=== Merging channels from astatv snapshot (domain astatv diblokir) ==="
           BEFORE=$(grep -c '#EXTINF' dhanytv.m3u || echo "0")
           python3 update-script/merge_astatv.py dhanytv.m3u \
-            --base "https://astatv.karaa.web.id" \
-            --prefer-astatv \
+            --snapshot update-script/astatv_sources.json \
             --prune-unplayable \
             --replace-hosts "mncmedia.malingtv.workers.dev,proxy-v.rctiplus.id" \
             --report astatv_report.json || {
@@ -166,16 +165,16 @@ jobs:
           AFTER=$(grep -c '#EXTINF' dhanytv.m3u || echo "0")
           echo "astatv: total channel sekarang $AFTER (sebelum $BEFORE)"
 
-      - name: Prune dead astatv rows
-        timeout-minutes: 20
+      - name: Replace leftover astatv relay links with public sources
         run: |
-          echo "=== Buang baris astatv yang manifest-nya kosong/mati ==="
-          python3 update-script/check_playlist.py dhanytv.m3u --only astatv.karaa.web.id \
-            --workers 12 --out /tmp/astatv_check.json || true
-          if [ -f /tmp/astatv_check.json ]; then
-            python3 update-script/repair_playlist.py dhanytv.m3u /tmp/astatv_check.json --write --max-drop-pct 25 \
-              --report /tmp/astatv_repair.json || echo "WARN: repair astatv dilewati"
+          echo "=== Pengaman: semua link astatv yang tersisa -> URL sumber publik ==="
+          python3 update-script/unastatv.py dhanytv.m3u --write --report /tmp/unastatv.json
+          LEFT=$(grep -c 'astatv.karaa.web.id' dhanytv.m3u || true); LEFT=${LEFT:-0}
+          if [ "$LEFT" -gt 0 ]; then
+            echo "ERROR: masih ada $LEFT link astatv di dhanytv.m3u!"
+            exit 1
           fi
+          echo "Bersih: 0 link astatv"
 
       - name: Prune dead channels (full liveness pass)
         timeout-minutes: 45
@@ -193,27 +192,12 @@ jobs:
           echo "=== Rapikan nama grup (gabung duplikat, buang grup sampah) ==="
           python3 update-script/normalize_groups.py dhanytv.m3u --write
 
-      - name: Tag DASH entries served as .m3u8
-        timeout-minutes: 15
-        run: |
-          echo "=== Tandai entri DASH (astatv menyajikan MPD di path .m3u8) ==="
-          python3 update-script/tag_dash.py dhanytv.m3u --write || echo "WARN: tag dash dilewati"
-
       - name: Fix ClearKey license keys
         env:
           FIX_CLEARKEY_URLS: "${{ secrets.PLAYLIST_SOURCE_2 }}"
         run: |
           echo "=== Fixing ClearKey keys ==="
           python3 update-script/fix_clearkeys.py dhanytv.m3u
-
-      - name: Fix DASH URLs + ClearKey keys (astatv)
-        timeout-minutes: 10
-        run: |
-          # Dijalankan setelah fix_clearkeys: kunci dari /api/ck/<id> harus
-          # menang atas peta CORRECT_CLEARKEYS yang bisa basi.
-          echo "=== Ekstensi .mpd + kunci ClearKey untuk entri DASH astatv ==="
-          python3 update-script/fix_dash_urls.py dhanytv.m3u --write \
-            --report /tmp/dash_urls.json || echo "WARN: fix_dash_urls dilewati"
 
       - name: Apply protected sources (hasil harvest)
         run: |
@@ -249,17 +233,6 @@ jobs:
             exit 1
           fi
           echo "OTT validation: OK (0 DASH channels)"
-
-      - name: Add astatv DASH/ClearKey to OTT as HLS
-        timeout-minutes: 20
-        run: |
-          # cleanup membuang semua DASH dari varian OTT; astatv menyediakan
-          # repack HLS (/api/h) untuk channel ClearKey, jadi tambahkan kembali
-          # dalam bentuk yang bisa diputar player HLS-only.
-          python3 update-script/astatv_ott.py \
-            --main dhanytv.m3u --ott dhanytv-ott.m3u --write \
-            --report /tmp/astatv_ott.json || echo "WARN: astatv OTT dilewati"
-          echo "OTT channels      : $(grep -c '#EXTINF' dhanytv-ott.m3u || echo '0')"
 
       - name: Apply protected sources (final pass)
         run: |
@@ -377,13 +350,6 @@ jobs:
           python3 update-script/append_epg.py dhanytv.m3u epg.xml --assign-ids --prune --write
           echo "EPG channels: $(grep -c '<channel ' epg.xml)"
           echo "EPG programmes: $(grep -c '<programme ' epg.xml)"
-
-      - name: Buang tvg-logo yang file-nya 404 di astatv
-        timeout-minutes: 15
-        run: |
-          echo "=== Bersihkan referensi logo mati (astatv /logo/*.png yang tidak ada) ==="
-          python3 update-script/fix_astatv_logos.py dhanytv.m3u --write --report /tmp/logo_report.json
-          python3 update-script/fix_astatv_logos.py dhanytv-ott.m3u --write --report /tmp/logo_report_ott.json
 
       - name: Urutkan channel per popularitas + bangun varian Televizo
         run: |

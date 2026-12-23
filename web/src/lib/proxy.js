@@ -36,9 +36,9 @@ export function setProxyBase(url) {
 export function hasProxy() { return !!getProxyBase(); }
 
 // Host yang sudah mengirim CORS terbuka — header tak diperlukan (dan tak bisa dipakai browser).
-// astatv pindah dari pages.dev ke astatv.karaa.web.id (2026-11); host lama
-// tetap dicantumkan supaya playlist lama tidak tiba-tiba butuh proxy.
-const CORS_OK = /(^|\.)(astatv\.karaa\.web\.id|astatv(?:-api)?\.pages\.dev|astatv\.pages\.dev)$/i;
+// Domain relay astatv diblokir (2026-12) dan tidak lagi dipakai playlist;
+// sumber publik langsung dipakai, jadi tidak ada host CORS khusus di sini.
+const CORS_OK = /(?!x)x$/i;
 
 export function isCorsOpen(url) {
   try { return CORS_OK.test(new URL(url).host); } catch { return false; }

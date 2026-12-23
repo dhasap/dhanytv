@@ -1,3 +1,13 @@
+## 2026-12-23 — Lepas ketergantungan domain astatv (diblokir)
+
+- Semua link relay `astatv.karaa.web.id` (1.904 entri playlist + ikon EPG) diganti **URL sumber publik asli** dari katalog project astatv — snapshot katalog dibawa sebagai `update-script/astatv_sources.json` (2.255 kanal: url, user-agent, referer, kunci ClearKey, logo).
+- **+57 kanal baru** dari katalog astatv yang belum masuk playlist (total 2.702 kanal, EPG 100% ter-cover, 47.500+ programme).
+- Pipeline baru `unastatv.py`: pengaman yang mengganti sisa link astatv apa pun dengan sumber publiknya (UA/Referer/properti DASH+ClearKey ikut dipindah); Widevine tanpa ClearKey dibuang.
+- `merge_astatv.py` kini mode **snapshot lokal** — auto-update tidak lagi menyentuh jaringan astatv; langkah workflow khusus relay (repack HLS OTT, tag DASH astatv, fix_dash_urls, logo astatv) dihapus.
+- `protected_channels.json` + `extra_channels.m3u` ikut dipindah ke sumber publik; varian OTT/Televizo/EPG dibangun ulang; web player tidak lagi menganggap astatv CORS-terbuka.
+- Tautan pengguna tetap memakai shortlink `bit.ly/dhanytv*` (README & tabel link).
+- Test suite 96/96 OK (4 test baru untuk unastatv).
+
 ## 2026-12-09 — ANTV via relay astatv
 
 - ANTV HD kini lewat relay astatv (id 8, sumber Akamai/Vision+ 720p) menggantikan sumber IP `103.58.160.157` yang bergantung token sesi basi; URL + user-agent mengikuti playlist asli.
