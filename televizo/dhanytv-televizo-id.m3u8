@@ -132,7 +132,7 @@ http://122.248.43.242:1935/KAWANUATV/_definst_/myStream/playlist.m3u8
 #EXTINF:-1 tvg-id="MadaniTV.id@SD" tvg-logo="https://i.imgur.com/8aonQ0v.png" group-title="Indonesia Channels",Madani TV (720p)
 https://stream.asianastream.com/madani/madanitv.smil/playlist.m3u8
 
-#EXTINF:-1 tvg-id="SurauTV.id@SD" tvg-logo="https://i.imgur.com/CKoxcWL.png" group-title="Indonesia Channels",Surau TV (720p)
+#EXTINF:-1 tvg-id="i10051" tvg-name="Surau TV" tvg-logo="/logo/i10051.png" group-title="Indonesia Channels",Surau TV
 https://surau-tv-rtmp-surautv.ltjafv.easypanel.host/hls/surautv.m3u8
 
 #EXTINF:-1 tvg-id="110" tvg-name="Rodja.tv" tvg-logo="https://raw.githubusercontent.com/movietrailersxxi-pixel/newalpha/main/dt/uploads/gambar_e106d4b24e4fed33262db9a309eaca294dce0b79.png" group-title="Indonesia Channels",Rodja.tv
@@ -153,8 +153,8 @@ https://v3.siar.us/ficomchannel/live/playlist.m3u8
 #EXTINF:-1 tvg-id="auto.banjar.tv" group-title="Indonesia Channels" tvg-logo="",Banjar TV
 https://banjartv.siar.us/banjartv/live/playlist.m3u8
 
-#EXTINF:-1 tvg-id="auto.banten.tv" group-title="Indonesia Channels" tvg-logo="",Banten TV
-https://5bf7b725107e5.streamlock.net/bantentv/bantentv/playlist.m3u8
+#EXTINF:-1 tvg-id="auto.dhoho.tv" group-title="Indonesia Channels" tvg-logo="",Dhoho TV
+https://dhohotv.siar.us/dhohotv/live/playlist.m3u8
 
 #EXTINF:-1 tvg-id="i10020" tvg-name="Duta TV" tvg-logo="/logo/i10020.png" group-title="Indonesia Channels",Duta TV
 https://dutatv.siar.us/dutatv/live/playlist.m3u8
@@ -167,6 +167,9 @@ https://streaming.id18.tunnel.my.id/hls/stream.m3u8
 
 #EXTINF:-1 tvg-id="SalamTV.id@SD" tvg-logo="https://i.imgur.com/00Ifzgo.png" group-title="Indonesia Channels",Salam TV (720p)
 https://live.salamtelevisi.com/hls/0/stream.m3u8
+
+#EXTINF:-1 tvg-id="i10032" tvg-name="Madu TV" tvg-logo="/logo/i10032.png" group-title="Indonesia Channels",Madu TV
+https://re1.siar.us/madutv/hd720/playlist.m3u8
 
 #EXTINF:-1 tvg-id="i10021" tvg-name="Efarina TV" tvg-logo="/logo/i10021.png" group-title="Indonesia Channels",Efarina TV
 https://live.efarinatv.com/hls/bgtaufikganteng.m3u8
@@ -286,20 +289,8 @@ http://cdn.nng.cloudns.us/live/m3u8/id/6183ec225226ccf.m3u8
 #EXTHTTP:{"Referer":"https://www.dens.tv/","referrer":"https://www.dens.tv/","Origin":"https://www.dens.tv","User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36"}
 https://op-flashcon-digdayahd-1.dens.tv/h/h108/index.m3u8
 
-#EXTINF:-1 tvg-id="auto.bungo.tv" group-title="Indonesia Channels" tvg-logo="",Bungo TV
-https://5bf7b725107e5.streamlock.net/bungotv/bungotv/playlist.m3u8
-
 #EXTINF:-1 tvg-id="5477" tvg-name="Cooking TV" tvg-logo="" group-title="Indonesia Channels",Cooking TV
 http://23.237.104.106:8080/USA_COOKING/index.m3u8
-
-#EXTINF:-1 tvg-id="i10102" tvg-name="Crema TV" tvg-logo="https://pic.dens.tv/tv_183x174/1701422013_square.jpg" group-title="Indonesia Channels",Crema TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36
-#EXTVLCOPT:http-referrer=https://www.dens.tv/
-#EXTVLCOPT:http-referer=https://www.dens.tv/
-#EXTVLCOPT:http-origin=https://www.dens.tv
-#KODIPROP:inputstream.adaptive.stream_headers=Referer=https://www.dens.tv/|referrer=https://www.dens.tv/|Origin=https://www.dens.tv|User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36|user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36
-#EXTHTTP:{"Referer":"https://www.dens.tv/","referrer":"https://www.dens.tv/","Origin":"https://www.dens.tv","User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36"}
-https://op-flashcon-digdayahd-1.dens.tv/h/h202/02.m3u8
 
 #EXTINF:-1 tvg-id="DAAITV.id" tvg-logo="https://thumbor.prod.vidiocdn.com/0r_rhIVANc6dsGvQ76616ZSqF04=/230x230/filters:quality(70)/vidio-web-prod-livestreaming/uploads/livestreaming/square_image/6482/e83fcf.png" group-title="Indonesia Channels",DAAI TV HD
 https://pull.daaiplus.com/live-DAAIPLUS/live-DAAIPLUS_HD.m3u8
@@ -485,9 +476,6 @@ https://play.fsa-stream.my.id/hls/siaran.m3u8
 
 #EXTINF:-1 tvg-id="5484" tvg-name="Xtrem Sports" tvg-logo="" group-title="Indonesia Channels",Xtrem Sports
 https://cdnjktbpid01.transvision.co.id/riutx01-1e53a0a17dec3e103432eeb8b5cdb31b/hls/WHRyZW0gU3BvcnRz/index.m3u8
-
-#EXTINF:-1 tvg-id="i10059" tvg-name="YOY International" tvg-logo="/logo/i10059.png" group-title="Indonesia Channels",YOY International
-https://gist.githubusercontent.com/iptvonlinetv/8a6b2f12e5e968537378f1245cea02c9/raw/78bf84476f8e24cc8ea9d5ac24855078c61b18db/udp305.575.530:3030.m3u8
 
 #EXTINF:-1 tvg-id="2669" tvg-name="Jowo Channel" tvg-logo="https://raw.githubusercontent.com/movietrailersxxi-pixel/newalpha/main/dt/uploads/gambar_477e5f0c33173dbe86a2c800bb63627f4a7b00e3.png" group-title="Local Channels",Jowo Channel
 https://raw.githubusercontent.com/warningfm/streams/refs/heads/master/live/m3u8/id/1de333734b1b7e0.m3u8
