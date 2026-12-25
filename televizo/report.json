@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2553,
+  "jumlah_masuk": 2558,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2482,
+    "jumlah_keluar": 2487,
     "dibuang_drm": 65,
     "dibuang_tanpa_tvg_id": 0,
     "dibuang_duplikat": 6
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 166,
+    "jumlah_keluar": 168,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 171
+    "jumlah_kandidat_indonesia": 173
   },
   "drm_dibuang": [
     {
@@ -902,18 +902,6 @@
       ]
     },
     {
-      "nama": "Music Information Channel (720p)",
-      "tvg_id": "MusicInformationChannel.id@SD",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://mic-indo.com/live",
-        "#EXTVLCOPT:http-referer=https://mic-indo.com/live"
-      ]
-    },
-    {
       "nama": "Stara TV (720p)",
       "tvg_id": "StaraTV.id@SumedangMajalengka",
       "alasan": [
@@ -935,6 +923,18 @@
       "ditambahkan": [
         "#EXTVLCOPT:http-referrer=https://cianjur.staratv.id/",
         "#EXTVLCOPT:http-referer=https://cianjur.staratv.id/"
+      ]
+    },
+    {
+      "nama": "Stara TV Malang (1080p)",
+      "tvg_id": "pop/dangdut",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://malang.staratv.id/",
+        "#EXTVLCOPT:http-referer=https://malang.staratv.id/"
       ]
     },
     {
@@ -1121,7 +1121,7 @@
   "jumlah_header_ditambal": 43,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2553,
+    "jumlah_channel_epg": 2558,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
