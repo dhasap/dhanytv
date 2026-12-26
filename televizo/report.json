@@ -16,14 +16,14 @@
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 168,
+    "jumlah_keluar": 167,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 173
+    "jumlah_kandidat_indonesia": 172
   },
   "drm_dibuang": [
     {
@@ -230,9 +230,9 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "Riau TV (1080p) [Not 24/7]",
+      "nama": "Sangaji TV (720p) [Not 24/7]",
       "group": "Local Channels",
-      "tvg_id": "RiauTV.id@SD",
+      "tvg_id": "auto.sangaji.tv.720p.not.24.7",
       "url": "https://d1vckova5fh9mt.cloudfront.net/out/v1/17c724036c5f4615bd0b8093126b5c44/index.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
@@ -475,9 +475,9 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "A1 (576p)",
+      "nama": "A2 (576p)",
       "group": "Russia",
-      "tvg_id": "A1.ru@SD",
+      "tvg_id": "A2.ru@SD",
       "url": "https://otte.cache.aiv-cdn.net/gru-nitro/live/clients/dash-sd/enc/gvy1a4vy7l/out/v1/f2b9732c6f04452492e03f1f849093e7/cenc-sd.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     }
@@ -712,6 +712,20 @@
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
         "#EXTVLCOPT:http-referer=https://www.dens.tv/",
         "#EXTVLCOPT:http-origin=https://www.dens.tv"
+      ]
+    },
+    {
+      "nama": "ARD-alpha (2)",
+      "tvg_id": "ARDalpha.de@HD",
+      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP",
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 17:; SM-S936B Build/CP2A.260605.016; wv) AppleWebKit/537.36 (KHTML,like Gecko) Verslon/4.0 Chrome/161.0.8219.7 Mobile Safari/537.36",
+        "#EXTVLCOPT:http-referrer=mcdr.br.de",
+        "#EXTVLCOPT:http-referer=mcdr.br.de"
       ]
     },
     {
@@ -1118,7 +1132,7 @@
       ]
     }
   ],
-  "jumlah_header_ditambal": 43,
+  "jumlah_header_ditambal": 44,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
     "jumlah_channel_epg": 2558,
