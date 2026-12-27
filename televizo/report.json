@@ -16,14 +16,14 @@
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 168,
+    "jumlah_keluar": 163,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 173
+    "jumlah_kandidat_indonesia": 168
   },
   "drm_dibuang": [
     {
@@ -232,7 +232,7 @@
     {
       "nama": "Sangaji TV (720p) [Not 24/7]",
       "group": "Local Channels",
-      "tvg_id": "auto.sangaji.tv.720p.not.24.7",
+      "tvg_id": "SangajiTV.id@SD",
       "url": "https://d1vckova5fh9mt.cloudfront.net/out/v1/17c724036c5f4615bd0b8093126b5c44/index.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
@@ -475,9 +475,9 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "A2 (576p)",
+      "nama": "Afontovo",
       "group": "Russia",
-      "tvg_id": "A2.ru@SD",
+      "tvg_id": "Afontovo.ru@SD",
       "url": "https://otte.cache.aiv-cdn.net/gru-nitro/live/clients/dash-sd/enc/gvy1a4vy7l/out/v1/f2b9732c6f04452492e03f1f849093e7/cenc-sd.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     }
@@ -1047,6 +1047,18 @@
       ]
     },
     {
+      "nama": "ARY Musik (1080p)",
+      "tvg_id": "ARYMusik.pk@SD",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://live.arydigital.tv/",
+        "#EXTVLCOPT:http-referer=https://live.arydigital.tv/"
+      ]
+    },
+    {
       "nama": "Sunna TV",
       "tvg_id": "i10113",
       "alasan": [
@@ -1132,7 +1144,7 @@
       ]
     }
   ],
-  "jumlah_header_ditambal": 44,
+  "jumlah_header_ditambal": 45,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
     "jumlah_channel_epg": 2558,
