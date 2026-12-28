@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2558,
+  "jumlah_masuk": 2560,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2487,
+    "jumlah_keluar": 2490,
     "dibuang_drm": 65,
     "dibuang_tanpa_tvg_id": 0,
-    "dibuang_duplikat": 6
+    "dibuang_duplikat": 5
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 163,
+    "jumlah_keluar": 167,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 168
+    "jumlah_kandidat_indonesia": 172
   },
   "drm_dibuang": [
     {
@@ -232,7 +232,7 @@
     {
       "nama": "Sangaji TV (720p) [Not 24/7]",
       "group": "Local Channels",
-      "tvg_id": "SangajiTV.id@SD",
+      "tvg_id": "auto.sangaji.tv.720p.not.24.7",
       "url": "https://d1vckova5fh9mt.cloudfront.net/out/v1/17c724036c5f4615bd0b8093126b5c44/index.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
@@ -488,12 +488,6 @@
       "nama": "Global TV (RCTI+)",
       "tvg_id": "GTV.id@SD",
       "url": "https://linier-gtv.rctiplus.id/gtv-sdi-avc1_1000000=7-mp4a_96000=1.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "NET TV",
-      "tvg_id": "5486",
-      "url": "http://45.226.205.96:48000/play/a09p/index.m3u8",
       "alasan": "URL sudah dipakai entri lain"
     },
     {
@@ -993,6 +987,16 @@
       ]
     },
     {
+      "nama": "BFM Alsace (1080p)",
+      "tvg_id": "BFMAlsace.fr@SD",
+      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36"
+      ]
+    },
+    {
       "nama": "DW-TV",
       "tvg_id": "i10111",
       "alasan": [
@@ -1144,10 +1148,10 @@
       ]
     }
   ],
-  "jumlah_header_ditambal": 45,
+  "jumlah_header_ditambal": 46,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2558,
+    "jumlah_channel_epg": 2560,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
