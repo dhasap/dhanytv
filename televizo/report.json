@@ -2,14 +2,14 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2560,
+  "jumlah_masuk": 2563,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2490,
+    "jumlah_keluar": 2493,
     "dibuang_drm": 65,
     "dibuang_tanpa_tvg_id": 0,
     "dibuang_duplikat": 5
@@ -485,9 +485,9 @@
   "tanpa_tvg_id_dibuang": [],
   "duplikat_dibuang": [
     {
-      "nama": "Global TV (RCTI+)",
-      "tvg_id": "GTV.id@SD",
-      "url": "https://linier-gtv.rctiplus.id/gtv-sdi-avc1_1000000=7-mp4a_96000=1.m3u8",
+      "nama": "NET TV",
+      "tvg_id": "5486",
+      "url": "http://45.226.205.96:48000/play/a09p/index.m3u8",
       "alasan": "URL sudah dipakai entri lain"
     },
     {
@@ -1151,7 +1151,7 @@
   "jumlah_header_ditambal": 46,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2560,
+    "jumlah_channel_epg": 2563,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
