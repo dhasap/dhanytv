@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2552,
+  "jumlah_masuk": 2564,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2482,
+    "jumlah_keluar": 2495,
     "dibuang_drm": 65,
     "dibuang_tanpa_tvg_id": 0,
-    "dibuang_duplikat": 5
+    "dibuang_duplikat": 4
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 165,
+    "jumlah_keluar": 169,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 170
+    "jumlah_kandidat_indonesia": 174
   },
   "drm_dibuang": [
     {
@@ -230,9 +230,9 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "Riau TV (1080p) [Not 24/7]",
+      "nama": "Sangaji TV (720p) [Not 24/7]",
       "group": "Local Channels",
-      "tvg_id": "RiauTV.id@SD",
+      "tvg_id": "auto.sangaji.tv.720p.not.24.7",
       "url": "https://d1vckova5fh9mt.cloudfront.net/out/v1/17c724036c5f4615bd0b8093126b5c44/index.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
@@ -475,9 +475,9 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "Afontovo",
+      "nama": "A2 (576p)",
       "group": "Russia",
-      "tvg_id": "Afontovo.ru@SD",
+      "tvg_id": "A2.ru@SD",
       "url": "https://otte.cache.aiv-cdn.net/gru-nitro/live/clients/dash-sd/enc/gvy1a4vy7l/out/v1/f2b9732c6f04452492e03f1f849093e7/cenc-sd.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     }
@@ -506,12 +506,6 @@
       "nama": "beIN Sports Xtra Español",
       "tvg_id": "beINSportsXtraEspanol.us",
       "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
-      "nama": "BBC News UK HD (720p)",
-      "tvg_id": "BBCNews.uk@UKHD",
-      "url": "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8",
       "alasan": "URL sudah dipakai entri lain"
     }
   ],
@@ -910,18 +904,6 @@
       ]
     },
     {
-      "nama": "Music Information Channel (720p)",
-      "tvg_id": "MusicInformationChannel.id@SD",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://mic-indo.com/live",
-        "#EXTVLCOPT:http-referer=https://mic-indo.com/live"
-      ]
-    },
-    {
       "nama": "Stara TV (720p)",
       "tvg_id": "StaraTV.id@SumedangMajalengka",
       "alasan": [
@@ -943,6 +925,18 @@
       "ditambahkan": [
         "#EXTVLCOPT:http-referrer=https://cianjur.staratv.id/",
         "#EXTVLCOPT:http-referer=https://cianjur.staratv.id/"
+      ]
+    },
+    {
+      "nama": "Stara TV Malang (1080p)",
+      "tvg_id": "pop/dangdut",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://malang.staratv.id/",
+        "#EXTVLCOPT:http-referer=https://malang.staratv.id/"
       ]
     },
     {
@@ -1051,18 +1045,6 @@
       ]
     },
     {
-      "nama": "ARY Musik (1080p)",
-      "tvg_id": "ARYMusik.pk@SD",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://live.arydigital.tv/",
-        "#EXTVLCOPT:http-referer=https://live.arydigital.tv/"
-      ]
-    },
-    {
       "nama": "Sunna TV",
       "tvg_id": "i10113",
       "alasan": [
@@ -1148,10 +1130,10 @@
       ]
     }
   ],
-  "jumlah_header_ditambal": 46,
+  "jumlah_header_ditambal": 45,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2552,
+    "jumlah_channel_epg": 2564,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
