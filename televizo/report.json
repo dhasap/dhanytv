@@ -2,28 +2,28 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2564,
+  "jumlah_masuk": 2558,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2495,
+    "jumlah_keluar": 2489,
     "dibuang_drm": 65,
     "dibuang_tanpa_tvg_id": 0,
     "dibuang_duplikat": 4
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 169,
+    "jumlah_keluar": 167,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 174
+    "jumlah_kandidat_indonesia": 172
   },
   "drm_dibuang": [
     {
@@ -475,9 +475,9 @@
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     },
     {
-      "nama": "A2 (576p)",
+      "nama": "Afontovo",
       "group": "Russia",
-      "tvg_id": "A2.ru@SD",
+      "tvg_id": "Afontovo.ru@SD",
       "url": "https://otte.cache.aiv-cdn.net/gru-nitro/live/clients/dash-sd/enc/gvy1a4vy7l/out/v1/f2b9732c6f04452492e03f1f849093e7/cenc-sd.mpd",
       "alasan": "KODIPROP ber-DRM (ClearKey)"
     }
@@ -904,6 +904,18 @@
       ]
     },
     {
+      "nama": "Music Information Channel (720p)",
+      "tvg_id": "MusicInformationChannel.id@SD",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://mic-indo.com/live",
+        "#EXTVLCOPT:http-referer=https://mic-indo.com/live"
+      ]
+    },
+    {
       "nama": "Stara TV (720p)",
       "tvg_id": "StaraTV.id@SumedangMajalengka",
       "alasan": [
@@ -925,18 +937,6 @@
       "ditambahkan": [
         "#EXTVLCOPT:http-referrer=https://cianjur.staratv.id/",
         "#EXTVLCOPT:http-referer=https://cianjur.staratv.id/"
-      ]
-    },
-    {
-      "nama": "Stara TV Malang (1080p)",
-      "tvg_id": "pop/dangdut",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://malang.staratv.id/",
-        "#EXTVLCOPT:http-referer=https://malang.staratv.id/"
       ]
     },
     {
@@ -1133,7 +1133,7 @@
   "jumlah_header_ditambal": 45,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2564,
+    "jumlah_channel_epg": 2558,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
