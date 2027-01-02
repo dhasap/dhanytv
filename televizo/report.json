@@ -2,7 +2,7 @@
   "input": "/home/runner/work/dhanytv/dhanytv/dhanytv.m3u",
   "epg_url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
   "versi_aturan": "SPEC.md 28-11-2026 (Televizo 1.9.9.44-d)",
-  "jumlah_masuk": 2560,
+  "jumlah_masuk": 2561,
   "header_masuk": {
     "url-tvg": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml",
     "x-tvg-url": "https://raw.githubusercontent.com/dhasap/dhanytv/main/epg.xml"
@@ -12,7 +12,7 @@
     "jumlah_keluar": 2492,
     "dibuang_drm": 65,
     "dibuang_tanpa_tvg_id": 0,
-    "dibuang_duplikat": 3
+    "dibuang_duplikat": 4
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
@@ -485,6 +485,12 @@
   "tanpa_tvg_id_dibuang": [],
   "duplikat_dibuang": [
     {
+      "nama": "NET TV",
+      "tvg_id": "5486",
+      "url": "http://45.226.205.96:48000/play/a09p/index.m3u8",
+      "alasan": "URL sudah dipakai entri lain"
+    },
+    {
       "nama": "Jawa Pos TV",
       "tvg_id": "JawaPosTV.id",
       "url": "http://122.248.43.242:1935/JAWAPOSTVJKT/_definst_/myStream/playlist.m3u8",
@@ -694,16 +700,6 @@
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
         "#EXTVLCOPT:http-referer=https://www.dens.tv/",
         "#EXTVLCOPT:http-origin=https://www.dens.tv"
-      ]
-    },
-    {
-      "nama": "America TV (720p)",
-      "tvg_id": "AmericaTV.ar@SD",
-      "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/112.0.0.0 Mobile Safari/537.36"
       ]
     },
     {
@@ -934,6 +930,18 @@
       ]
     },
     {
+      "nama": "AWTV (1080p) [Geo-blocked]",
+      "tvg_id": "AWTV.br@HD",
+      "alasan": [
+        "referer diambil dari KODIPROP/EXTHTTP",
+        "pasangan ejaan referer dilengkapi"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-referrer=https://awtv.com.br",
+        "#EXTVLCOPT:http-referer=https://awtv.com.br"
+      ]
+    },
+    {
       "nama": "Bem Mais TV (1080p)",
       "tvg_id": "BemMaisTV.br@HD",
       "alasan": [
@@ -978,16 +986,6 @@
       ],
       "ditambahkan": [
         "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36"
-      ]
-    },
-    {
-      "nama": "AXN Black (Germany)",
-      "tvg_id": "AXNBlack.de@SD",
-      "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
       ]
     },
     {
@@ -1130,10 +1128,10 @@
       ]
     }
   ],
-  "jumlah_header_ditambal": 46,
+  "jumlah_header_ditambal": 45,
   "epg": {
     "file": "/home/runner/work/dhanytv/dhanytv/epg.xml",
-    "jumlah_channel_epg": 2560,
+    "jumlah_channel_epg": 2561,
     "jumlah_tvg_id_tanpa_epg": 0,
     "tvg_id_tanpa_epg": []
   },
