@@ -9,21 +9,21 @@
   },
   "varian_penuh": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo.m3u8",
-    "jumlah_keluar": 2491,
+    "jumlah_keluar": 2492,
     "dibuang_drm": 65,
     "dibuang_tanpa_tvg_id": 0,
-    "dibuang_duplikat": 4
+    "dibuang_duplikat": 3
   },
   "varian_indonesia": {
     "file": "/home/runner/work/dhanytv/dhanytv/televizo/dhanytv-televizo-id.m3u8",
-    "jumlah_keluar": 165,
+    "jumlah_keluar": 167,
     "filter_grup": [
       "Indonesia Channels",
       "Local Channels",
       "TVRI"
     ],
     "filter_akhiran_tvg_id": ".id",
-    "jumlah_kandidat_indonesia": 170
+    "jumlah_kandidat_indonesia": 172
   },
   "drm_dibuang": [
     {
@@ -485,12 +485,6 @@
   "tanpa_tvg_id_dibuang": [],
   "duplikat_dibuang": [
     {
-      "nama": "NET TV",
-      "tvg_id": "5486",
-      "url": "http://45.226.205.96:48000/play/a09p/index.m3u8",
-      "alasan": "URL sudah dipakai entri lain"
-    },
-    {
       "nama": "Jawa Pos TV",
       "tvg_id": "JawaPosTV.id",
       "url": "http://122.248.43.242:1935/JAWAPOSTVJKT/_definst_/myStream/playlist.m3u8",
@@ -700,20 +694,6 @@
         "#EXTVLCOPT:http-referrer=https://www.dens.tv/",
         "#EXTVLCOPT:http-referer=https://www.dens.tv/",
         "#EXTVLCOPT:http-origin=https://www.dens.tv"
-      ]
-    },
-    {
-      "nama": "ARD-alpha (2)",
-      "tvg_id": "ARDalpha.de@HD",
-      "alasan": [
-        "UA diambil dari KODIPROP/EXTHTTP",
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 17:; SM-S936B Build/CP2A.260605.016; wv) AppleWebKit/537.36 (KHTML,like Gecko) Verslon/4.0 Chrome/161.0.8219.7 Mobile Safari/537.36",
-        "#EXTVLCOPT:http-referrer=mcdr.br.de",
-        "#EXTVLCOPT:http-referer=mcdr.br.de"
       ]
     },
     {
@@ -954,18 +934,6 @@
       ]
     },
     {
-      "nama": "AWTV (1080p) [Geo-blocked]",
-      "tvg_id": "AWTV.br@HD",
-      "alasan": [
-        "referer diambil dari KODIPROP/EXTHTTP",
-        "pasangan ejaan referer dilengkapi"
-      ],
-      "ditambahkan": [
-        "#EXTVLCOPT:http-referrer=https://awtv.com.br",
-        "#EXTVLCOPT:http-referer=https://awtv.com.br"
-      ]
-    },
-    {
       "nama": "Bem Mais TV (1080p)",
       "tvg_id": "BemMaisTV.br@HD",
       "alasan": [
@@ -1000,6 +968,26 @@
       ],
       "ditambahkan": [
         "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36"
+      ]
+    },
+    {
+      "nama": "BFM Business (1080p)",
+      "tvg_id": "BFMBusiness.fr@SD",
+      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36"
+      ]
+    },
+    {
+      "nama": "AXN Black (Germany)",
+      "tvg_id": "AXNBlack.de@SD",
+      "alasan": [
+        "UA diambil dari KODIPROP/EXTHTTP"
+      ],
+      "ditambahkan": [
+        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
       ]
     },
     {
